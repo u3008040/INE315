@@ -1,0 +1,2692 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>INE 315 · Four Decisions in Industrial Engineering</title>
+  <style>
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  --page: #10161d;
+  --panel: #18212a;
+  --surface: #1e2a34;
+  --recessed: #131c24;
+  --line: #344351;
+  --text: #f4f3ec;
+  --muted: #bac7cf;
+  --accent: #f5bd72;
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--page); color: var(--text); font-size: 16px; line-height: 1.5; }
+button, select { font: inherit; }
+button { color: inherit; cursor: pointer; }
+button:disabled { opacity: .52; cursor: default; }
+button:focus-visible, select:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px solid #f9d8a3; outline-offset: 3px; }
+a { color: inherit; }
+.wrap { max-width: 1500px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 52px); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.skip { position: fixed; left: 12px; top: 12px; z-index: 5; padding: 10px 18px; background: var(--text); color: var(--page); clip-path: inset(100%); pointer-events: none; }
+.skip:focus-visible { clip-path: none; pointer-events: auto; }
+.masthead { border-bottom: 1px solid #293642; background: #131c24; }
+.mast-inner { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.course-mark { display: flex; gap: 14px; align-items: center; color: var(--muted); font-weight: 600; font-size: .9rem; }
+.course-mark > span:last-child > span { padding-inline: 4px; color: #8498a8; }
+.course-block { color: #10161d; background: #efc18a; padding: 3px 9px; border-radius: 5px; letter-spacing: .04em; font-size: .82rem; white-space: nowrap; }
+.quiet-button, .primary-button { border: 1px solid var(--line); border-radius: 8px; padding: 8px 13px; background: var(--surface); white-space: nowrap; font-weight: 650; }
+.quiet-button:not(:disabled):hover { background: #2b3b48; border-color: #6a8396; }
+.screen-button { font-size: .83rem; background: transparent; padding: 5px 10px; }
+.primary-button { background: var(--accent); color: #14191e; border-color: var(--accent); min-width: 92px; }
+.primary-button:not(:disabled):hover { filter: brightness(1.1); }
+.primary-button span, .quiet-button span { margin-inline: 1px; }
+.intro { display: flex; align-items: end; justify-content: space-between; gap: 16px; padding-block: 26px 25px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(2rem, 4vw, 3.6rem); line-height: 1.02; letter-spacing: -.052em; font-weight: 750; }
+.title-break { display: none; }
+.intro p { margin-top: 10px; color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.15rem); }
+.lesson-button { font-size: .91rem; background: transparent; }
+.tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.tab { display: flex; align-items: center; gap: 9px; min-width: 0; padding: 10px 12px; text-align: left; border: 1px solid #384855; border-radius: 10px; background: var(--panel); color: var(--muted); font-weight: 700; line-height: 1.2; }
+.tab .topic-dot { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: var(--tab-color); }
+.tab:hover { border-color: var(--tab-color); color: var(--text); }
+.tab[aria-selected="true"] { color: var(--text); background: var(--surface); border-color: var(--tab-color); box-shadow: inset 0 -2px 0 var(--tab-color); }
+.lab { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(310px, 1fr); gap: 14px; align-items: start; }
+.scene-workspace, .instructor-panel, .data-panel, .source-panel { border-radius: var(--radius); border: 1px solid var(--line); background: var(--panel); min-width: 0; }
+.scene-workspace { padding: clamp(12px, 1.6vw, 19px); }
+.scene-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.scene-title-wrap { min-width: 0; }
+.eyebrow { color: var(--accent); font-size: .76rem; line-height: 1.28; letter-spacing: .06em; font-weight: 750; text-transform: uppercase; }
+.scene-head h2 { margin-top: 3px; font-size: clamp(1.35rem, 2.4vw, 2.1rem); line-height: 1.1; letter-spacing: -.035em; }
+.scene-summary { margin: 7px 0 12px; color: var(--muted); line-height: 1.4; }
+.view-and-camera { display: flex; align-items: center; gap: 6px; }
+.segmented { display: flex; align-items: center; border-radius: 8px; background: var(--recessed); border: 1px solid var(--line); padding: 3px; }
+.segmented button { border: 0; border-radius: 5px; padding: 4px 9px; color: var(--muted); background: transparent; white-space: nowrap; font-size: .84rem; }
+.segmented button[aria-pressed="true"] { background: #344552; color: var(--text); font-weight: 700; }
+.camera-home { font-size: 1.05rem; padding: 3px 9px; }
+.viewport { position: relative; isolation: isolate; background: #0d1824; border: 1px solid #3b5368; border-radius: 10px; overflow: hidden; }
+#scene-canvas { display: block; width: 100%; height: clamp(320px, 34vw, 520px); cursor: grab; touch-action: pan-y; }
+#scene-canvas.dragging { cursor: grabbing; }
+.viewport-top, .viewport-bottom { position: absolute; z-index: 1; left: 9px; right: 9px; display: flex; align-items: center; justify-content: space-between; gap: 6px; pointer-events: none; }
+.viewport-top { top: 9px; }
+.viewport-bottom { bottom: 9px; }
+.view-indicator, .scene-position, #camera-help { border-radius: 6px; padding: 4px 7px; background: #0d1620ed; border: 1px solid #425466; color: #d3dde3; font-size: .75rem; line-height: 1.2; }
+.view-indicator { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.view-indicator i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.scene-position { text-align: right; }
+.zoom { display: flex; gap: 4px; pointer-events: auto; }
+.zoom button { min-width: 33px; min-height: 31px; padding: 0 5px; background: #101b25; font-size: 1.1rem; color: var(--text); border: 1px solid #425466; border-radius: 6px; }
+.zoom button:hover { background: #263747; }
+.canvas-fallback { margin: 0; padding: 55px 30px; color: var(--muted); }
+.transport { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-top: 10px; }
+.step-count { margin-left: auto; color: var(--muted); font-size: .87rem; font-variant-numeric: tabular-nums; }
+.event-track { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; list-style: none; padding: 8px 0 0; margin: 4px 0 0; color: var(--muted); }
+.event-track li { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; line-height: 1.35; }
+.event-track .event-number { display: grid; place-items: center; width: 21px; height: 21px; border-radius: 5px; background: #263440; color: #bac7cf; flex: 0 0 21px; }
+.event-track .done .event-number { color: #10161d; background: var(--accent); font-weight: 750; }
+.event-track .active { color: var(--text); font-weight: 650; }
+.mobile-event { display: none; }
+.instructor-panel { overflow: hidden; }
+.instructor-panel > div, .instructor-panel > section { padding: 14px 16px; }
+.instructor-panel > :not([hidden]) ~ :not([hidden]) { border-top: 1px solid var(--line); }
+.instructor-panel h3, .data-panel h3, .source-head h3 { font-size: 1.13rem; line-height: 1.25; }
+.settings { display: grid; gap: 8px; margin-top: 7px; }
+.settings label { display: block; color: var(--muted); font-size: .87rem; font-weight: 650; }
+.settings select { display: block; width: 100%; margin-top: 4px; background: var(--recessed); border: 1px solid #536676; color: var(--text); border-radius: 7px; padding: 7px 8px; font-size: .94rem; }
+.prompt { margin: 6px 0 9px; line-height: 1.42; }
+#choices { display: grid; gap: 6px; }
+.choice { background: var(--recessed); border: 1px solid #475b6b; border-radius: 7px; padding: 7px 8px; width: 100%; text-align: left; display: flex; gap: 8px; align-items: start; line-height: 1.32; }
+.choice .option-letter { color: var(--accent); font-weight: 800; flex: 0 0 1.13em; }
+.choice:hover:not(:disabled) { border-color: var(--accent); }
+.choice[aria-pressed="true"] { border-color: var(--accent); background: #2b3642; box-shadow: inset 3px 0 var(--accent); opacity: 1; }
+.choice:disabled:not([aria-pressed="true"]) { opacity: .68; }
+.prediction-note { margin-top: 8px; color: var(--muted); font-size: .84rem; }
+.feedback { margin-top: 9px; color: #f9d9a8; background: #2e2a24; padding: 8px 9px; border-radius: 6px; border-left: 3px solid #e6ad62; line-height: 1.4; font-size: .93rem; }
+.feedback.correct { color: #c6f4df; background: #1d352f; border-left-color: #79d9b4; }
+.readout { background: #15202a; }
+.readout h3 { margin: 4px 0 5px; }
+#event-body { color: var(--muted); line-height: 1.42; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 7px; margin: 9px 0 0; }
+.metrics div { min-width: 0; padding: 6px 8px; border-radius: 6px; background: #23313e; }
+.metrics dt { color: var(--muted); font-size: .78rem; }
+.metrics dd { margin: 0; font-weight: 750; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.data-panel { padding: 15px 17px; grid-column: 1; grid-row: 2; }
+.source-panel { padding: 15px 17px; grid-column: 2; grid-row: 2; }
+.source-panel.expanded { grid-column: 1 / -1; grid-row: auto; }
+.source-head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 8px; }
+.source-head p { margin-top: 6px; font-size: .9rem; color: var(--muted); }
+.source-head button { font-size: .87rem; }
+.code-content { margin-top: 13px; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: var(--recessed); }
+.code-tools { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 10px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .04em; }
+.code-tools button { padding: 3px 7px; font-size: .81rem; letter-spacing: 0; }
+.code-actions { display: flex; gap: 5px; }
+.code-content pre { margin: 0; overflow: auto; padding-block: 9px; font: 15px/1.6 "Cascadia Code", Consolas, monospace; color: #e3ebf4; }
+.code-content code { display: block; min-width: max-content; }
+.code-line { display: block; padding: 0 13px 0 49px; position: relative; }
+.code-line::before { content: attr(data-line); display: block; position: absolute; left: 8px; width: 26px; text-align: right; color: #9eb0bd; user-select: none; }
+.code-line.highlight { background: #35404a; box-shadow: inset 3px 0 var(--accent); }
+.code-line .kw { color: #ffbdea; }
+.code-line .num { color: #ffe0a0; }
+.code-line .str { color: #a5e5c2; }
+.code-line .comment { color: #aebecb; }
+.note, .subtle { color: var(--muted); font-size: .91rem; margin-block: 5px; }
+.detail-title { margin-bottom: 6px; }
+.data-panel p + p { margin-top: 6px; }
+.table-scroll { overflow-x: auto; margin-block: 7px; }
+.data-table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: .92rem; }
+.data-table th, .data-table td { padding: 7px 8px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.data-table thead th { color: var(--muted); background: #21303c; font-weight: 750; }
+.data-table .selected, .data-table tr.selected { background: #33404b; outline: 1px solid var(--accent); outline-offset: -1px; }
+.data-table caption { text-align: left; margin-bottom: 4px; font-weight: 700; }
+.chips, .inspect-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-block: 7px; }
+[data-inspect] { border: 1px solid #566a7a; background: var(--recessed); border-radius: 6px; padding: 4px 8px; color: var(--text); font-size: .86rem; }
+[data-inspect]:hover, [data-inspect][aria-pressed="true"] { border-color: var(--accent); background: #35404a; }
+.accent, .tag { color: var(--accent); font-weight: 700; }
+.positive { color: #a9eac9; }
+.negative { color: #ffc5a8; }
+.footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 7px; color: var(--muted); font-size: .8rem; padding-block: 15px 24px; }
+kbd { border: 1px solid var(--line); border-radius: 4px; padding: 1px 4px; }
+dialog { max-width: min(670px, calc(100% - 28px)); max-height: calc(100% - 36px); border-radius: 14px; border: 1px solid #536676; padding: 17px; background: var(--panel); color: var(--text); }
+dialog::backdrop { background: #0a111bcc; }
+.dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.dialog-header h2 { font-size: 1.28rem; }
+dialog th[scope="row"] { white-space: nowrap; }
+dialog .note { margin-top: 12px; }
+@media (max-width: 1080px) {
+  .lab { grid-template-columns: minmax(0, 1.85fr) minmax(290px, 1fr); }
+  .scene-head { align-items: start; }
+  .step-count { margin-left: 0; }
+  .title-break { display: inline; }
+}
+@media (max-height: 820px) and (min-width: 781px) {
+  .mast-inner { min-height: 45px; }
+  .intro { padding-block: 12px 14px; }
+  h1 { font-size: clamp(1.9rem, 3.55vw, 2.82rem); }
+  .intro p { margin-top: 4px; }
+  .title-break { display: none; }
+  .tabs { margin-bottom: 8px; }
+  .tab { padding-block: 7px; }
+  .scene-workspace { padding-block: 11px; }
+  #scene-canvas { height: clamp(240px, calc(100dvh - 365px), 415px); }
+  .instructor-panel > div, .instructor-panel > section { padding-block: 10px; }
+}
+@media (max-width: 780px) {
+  .lab { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .scene-workspace, .instructor-panel, .data-panel, .source-panel { grid-column: 1; grid-row: auto; }
+  .scene-workspace { order: 2; }
+  .instructor-panel { order: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .experiment-settings, .prediction { grid-column: 1; }
+  .readout { grid-column: 2; grid-row: 1 / span 2; border-left: 1px solid var(--line); border-top: 0 !important; }
+  .data-panel { order: 3; }
+  .source-panel, .source-panel.expanded { order: 4; grid-column: 1; }
+  .intro { align-items: start; flex-direction: column; gap: 10px; padding-block: 18px 16px; }
+  .title-break { display: none; }
+  .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tab { min-height: 42px; }
+  #scene-canvas { height: clamp(265px, 61vw, 414px); }
+  .mobile-event { display: block; margin-top: 9px; padding: 8px 9px; border-radius: 6px; background: var(--recessed); color: var(--muted); font-size: .89rem; }
+}
+@media (max-width: 470px) {
+  .instructor-panel { display: block; }
+  .readout { border-left: 0; border-top: 1px solid var(--line) !important; }
+  .scene-head { flex-wrap: wrap; }
+  .transport button { padding-inline: 8px; }
+  .transport .primary-button { min-width: 72px; }
+  .event-track li { font-size: .76rem; }
+  .tab { font-size: .87rem; padding-inline: 8px; }
+  .course-mark { gap: 7px; }
+  .source-panel, .data-panel { padding-inline: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+</style>
+<!-- INE315 full-code reader -->
+<style id="ine315-full-code-style">button.ine315-full-code-trigger {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-height: 32px;
+  margin: 0;
+  padding: 5px 11px;
+  border: 1px solid #97bdc4;
+  border-radius: 7px;
+  background: #f1fbfa;
+  color: #124e54;
+  font: 650 .85rem/1.25 system-ui, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+button.ine315-full-code-trigger:hover { color: #073c42; background: #dff3f1; }
+button.ine315-full-code-trigger:focus-visible,
+#ine315-full-code-dialog :focus-visible { outline: 3px solid #137a88; outline-offset: 2px; }
+#ine315-full-code-dialog:not([open]),
+#ine315-full-code-dialog [hidden] { display: none !important; }
+#ine315-full-code-dialog[open] {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: min(96vw, 110rem);
+  max-width: 96vw;
+  height: 92vh;
+  height: 92dvh;
+  max-height: 96vh;
+  padding: 0;
+  margin: auto;
+  border: 1px solid #9fb4c4;
+  border-radius: 14px;
+  background: #fff;
+  color: #152f42;
+  box-shadow: 0 18px 70px #17344640;
+  color-scheme: light;
+  text-align: left;
+}
+#ine315-full-code-dialog::backdrop { background: rgb(18 38 52 / 55%); }
+#ine315-full-code-dialog .ine315-code-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px clamp(12px, 2vw, 28px);
+  border-bottom: 1px solid #c9d8df;
+  background: #f3f9f9;
+}
+#ine315-full-code-dialog .ine315-code-headings { min-width: 0; }
+#ine315-full-code-dialog .ine315-code-label {
+  display: block;
+  color: #126369;
+  font: 650 .8rem/1.4 system-ui, sans-serif;
+}
+#ine315-full-code-dialog h2 {
+  margin: 0;
+  color: #152f42;
+  font: 650 clamp(1rem, 1.7vw, 1.4rem)/1.3 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+  letter-spacing: normal;
+  text-transform: none;
+}
+#ine315-full-code-dialog .ine315-code-close {
+  flex: 0 0 auto;
+  width: auto;
+  min-height: 38px;
+  margin: 0;
+  padding: 6px 16px;
+  background: white;
+  color: #152f42;
+  border: 1px solid #9fb4c4;
+  border-radius: 7px;
+  font: 600 .95rem/1.3 system-ui, sans-serif;
+  cursor: pointer;
+}
+#ine315-full-code-dialog .ine315-code-scroll {
+  display: block;
+  flex: 1 1 0;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  padding: 14px clamp(12px, 2vw, 28px) 28px;
+  border: none;
+  border-radius: 0;
+  background: white;
+  color: #142c40;
+  font: 400 clamp(14px, 1.15vw, 19px)/1.62 Consolas, "Courier New", monospace;
+  letter-spacing: 0;
+  text-align: left;
+  white-space: pre;
+  tab-size: 4;
+  word-break: normal;
+  overflow-wrap: normal;
+  overflow: auto;
+  overscroll-behavior: contain;
+  resize: none;
+}
+#ine315-full-code-dialog .ine315-code-scroll:focus-visible { outline-offset: -3px; }
+@media print {
+  #ine315-full-code-dialog, button.ine315-full-code-trigger { display: none !important; }
+}</style>
+<script id="ine315-full-code-runtime">/* Shared by the single-file, offline INE 315 lessons. */
+(() => {
+  "use strict";
+  if (window.INE315FullCode) return;
+
+  let dialog, title, reader, editor, opener, onInput;
+  const element = (tag, className) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    return node;
+  };
+
+  function createDialog() {
+    dialog = element("dialog");
+    dialog.id = "ine315-full-code-dialog";
+    dialog.setAttribute("aria-labelledby", "ine315-full-code-title");
+    const header = element("div", "ine315-code-header");
+    const headings = element("div", "ine315-code-headings");
+    const label = element("span", "ine315-code-label");
+    label.textContent = "Full code";
+    title = element("h2");
+    title.id = "ine315-full-code-title";
+    headings.append(label, title);
+    const close = element("button", "ine315-code-close");
+    close.type = "button";
+    close.textContent = "Close";
+    close.setAttribute("aria-label", "Close full code");
+    close.addEventListener("click", () => dialog.close());
+    header.append(headings, close);
+    reader = element("pre", "ine315-code-scroll");
+    reader.tabIndex = 0;
+    reader.setAttribute("aria-label", "Complete code");
+    editor = element("textarea", "ine315-code-scroll");
+    editor.setAttribute("aria-label", "Your full code");
+    editor.setAttribute("wrap", "off");
+    editor.spellcheck = false;
+    editor.addEventListener("input", () => onInput?.(editor.value));
+    dialog.append(header, reader, editor);
+    document.body.append(dialog);
+    dialog.addEventListener("close", () => {
+      if (dialog.open) return;
+      const trigger = opener;
+      opener = null;
+      onInput = null;
+      reader.textContent = "";
+      editor.value = "";
+      if (trigger?.isConnected) trigger.focus({ preventScroll: true });
+    });
+    // Let the browser scroll, select and edit text; keep lesson navigation still.
+    window.addEventListener("keydown", event => {
+      if (!dialog.open) return;
+      event.stopImmediatePropagation();
+      if (event.key === "Escape") {
+        event.preventDefault();
+        dialog.close();
+      }
+    }, true);
+  }
+
+  function open(trigger, source, heading, options = {}) {
+    if (!dialog) createDialog();
+    opener = trigger;
+    title.textContent = heading || "Python code";
+    onInput = options?.onInput;
+    const editable = typeof onInput === "function";
+    const active = editable ? editor : reader;
+    const value = String(source ?? "");
+    reader.hidden = editable;
+    editor.hidden = !editable;
+    if (editable) editor.value = value;
+    else reader.textContent = value;
+    if (!dialog.open) dialog.showModal();
+    active.focus({ preventScroll: true });
+    if (editable) editor.setSelectionRange(0, 0);
+    active.scrollTo(0, 0);
+  }
+
+  function button(anchor, getSource, getTitle, getOptions) {
+    const control = element("button", "ine315-full-code-trigger");
+    control.type = "button";
+    control.dataset.ine315FullCode = "";
+    control.textContent = "Show full code";
+    control.setAttribute("aria-haspopup", "dialog");
+    control.addEventListener("click", event => {
+      event.preventDefault();
+      event.stopPropagation();
+      open(control, getSource(anchor), getTitle?.(anchor), getOptions?.(anchor));
+    });
+    return control;
+  }
+
+  window.INE315FullCode = Object.freeze({ open, button });
+})();</script>
+<!-- /INE315 full-code reader --><style>
+a.course-home {color:inherit;text-decoration:underline;text-underline-offset:.19em;text-decoration-thickness:1px}
+a.course-home.course-block {color:#10161d}
+a.course-home:hover {text-decoration-thickness:2px}
+a.course-home:focus-visible {outline:3px solid #167b9c;outline-offset:3px;border-radius:3px}
+</style></head>
+<body>
+  <a class="skip" href="#lab">Skip to the current scenario</a>
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <div class="course-mark"><a class="course-home course-block" href="../index.html#week-01" title="Course home, Week 1" aria-label="Course home, Week 1">INE <b>315</b> home</a><span>Week 1 <span aria-hidden="true">/</span> Session A</span></div>
+      <button class="quiet-button screen-button" type="button" id="fullscreen" aria-pressed="false"><span aria-hidden="true">↗</span> Full screen</button>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section class="intro" aria-labelledby="intro-title">
+      <div>
+        <h1 id="intro-title">Four decisions in<br class="title-break"> industrial engineering</h1>
+        <p>What would you tell the computer to do, and how would you check the result?</p>
+      </div>
+      <button class="quiet-button lesson-button" type="button" id="open-guide" aria-haspopup="dialog">75-minute lesson plan <span aria-hidden="true">↗</span></button>
+    </section>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Choose a scenario" aria-orientation="horizontal"></nav>
+
+    <section id="lab" class="lab" role="tabpanel" tabindex="-1" aria-labelledby="tab-simulation">
+      <div class="scene-workspace">
+        <div class="scene-head">
+          <div class="scene-title-wrap">
+            <p id="scene-topic" class="eyebrow"></p>
+            <h2 id="scene-title"></h2>
+          </div>
+          <div class="view-and-camera">
+            <div class="segmented" role="group" aria-label="Scene view">
+              <button type="button" id="view-3d" aria-pressed="true">3D</button>
+              <button type="button" id="view-2d" aria-pressed="false">Plan view</button>
+            </div>
+            <button type="button" id="reset-camera" class="quiet-button camera-home" aria-label="Reset camera" title="Reset camera">↺</button>
+          </div>
+        </div>
+        <p class="scene-summary" id="scene-summary"></p>
+        <div class="viewport" id="viewport">
+          <canvas id="scene-canvas" role="img" aria-label="Scenario illustration"></canvas>
+          <p class="canvas-fallback" id="canvas-fallback" hidden>Scene drawing is unavailable. The event trace and data panels below contain the same results.</p>
+          <div class="viewport-top"><span class="view-indicator"><i></i><span id="view-label">3D view</span></span><span id="scene-position" class="scene-position"></span></div>
+          <div class="viewport-bottom"><span id="camera-help">Drag to orbit</span><div class="zoom" role="group" aria-label="Scene zoom"><button type="button" id="zoom-out" aria-label="Zoom out">−</button><button type="button" id="zoom-in" aria-label="Zoom in">+</button></div></div>
+        </div>
+        <div class="transport" role="group" aria-label="Event playback">
+          <button id="back" type="button" class="quiet-button"><span aria-hidden="true">←</span> Back</button>
+          <button id="step" type="button" class="primary-button">Step <span aria-hidden="true">→</span></button>
+          <button id="replay" type="button" class="quiet-button"><span aria-hidden="true">↻</span> Replay</button>
+          <button id="reset" type="button" class="quiet-button reset-button">Reset</button>
+          <button id="stage-python" type="button" class="quiet-button" aria-expanded="false" aria-controls="code-content">Python</button>
+          <span id="step-count" class="step-count"></span>
+        </div>
+        <p class="mobile-event" id="mobile-event" aria-hidden="true" hidden></p>
+        <ol id="event-track" class="event-track" aria-label="Event trace"></ol>
+      </div>
+
+      <aside class="instructor-panel" aria-label="Prediction and current result">
+        <div class="experiment-settings" id="settings-panel" hidden>
+          <h3>Set up the experiment</h3>
+          <div class="settings" id="settings"></div>
+        </div>
+        <section class="prediction" aria-labelledby="prediction-heading">
+          <h3 id="prediction-heading">Make a prediction</h3>
+          <p id="prompt" class="prompt"></p>
+          <div id="choices" role="group" aria-labelledby="prediction-heading" aria-describedby="prompt"></div>
+          <p class="prediction-note" id="prediction-note" hidden></p>
+          <p class="feedback" id="feedback" aria-live="polite" hidden></p>
+        </section>
+        <section class="readout" id="readout" aria-labelledby="event-title">
+          <p class="eyebrow" id="event-kicker">Before the first event</p>
+          <h3 id="event-title">Ready to run</h3>
+          <p id="event-body">Choose a prediction, then step through the scenario.</p>
+          <dl id="event-metrics" class="metrics" hidden></dl>
+        </section>
+      </aside>
+
+      <section class="data-panel" id="details-panel" aria-label="Scenario data and inspection"></section>
+      <section class="source-panel" id="python-panel" aria-labelledby="python-title">
+        <div class="source-head">
+          <div><h3 id="python-title">Python behind the scene</h3><p id="python-note">Available when the result is revealed.</p></div>
+          <button id="show-code" type="button" class="quiet-button" aria-expanded="false" aria-controls="code-content">Show Python</button>
+        </div>
+        <div id="code-content" class="code-content" hidden>
+          <div class="code-tools"><span>PYTHON 3</span><div class="code-actions"><button type="button" id="return-to-scene" class="quiet-button">Back to scene</button><button type="button" id="copy-code" class="quiet-button">Copy code</button></div></div>
+          <pre tabindex="0" aria-label="Runnable Python example"><code id="python-code"></code></pre>
+        </div>
+      </section>
+    </section>
+    <footer class="footer"><span>INE 315 · Programming Applications for Industrial Engineering</span><span><kbd>←</kbd> <kbd>→</kbd> step through events</span></footer>
+  </main>
+
+  <dialog id="lesson-guide" aria-labelledby="guide-title">
+    <div class="dialog-header"><h2 id="guide-title">Week 1 Session A lesson plan</h2><button type="button" class="quiet-button" id="close-guide">Close</button></div>
+    <table class="data-table"><thead><tr><th scope="col">Minutes</th><th scope="col">In class</th></tr></thead><tbody>
+      <tr><th scope="row">0–6</th><td>Ask students what they would tell a computer to do and how they would check the answer.</td></tr>
+      <tr><th scope="row">6–18</th><td>Parcel sorting floor. Predict when parcel B finishes, step through the events, then add a station and compare the wait and finish times.</td></tr>
+      <tr><th scope="row">18–30</th><td>Regional supply network. Predict the cheaper freight plan and inspect the lane costs and constraints.</td></tr>
+      <tr><th scope="row">30–42</th><td>Campus delivery cart. Propose a swap and compare the distance of the two routes.</td></tr>
+      <tr><th scope="row">42–54</th><td>Factory maintenance dashboard. Decide which structured AI alert is supported by the operator’s note.</td></tr>
+      <tr><th scope="row">54–70</th><td>Open the simulation’s Python. Change the inputs live. Ask why a station that is free at time zero still cannot start before the tote arrives.</td></tr>
+      <tr><th scope="row">70–75</th><td>Have students match each scenario to its topic and explain a check that made one result trustworthy.</td></tr>
+    </tbody></table>
+    <p class="note">Open the HTML directly in a browser. The scene, event data and Python examples are included in this file.</p>
+  </dialog>
+  <div class="sr-only" id="announcement" role="status" aria-atomic="true"></div>
+  <script>
+"use strict";
+
+const SCENES = [];
+function registerScene(scene) {
+  SCENES.push(scene);
+}
+
+const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
+
+// Scene coordinates are in 3D. The camera projects them onto its image plane.
+// Orthographic projection keeps route lengths and spatial comparisons legible.
+class SceneRenderer {
+  constructor(canvas) {
+    this.canvas = canvas;
+    try {
+      this.ctx = canvas.getContext("2d");
+    } catch {
+      this.ctx = null;
+    }
+    this.hits = [];
+  }
+
+  size() {
+    const {width, height} = this.canvas.getBoundingClientRect();
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    const pixelsWide = Math.round(width * pixelRatio);
+    const pixelsHigh = Math.round(height * pixelRatio);
+    if (!pixelsWide || !pixelsHigh) return null;
+    if (this.canvas.width !== pixelsWide || this.canvas.height !== pixelsHigh) {
+      this.canvas.width = pixelsWide;
+      this.canvas.height = pixelsHigh;
+    }
+    this.ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    return {width, height};
+  }
+
+  draw(compose, camera, view) {
+    if (!this.ctx) return;
+    const dimensions = this.size();
+    if (!dimensions) return;
+    const {width, height} = dimensions;
+    const ctx = this.ctx;
+    const yaw = view === "2d" ? 0 : camera.yaw;
+    const pitch = view === "2d" ? Math.PI / 2 : camera.pitch;
+    const cs = Math.cos(yaw);
+    const sn = Math.sin(yaw);
+    const cp = Math.cos(pitch);
+    const sp = Math.sin(pitch);
+    const sceneHeight = view === "2d" ? 19.6 : 14.8;
+    const unit = Math.min((width - 20) / 25, (height - 62) / sceneHeight) * camera.scale * camera.zoom;
+    const project = ([x, y, z]) => {
+      const across = (x - camera.x) * cs - (z - camera.z) * sn;
+      const along = (x - camera.x) * sn + (z - camera.z) * cs;
+      return {
+        x: width / 2 + across * unit,
+        y: height * .515 + (along * sp - (y - camera.y) * cp) * unit,
+        depth: along * cp + y * sp,
+      };
+    };
+
+    const polygons = [];
+    const faces = [];
+    const shadows = [];
+    const paths = [];
+    const labels = [];
+    let order = 0;
+    const patch = (x, y, z, w, d) => [
+      [x - w / 2, y, z - d / 2], [x + w / 2, y, z - d / 2],
+      [x + w / 2, y, z + d / 2], [x - w / 2, y, z + d / 2],
+    ];
+
+    const world = {
+      plane(x, y, z, w, d, color) {
+        polygons.push({points: patch(x, y, z, w, d).map(project), color, y, order: order++});
+      },
+      disc(x, y, z, radius, color) {
+        const points = [];
+        for (let i = 0; i < 20; i++) {
+          const angle = i * Math.PI * 2 / 20;
+          points.push(project([x + radius * Math.cos(angle), y, z + radius * Math.sin(angle)]));
+        }
+        polygons.push({points, color, y, order: order++});
+      },
+      box(x, y, z, w, h, d, color) {
+        const base = patch(x, y, z, w, d);
+        const top = patch(x, y + h, z, w, d);
+        const addFace = (corners, brightness) => {
+          const points = corners.map(project);
+          const depth = points.reduce((total, point) => total + point.depth, 0) / points.length;
+          faces.push({depth, order: order++, points, color: shade(color, brightness)});
+        };
+        if (view === "3d") {
+          if (w > .42 && d > .42) {
+            shadows.push(patch(x + .28, Math.max(0, y - .01), z + .25, w + .38, d + .28).map(project));
+          }
+          if (cs > 0) addFace([base[2], base[3], top[3], top[2]], .78);
+          if (cs < 0) addFace([base[0], base[1], top[1], top[0]], .78);
+          if (sn > 0) addFace([base[1], base[2], top[2], top[1]], .61);
+          if (sn < 0) addFace([base[3], base[0], top[0], top[3]], .64);
+        }
+        addFace(top, 1.13);
+      },
+      path(points, options = {}) {
+        if (points.length > 1) paths.push({points: points.map(project), options});
+      },
+      label(x, y, z, text, options = {}) {
+        labels.push({point: project([x, y, z]), text: String(text), options});
+      },
+    };
+    compose(world);
+
+    const background = ctx.createLinearGradient(0, 0, 0, height);
+    background.addColorStop(0, "#182e42");
+    background.addColorStop(1, "#0b1722");
+    ctx.fillStyle = background;
+    ctx.fillRect(0, 0, width, height);
+    this.drawGrid(project, camera, ctx);
+
+    polygons.sort((a, b) => a.y - b.y || a.order - b.order);
+    for (const polygon of polygons) this.fill(polygon.points, polygon.color);
+    for (const shadow of shadows) this.fill(shadow, "#0b122552");
+    faces.sort((a, b) => a.depth - b.depth || a.order - b.order);
+    for (const face of faces) this.fill(face.points, face.color, "#11243594");
+
+    for (const {points, options} of paths) {
+      const {color = "#f0d7ab", width: thickness = 3, opacity = 1, dashed = false} = options;
+      ctx.save();
+      ctx.globalAlpha = opacity;
+      ctx.lineWidth = thickness;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = color;
+      if (dashed) ctx.setLineDash([7, 6]);
+      this.trace(points);
+      ctx.stroke();
+      ctx.restore();
+    }
+    this.drawLabels(labels, width, height);
+  }
+
+  drawGrid(project, camera, ctx) {
+    ctx.save();
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = "#6e9abb20";
+    const range = 24;
+    for (let index = -range; index <= range; index += 2) {
+      this.trace([project([camera.x + index, -.05, camera.z - range]), project([camera.x + index, -.05, camera.z + range])]);
+      ctx.stroke();
+      this.trace([project([camera.x - range, -.05, camera.z + index]), project([camera.x + range, -.05, camera.z + index])]);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  trace(points) {
+    const ctx = this.ctx;
+    ctx.beginPath();
+    ctx.moveTo(points[0].x, points[0].y);
+    for (const point of points.slice(1)) ctx.lineTo(point.x, point.y);
+  }
+
+  fill(points, color, outline) {
+    const ctx = this.ctx;
+    this.trace(points);
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+    if (outline) {
+      ctx.lineWidth = .8;
+      ctx.strokeStyle = outline;
+      ctx.stroke();
+    }
+  }
+
+  drawLabels(labels, width, height) {
+    const ctx = this.ctx;
+    const placed = [];
+    this.hits = [];
+    const overlap = (a, b) => a.x < b.x + b.w + 3 && a.x + a.w + 3 > b.x && a.y < b.y + b.h + 3 && a.y + a.h + 3 > b.y;
+    for (const {point, text, options} of labels) {
+      if (point.x < -20 || point.x > width + 20 || point.y < -20 || point.y > height + 20) continue;
+      const fontSize = (width < 440 ? 12 : 16) - (options.small ? 2 : 0);
+      ctx.font = `650 ${fontSize}px "Segoe UI", sans-serif`;
+      const w = Math.min(width - 12, Math.ceil(ctx.measureText(text).width + 14));
+      const h = fontSize + 8;
+      const nearby = [[0, 0], [0, -h - 4], [0, h + 4], [w * .45, -h - 3], [-w * .45, -h - 3], [0, -2 * (h + 3)], [0, 2 * (h + 3)]];
+      const candidates = nearby.map(([dx, dy]) => ({
+        x: clamp(point.x - w / 2 + dx, 5, Math.max(5, width - w - 5)),
+        y: clamp(point.y - h / 2 + dy, 38, Math.max(38, height - h - 41)),
+        w, h,
+      }));
+      const rect = candidates.find(candidate => placed.every(other => !overlap(candidate, other))) || candidates[0];
+      const labelColor = readableInk(options.color || "#e3edf3");
+      if (Math.hypot(rect.x + w / 2 - point.x, rect.y + h / 2 - point.y) > 17) {
+        this.trace([point, {x: rect.x + w / 2, y: rect.y + h / 2}]);
+        ctx.strokeStyle = "#c4d9e078";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(rect.x, rect.y, rect.w, rect.h, 4);
+      else ctx.rect(rect.x, rect.y, rect.w, rect.h);
+      ctx.fillStyle = "#101922f3";
+      ctx.fill();
+      ctx.strokeStyle = options.key ? labelColor : "#8197a57e";
+      ctx.lineWidth = options.key ? 1.25 : .9;
+      ctx.stroke();
+      ctx.fillStyle = labelColor;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, rect.x + w / 2, rect.y + h / 2 + .5, w - 9);
+      placed.push(rect);
+      if (options.key) this.hits.push({...rect, key: options.key});
+    }
+  }
+
+  hit(x, y) {
+    for (const hit of this.hits.slice().reverse()) {
+      if (x >= hit.x && x <= hit.x + hit.w && y >= hit.y && y <= hit.y + hit.h) return hit.key;
+    }
+    return null;
+  }
+}
+
+function shade(color, amount) {
+  if (!/^#[0-9a-f]{6}$/i.test(color)) return color;
+  const rgb = [1, 3, 5].map(index => parseInt(color.slice(index, index + 2), 16));
+  return `rgb(${rgb.map(channel => Math.min(255, Math.round(channel * amount))).join(",")})`;
+}
+
+function readableInk(color) {
+  if (!/^#[0-9a-f]{6}$/i.test(color)) return "#e3edf3";
+  const rgb = [1, 3, 5].map(index => parseInt(color.slice(index, index + 2), 16));
+  const luminance = channels => channels.map(value => {
+    const unit = value / 255;
+    return unit <= .04045 ? unit / 12.92 : ((unit + .055) / 1.055) ** 2.4;
+  }).reduce((total, unit, index) => total + unit * [.2126, .7152, .0722][index], 0);
+  const background = luminance([16, 25, 34]);
+  for (let mix = 0; mix <= 1; mix += .1) {
+    const brighter = rgb.map(channel => Math.round(channel + (255 - channel) * mix));
+    if ((luminance(brighter) + .05) / (background + .05) >= 7) return `rgb(${brighter.join(",")})`;
+  }
+  return "#ffffff";
+}
+</script>
+  <script>
+(function () {
+  'use strict';
+
+  const COLORS = {a: '#d69916', b: '#087f91', floor: '#e8e3d8', road: '#b6c2cb',
+    ink: '#173342', muted: '#58707b', station: '#315c72', top: '#62c4c9'};
+  const names = ['A', 'B'];
+  const arrivals = [2, 3];
+  const service = 5;
+  const esc = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const stationCount = settings => settings.stations === '2' ? 2 : 1;
+  const mix = (a, b, p) => a + (b - a) * Math.max(0, Math.min(1, p));
+  const colorFor = name => name === 'A' ? COLORS.a : COLORS.b;
+
+  function python(stations) {
+    return `# Given inputs: arrivals and sorting duration, in model seconds.
+def make_schedule(arrivals, service, stations):
+    free_at = [0] * stations
+    jobs = []
+    for name, arrival in arrivals:
+        server = 0
+        for k in range(1, stations):
+            if free_at[k] < free_at[server]:
+                server = k
+        start = max(arrival, free_at[server])
+        finish = start + service
+        free_at[server] = finish
+        jobs.append({"name": name, "arrival": arrival,
+                     "station": server + 1, "start": start,
+                     "finish": finish, "wait": start - arrival})
+    return jobs
+
+jobs = make_schedule([("A", 2), ("B", 3)], 5, ${stations})
+events = []
+for job in jobs:
+    events.append((job["arrival"], 1, job["name"] + " arrives"))
+    events.append((job["start"], 2, job["name"] + " starts sorting"))
+    events.append((job["finish"], 0, job["name"] + " finishes"))
+events.sort()
+
+# Events at the same model time belong to one event step.
+times = sorted(set(event[0] for event in events))
+for time in times:
+    labels = [event[2] for event in events if event[0] == time]
+    print(str(time) + " s: " + "; ".join(labels))
+for job in jobs:
+    print(job["name"], "start", job["start"],
+          "finish", job["finish"], "wait", job["wait"])
+`;
+  }
+
+  function lineOf(code, needle) {
+    return code.split('\n').findIndex(line => line.includes(needle)) + 1;
+  }
+
+  function makeSchedule(stations) {
+    const freeAt = Array(stations).fill(0);
+    const jobs = names.map((name, i) => {
+      let server = 0;
+      for (let k = 1; k < stations; k++) {
+        if (freeAt[k] < freeAt[server]) server = k;
+      }
+      const arrival = arrivals[i];
+      const start = Math.max(arrival, freeAt[server]);
+      const finish = start + service;
+      freeAt[server] = finish;
+      return {name, arrival, start, finish, wait: start - arrival, server};
+    });
+    const raw = [];
+    for (const job of jobs) {
+      raw.push({time: job.arrival, kind: 'arrival', order: 1, name: job.name});
+      raw.push({time: job.start, kind: 'start', order: 2, name: job.name});
+      raw.push({time: job.finish, kind: 'finish', order: 0, name: job.name});
+    }
+    raw.sort((a, b) => a.time - b.time || a.order - b.order || a.name.localeCompare(b.name));
+    const groups = [];
+    for (const event of raw) {
+      let group = groups[groups.length - 1];
+      if (!group || group.time !== event.time) {
+        group = {time: event.time, events: []};
+        groups.push(group);
+      }
+      group.events.push(event);
+    }
+    return {jobs, groups};
+  }
+
+  function phase(job, time) {
+    if (time >= job.finish) return 'sorted';
+    if (time >= job.start) return 'sorting';
+    if (time >= job.arrival) return 'waiting';
+    return 'not arrived';
+  }
+
+  function eventLabel(event, jobs) {
+    const job = jobs.find(item => item.name === event.name);
+    if (event.kind === 'arrival') return event.name + ' arrives';
+    if (event.kind === 'finish') return event.name + ' finishes';
+    return event.name + ' starts sorter ' + (job.server + 1);
+  }
+
+  function build(settings) {
+    const stations = stationCount(settings);
+    const schedule = makeSchedule(stations);
+    const code = python(stations);
+    const steps = schedule.groups.map((group, index) => {
+      const labels = group.events.map(event => eventLabel(event, schedule.jobs));
+      const explanations = [];
+      for (const event of group.events) {
+        const job = schedule.jobs.find(item => item.name === event.name);
+        if (event.kind === 'arrival' && job.wait > 0) {
+          explanations.push(job.name + ' has arrived, but its sorter is occupied, so it waits.');
+        } else if (event.kind === 'start') {
+          explanations.push(job.name + ' begins its five-second service' +
+            (job.wait ? ' after waiting ' + job.wait + ' seconds.' : ' without waiting.'));
+        } else if (event.kind === 'finish') {
+          explanations.push(job.name + ' completes sorting and releases its sorter.');
+        }
+      }
+      const completed = schedule.jobs.filter(job => job.finish <= group.time).length;
+      const waiting = schedule.jobs.filter(job => phase(job, group.time) === 'waiting').length;
+      const busy = schedule.jobs.filter(job => phase(job, group.time) === 'sorting').length;
+      if (index === schedule.groups.length - 1) {
+        explanations.push('The second parcel finishes at ' + schedule.jobs[1].finish +
+          ' model seconds. Its queue wait is ' + schedule.jobs[1].wait + ' seconds.');
+      }
+      return {
+        title: group.time + ' s: ' + labels.join('; '),
+        body: explanations.join(' ') + (group.events.length > 1 ?
+          ' These actions share one timestamp, so Step treats them as one event group.' : ''),
+        metrics: [{label: 'Model time', value: group.time + ' s'},
+          {label: 'Waiting now', value: String(waiting)},
+          {label: 'Busy sorters', value: busy + ' / ' + stations},
+          {label: 'Sorted parcels', value: completed + ' / 2'}],
+        lines: group.events.some(event => event.kind === 'start') ?
+          [lineOf(code, 'start = max'), lineOf(code, 'finish = start')] :
+          [lineOf(code, 'events.sort()'), lineOf(code, 'for time in times:')]
+      };
+    });
+    return {stations, jobs: schedule.jobs, groups: schedule.groups, steps,
+      revealAt: steps.length - 1};
+  }
+
+  function position(job, time, stations) {
+    const z = job.name === 'A' ? -1.7 : 1.7;
+    const status = phase(job, time);
+    if (status === 'not arrived') return {x: -9.1, y: 0.1, z};
+    if (status === 'waiting') return {x: -3.1, y: 0.1, z};
+    if (status === 'sorting') return {x: 2.0, y: 0.98,
+      z: stations === 1 ? 0 : (job.server === 0 ? -2.6 : 2.6)};
+    return {x: 8.8, y: 0.1, z};
+  }
+
+  function parcel(world, pos, color, selected) {
+    if (selected) world.plane(pos.x, 0.03, pos.z, 1.65, 1.65, '#f8d879');
+    world.box(pos.x, pos.y, pos.z, 1.05, 0.78, 0.82, color);
+    world.box(pos.x, pos.y + 0.78, pos.z, 1.08, 0.09, 0.85, '#f4dcb3');
+    world.box(pos.x, pos.y + 0.30, pos.z - 0.425, 0.37, 0.23, 0.025, '#fff8df');
+  }
+
+  function sorter(world, z, number, active) {
+    world.plane(2.0, 0.02, z, 3.7, 3.0, '#c4e3df');
+    world.box(2.0, 0.0, z, 2.8, 0.84, 1.9, COLORS.station);
+    world.box(2.0, 0.84, z, 3.1, 0.13, 2.2, COLORS.top);
+    world.box(0.62, 0.97, z, 0.12, 1.25, 0.14, COLORS.station);
+    world.box(3.38, 0.97, z, 0.12, 1.25, 0.14, COLORS.station);
+    world.box(2.0, 2.10, z, 2.9, 0.17, 0.20, active ? '#f0b326' : '#8da2ac');
+    // The parcel supplies the active-station label, avoiding coincident labels
+    // in the top-down view as well as the 3D view.
+    if (!active) world.label(2.0, 2.65, z, 'SORTER ' + number, {color: COLORS.ink});
+  }
+
+  function draw(world, state) {
+    const {model, step, progress, inspect} = state;
+    const time = step < 0 ? -1 : model.groups[step].time;
+    const previous = step <= 0 ? -1 : model.groups[step - 1].time;
+    const p = step < 0 ? 1 : progress;
+    world.plane(0, -0.04, 0, 24.2, 13.8, COLORS.floor);
+    world.plane(0, 0, 0, 23.8, 6.0, COLORS.road);
+    world.plane(-9.1, 0.02, 0, 3.6, 5.4, '#d1dedb');
+    world.plane(-3.1, 0.02, 0, 3.8, 5.4, '#dac7e7');
+    world.plane(8.8, 0.02, 0, 3.4, 5.4, '#c4dfc8');
+    for (let k = 0; k < 4; k++) {
+      world.box(-8.7 + k * 3.1, 0, -5.2, 2.4, 0.24, 1.2, '#798e9c');
+      world.box(-8.7 + k * 3.1, 0.24, -5.2, 1.8, 0.75, 0.85, '#b7a88b');
+    }
+    world.label(-9.1, 2.0, -3.7, 'INFEED', {color: COLORS.ink});
+    world.label(-3.1, 1.7, -3.7, 'QUEUE', {color: '#71518c'});
+    world.label(8.8, 2.0, -3.7, 'SORTED', {color: '#28673c'});
+    world.label(0, 0.3, 5.8, '5 s per parcel', {color: COLORS.ink, small: true});
+    const zs = model.stations === 1 ? [0] : [-2.6, 2.6];
+    zs.forEach((z, k) => sorter(world, z, k + 1, model.jobs.some(job =>
+      job.server === k && phase(job, time) === 'sorting')));
+    for (const job of model.jobs) {
+      const from = position(job, previous, model.stations);
+      const to = position(job, time, model.stations);
+      const pos = {x: mix(from.x, to.x, p), y: mix(from.y, to.y, p), z: mix(from.z, to.z, p)};
+      parcel(world, pos, colorFor(job.name), inspect === job.name);
+      const status = phase(job, time);
+      const text = step < 0 ? job.name + ' arrives ' + job.arrival + ' s' :
+        status === 'sorting' ? job.name + ': sorter ' + (job.server + 1) :
+          job.name + ': ' + status;
+      world.label(pos.x, pos.y + 1.35, pos.z, text,
+        {color: colorFor(job.name), key: job.name});
+    }
+    // Transfer motion is an illustration of an event, not an extra service time.
+  }
+
+  function details({model, step, inspect}) {
+    const time = step < 0 ? -1 : model.groups[step].time;
+    let out = '<p class="detail-title">Parcel records</p><div class="chips" role="group" aria-label="Inspect a parcel">';
+    for (const job of model.jobs) out += '<button type="button" data-inspect="' + job.name +
+      '" aria-pressed="' + (inspect === job.name) + '">Parcel ' + job.name + '</button>';
+    out += '</div><div class="table-scroll"><table class="data-table"><caption>' +
+      (step < 0 ? 'Given inputs; outcomes remain hidden until the event trace.' :
+        'Observed state after the event at ' + time + ' seconds') + '</caption><thead><tr>' +
+      '<th scope="col">Parcel</th><th scope="col">Arrival</th><th scope="col">Service</th>' +
+      '<th scope="col">State</th><th scope="col">Started</th><th scope="col">Finished</th>' +
+      '<th scope="col">Wait</th></tr></thead><tbody>';
+    for (const job of model.jobs) {
+      const started = time >= job.start, finished = time >= job.finish;
+      out += '<tr' + (inspect === job.name ? ' class="selected"' : '') + '><th scope="row">' +
+        '<button type="button" data-inspect="' + job.name + '" aria-pressed="' +
+        (inspect === job.name) + '">' + job.name + '</button></th><td>' + job.arrival +
+        ' s</td><td>' + service + ' s</td><td>' + esc(step < 0 ? 'Awaiting prediction' : phase(job, time)) +
+        '</td><td>' + (started ? job.start + ' s' : 'Not yet') + '</td><td>' +
+        (finished ? job.finish + ' s' : 'Not yet') + '</td><td>' +
+        (started ? job.wait + ' s' : 'Not yet known') + '</td></tr>';
+    }
+    out += '</tbody></table></div>';
+    out += '<p class="note">One Step advances to one real event timestamp. Actions at the same ' +
+      'timestamp are grouped. Motion between positions illustrates the state change; ' +
+      'transfer time is not an additional modeled delay.</p>';
+    return out;
+  }
+
+  registerScene({
+    id: 'simulation', number: 1, label: 'Discrete event simulation',
+    title: 'Two parcels, a shared sorter',
+    summary: 'Use event times to explain how a shared resource creates a queue.',
+    accent: '#83dedc', weeks: 'Weeks 5-6',
+    camera: {x: 0, z: 0, scale: 0.88, yaw: -0.50, pitch: 0.69},
+    initial: {stations: '1'},
+    controls: [{key: 'stations', label: 'Available sorting stations', options: [
+      {value: '1', label: 'One station'}, {value: '2', label: 'Two stations'}]}],
+    questionNote: 'A arrives at 2 s; B arrives at 3 s. Sorting takes 5 s per parcel. ' +
+      'Each station handles one parcel at a time and starts an arrived parcel as soon as it is free.',
+    question(settings) {
+      return {prompt: 'With ' + stationCount(settings) +
+        (stationCount(settings) === 1 ? ' station' : ' stations') +
+        ', at what model time will parcel B finish sorting?', choices: [
+          {value: '7', label: '7 seconds'}, {value: '8', label: '8 seconds'},
+          {value: '12', label: '12 seconds'}]};
+    },
+    build,
+    judge(choice, settings, model) {
+      const b = model.jobs.find(job => job.name === 'B');
+      return {correct: Number(choice) === b.finish,
+        feedback: 'B starts at ' + b.start + ' s and needs ' + service +
+          ' s, so it finishes at ' + b.finish + ' s. Its queue wait is ' + b.wait +
+          ' s. The schedule is calculated from arrivals and station availability.'};
+    },
+    draw, details,
+    code(settings) {return python(stationCount(settings));}
+  });
+}());
+
+(function () {
+  'use strict';
+
+  const COST = [[1, 2], [3, 9]];
+  const SOURCES = ['A', 'B'], DESTINATIONS = ['North', 'South'];
+  const ROUTES = [{key: 'A-N', i: 0, j: 0}, {key: 'A-S', i: 0, j: 1},
+    {key: 'B-N', i: 1, j: 0}, {key: 'B-S', i: 1, j: 1}];
+  const COLOR = {a: '#d69916', b: '#087f91', floor: '#e8e3d8', road: '#b6c2cb',
+    ink: '#173342', truck: '#315c72', selected: '#b84579'};
+  const esc = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const loadOf = settings => settings.pallets === '2' ? 2 : 3;
+  const copy = plan => plan.map(row => row.slice());
+  const zeroPlan = () => [[0, 0], [0, 0]];
+  const mix = (a, b, p) => a + (b - a) * Math.max(0, Math.min(1, p));
+
+  function planCost(plan) {
+    let total = 0;
+    for (let i = 0; i < 2; i++) {
+      for (let j = 0; j < 2; j++) total += plan[i][j] * COST[i][j];
+    }
+    return total;
+  }
+
+  function feasible(plan, load) {
+    return plan.every(row => row.every(x => x >= 0 && Number.isInteger(x))) &&
+      plan.every(row => row[0] + row[1] === load) &&
+      [0, 1].every(j => plan[0][j] + plan[1][j] === load);
+  }
+
+  function cheapestLaneFirst(load) {
+    const remainingSupply = [load, load], remainingDemand = [load, load];
+    const plan = zeroPlan(), allocations = [];
+    const lanes = ROUTES.slice().sort((a, b) => COST[a.i][a.j] - COST[b.i][b.j]);
+    for (const route of lanes) {
+      const amount = Math.min(remainingSupply[route.i], remainingDemand[route.j]);
+      if (amount <= 0) continue;
+      plan[route.i][route.j] = amount;
+      remainingSupply[route.i] -= amount;
+      remainingDemand[route.j] -= amount;
+      allocations.push({route: route.key, amount, plan: copy(plan),
+        cost: planCost(plan), remainingSupply: remainingSupply.slice(),
+        remainingDemand: remainingDemand.slice()});
+    }
+    return {plan, cost: planCost(plan), allocations};
+  }
+
+  function enumerate(load) {
+    const candidates = [];
+    for (let x = 0; x <= load; x++) {
+      // Choosing A -> North determines the other three balanced quantities.
+      const plan = [[x, load - x], [load - x, x]];
+      if (!feasible(plan, load)) continue;
+      candidates.push({x, plan, cost: planCost(plan)});
+    }
+    return candidates;
+  }
+
+  function python(load) {
+    return `# Every source supplies load pallets; every destination needs load.
+cost = [[1, 2], [3, 9]]  # AED per pallet
+load = ${load}
+
+def plan_cost(plan, cost):
+    total = 0
+    for i in range(2):
+        for j in range(2):
+            total += plan[i][j] * cost[i][j]
+    return total
+
+def cheapest_lane_first(load, cost):
+    supply = [load, load]
+    demand = [load, load]
+    plan = [[0, 0], [0, 0]]
+    lanes = []
+    for i in range(2):
+        for j in range(2):
+            lanes.append((cost[i][j], i, j))
+    lanes.sort()
+    for unit_cost, i, j in lanes:
+        amount = min(supply[i], demand[j])
+        plan[i][j] = amount
+        supply[i] -= amount
+        demand[j] -= amount
+    return plan
+
+def all_balanced_plans(load):
+    plans = []
+    for x in range(load + 1):
+        plan = [[x, load - x], [load - x, x]]
+        plans.append(plan)
+    return plans
+
+greedy = cheapest_lane_first(load, cost)
+best_plan = None
+best_cost = None
+for plan in all_balanced_plans(load):
+    total = plan_cost(plan, cost)
+    print("Candidate:", plan, "cost:", total)
+    if best_cost is None or total < best_cost:
+        best_plan, best_cost = plan, total
+print("Cheapest lane first:", greedy, plan_cost(greedy, cost))
+print("Exact minimum:", best_plan, best_cost)
+`;
+  }
+
+  const lineOf = (code, needle) => code.split('\n').findIndex(line => line.includes(needle)) + 1;
+
+  function build(settings) {
+    const load = loadOf(settings), greedy = cheapestLaneFirst(load), candidates = enumerate(load);
+    let best = null;
+    for (const candidate of candidates) {
+      if (best === null || candidate.cost < best.cost) best = candidate;
+    }
+    const steps = [], states = [], code = python(load);
+    greedy.allocations.forEach((allocation, index) => {
+      const route = ROUTES.find(item => item.key === allocation.route);
+      const complete = index === greedy.allocations.length - 1;
+      const body = complete ?
+        'The cheapest-lane-first plan now satisfies every source and destination. Its total is ' +
+          allocation.cost + ' AED. Feasible does not yet mean cheapest.' :
+        'The lowest unit cost is ' + COST[route.i][route.j] + ' AED on ' +
+          SOURCES[route.i] + ' to ' + DESTINATIONS[route.j] + '. This local rule assigns ' +
+          allocation.amount + ' pallets there, exhausting that source and destination.';
+      steps.push({title: 'Greedy allocation: ' + SOURCES[route.i] + ' to ' + DESTINATIONS[route.j],
+        body, metrics: [{label: 'Assigned pallets', value: String(allocation.plan.flat().reduce((a, b) => a + b, 0))},
+          {label: complete ? 'Greedy total cost' : 'Cost assigned so far', value: allocation.cost + ' AED'},
+          {label: 'Complete balanced plan?', value: complete ? 'Yes' : 'Not yet'}],
+        lines: [lineOf(code, 'lanes.sort()'), lineOf(code, 'amount = min'), lineOf(code, 'plan[i][j] = amount')]});
+      states.push({kind: 'greedy', plan: allocation.plan, route: allocation.route, visited: 0,
+        cost: allocation.cost, complete, best: null});
+    });
+    let bestSoFar = null;
+    candidates.forEach((candidate, index) => {
+      if (bestSoFar === null || candidate.cost < bestSoFar.cost) bestSoFar = candidate;
+      steps.push({title: 'Exact enumeration: A to North = ' + candidate.x,
+        body: 'Both source totals and both destination totals must equal ' + load +
+          '. After choosing x = ' + candidate.x + ', balance fixes the plan as [[' +
+          candidate.plan[0].join(', ') + '], [' + candidate.plan[1].join(', ') +
+          ']]. Multiplying every quantity by its unit cost gives ' + candidate.cost + ' AED.',
+        metrics: [{label: 'Plans examined', value: (index + 1) + ' / ' + candidates.length},
+          {label: 'Candidate cost', value: candidate.cost + ' AED'},
+          {label: 'Best cost found so far', value: bestSoFar.cost + ' AED'}],
+        lines: [lineOf(code, 'for x in range'), lineOf(code, 'plan = [[x,'),
+          lineOf(code, 'total = plan_cost(plan, cost)')]});
+      states.push({kind: 'enumeration', plan: candidate.plan, route: null,
+        visited: index + 1, cost: candidate.cost, complete: true, best: bestSoFar});
+    });
+    steps.push({title: 'Choose the least-cost complete plan',
+      body: 'All ' + candidates.length + ' feasible whole-pallet allocations have been checked. ' +
+        'Send ' + best.plan[0][1] + ' pallets A to South and ' + best.plan[1][0] +
+        ' pallets B to North. The exact minimum is ' + best.cost + ' AED, compared with ' +
+        greedy.cost + ' AED for cheapest lane first: a saving of ' + (greedy.cost - best.cost) +
+        ' AED. The cheapest individual lane can consume the flexibility needed by the whole plan.',
+      metrics: [{label: 'Exact minimum', value: best.cost + ' AED'},
+        {label: 'Greedy total', value: greedy.cost + ' AED'},
+        {label: 'Saving', value: (greedy.cost - best.cost) + ' AED'},
+        {label: 'Feasible plans checked', value: String(candidates.length)}],
+      lines: [lineOf(code, 'if best_cost is None'), lineOf(code, 'best_plan, best_cost ='),
+        lineOf(code, 'print("Exact minimum:')]});
+    states.push({kind: 'optimum', plan: best.plan, route: null, visited: candidates.length,
+      cost: best.cost, complete: true, best});
+    return {load, costs: COST.map(row => row.slice()), greedy, candidates, best, states,
+      steps, revealAt: steps.length - 1};
+  }
+
+  function sourcePosition(i, pallet, load) {
+    return {x: -7.6 + (pallet - (load - 1) / 2) * 0.86, y: 0.12, z: i === 0 ? -3.5 : 3.5};
+  }
+
+  function palletPositions(plan, load) {
+    const positions = [[], []], destinationSlot = [0, 0];
+    for (let i = 0; i < 2; i++) {
+      let pallet = 0;
+      for (let j = 0; j < 2; j++) {
+        for (let k = 0; k < plan[i][j]; k++) {
+          const slot = destinationSlot[j]++;
+          positions[i][pallet++] = {x: 5.0 + slot * 0.83, y: 0.91,
+            z: j === 0 ? -3.5 : 3.5, route: ROUTES.find(r => r.i === i && r.j === j).key};
+        }
+      }
+      while (pallet < load) {
+        positions[i][pallet] = sourcePosition(i, pallet, load);
+        pallet++;
+      }
+    }
+    return positions;
+  }
+
+  function routePath(route) {
+    const fromZ = route.i === 0 ? -3.5 : 3.5;
+    const toZ = route.j === 0 ? -3.5 : 3.5;
+    return [[-6.3, 0.08, fromZ], [-2.0, 0.08, fromZ],
+      [2.0, 0.08, toZ], [5.0, 0.08, toZ]];
+  }
+
+  function truck(world, z, color) {
+    world.box(5.85, 0.25, z, 3.2, 0.35, 1.7, '#495967');
+    world.box(5.85, 0.60, z, 3.2, 0.20, 1.65, '#d5b87b');
+    world.box(7.65, 0.25, z, 1.0, 1.45, 1.7, color);
+    world.box(7.72, 1.12, z - 0.87, 0.62, 0.40, 0.03, '#cde7ed');
+    for (const x of [4.8, 6.75, 7.65]) {
+      for (const side of [-1, 1]) world.box(x, 0.05, z + side * 0.83, 0.46, 0.48, 0.25, '#25343b');
+    }
+  }
+
+  function pallet(world, position, color, selected) {
+    if (selected) world.plane(position.x, 0.035, position.z, 0.88, 1.05, '#f6d879');
+    world.box(position.x, position.y, position.z, 0.70, 0.12, 0.84, '#a37b47');
+    world.box(position.x, position.y + 0.12, position.z, 0.63, 0.56, 0.72, color);
+    world.box(position.x, position.y + 0.68, position.z, 0.67, 0.05, 0.75, '#f1d9ab');
+  }
+
+  function draw(world, {model, step, progress, inspect}) {
+    const current = step < 0 ? {plan: zeroPlan(), route: null} : model.states[step];
+    const before = step <= 0 ? {plan: zeroPlan()} : model.states[step - 1];
+    const oldPositions = palletPositions(before.plan, model.load);
+    const newPositions = palletPositions(current.plan, model.load);
+    const p = step < 0 ? 1 : progress;
+    world.plane(0, -0.04, 0, 24.6, 14.2, COLOR.floor);
+    world.plane(0, 0.0, -3.5, 23.8, 2.4, COLOR.road);
+    world.plane(0, 0.0, 3.5, 23.8, 2.4, COLOR.road);
+    world.plane(0, 0.0, 0, 4.5, 9.2, COLOR.road);
+    for (let i = 0; i < 2; i++) {
+      const z = i === 0 ? -3.5 : 3.5;
+      const color = i === 0 ? COLOR.a : COLOR.b;
+      world.box(-10.3, 0, z, 2.0, 2.4, 3.5, '#7c8f98');
+      world.box(-9.24, 0.05, z, 0.10, 1.8, 2.6, '#d1dcd7');
+      world.plane(-7.6, 0.035, z, 3.1, 2.3, '#d9d0b8');
+      truck(world, z, COLOR.truck);
+      world.label(-9.4, 3.0, z, SOURCES[i] + ': ' + model.load + ' pallets', {color});
+      world.label(8.4, 2.7, z, DESTINATIONS[i] + ': needs ' + model.load, {color: COLOR.ink});
+    }
+    const labelPositions = [[-3.5, 0.45, -5.1], [2.8, 0.45, -1.25],
+      [-3.5, 0.45, 1.25], [2.8, 0.45, 5.1]];
+    ROUTES.forEach((route, index) => {
+      const selected = inspect === route.key;
+      const used = current.plan[route.i][route.j] > 0;
+      const color = selected ? COLOR.selected : used ? (route.i === 0 ? COLOR.a : COLOR.b) : '#6b7e88';
+      world.path(routePath(route), {color, width: selected ? 5 : used ? 3 : 1.4,
+        dashed: !used, opacity: selected || used ? 0.95 : 0.35});
+      const xyz = labelPositions[index];
+      world.label(xyz[0], xyz[1], xyz[2], SOURCES[route.i] + ' to ' +
+        (route.j === 0 ? 'N' : 'S') + ': ' + COST[route.i][route.j] + ' AED',
+        {color: selected ? COLOR.selected : COLOR.ink, key: route.key, small: true});
+    });
+    for (let i = 0; i < 2; i++) {
+      for (let k = 0; k < model.load; k++) {
+        const old = oldPositions[i][k], target = newPositions[i][k];
+        const position = {x: mix(old.x, target.x, p), y: mix(old.y, target.y, p),
+          z: mix(old.z, target.z, p)};
+        pallet(world, position, i === 0 ? COLOR.a : COLOR.b,
+          Boolean(inspect && target.route === inspect));
+      }
+    }
+  }
+
+  function details({model, step, inspect}) {
+    const current = step < 0 ? null : model.states[step];
+    const selected = ROUTES.find(route => route.key === inspect);
+    let out = '<p class="detail-title">Inspect a route</p><div class="chips" role="group" aria-label="Choose a freight route">';
+    for (const route of ROUTES) {
+      out += '<button type="button" data-inspect="' + route.key + '" aria-pressed="' +
+        (inspect === route.key) + '">' + SOURCES[route.i] + ' to ' + DESTINATIONS[route.j] + '</button>';
+    }
+    out += '</div><p class="subtle">Route labels in the scene and buttons in the matrix select the same route.</p>';
+    out += '<div class="table-scroll"><table class="data-table"><caption>' +
+      (current ? 'Current proposal: pallets (unit cost in AED)' : 'Given unit costs in AED per pallet') +
+      '</caption><thead><tr><th scope="col">Source</th><th scope="col">North</th>' +
+      '<th scope="col">South</th><th scope="col">Supply</th></tr></thead><tbody>';
+    for (let i = 0; i < 2; i++) {
+      out += '<tr><th scope="row">' + SOURCES[i] + '</th>';
+      for (let j = 0; j < 2; j++) {
+        const key = ROUTES.find(route => route.i === i && route.j === j).key;
+        const label = current ? current.plan[i][j] + ' pallets (' + COST[i][j] + ' AED each)' :
+          COST[i][j] + ' AED';
+        out += '<td' + (inspect === key ? ' class="selected"' : '') +
+          '><button type="button" data-inspect="' + key + '" aria-pressed="' +
+          (inspect === key) + '" aria-label="' + SOURCES[i] + ' to ' +
+          DESTINATIONS[j] + ': ' + esc(label) + '">' + esc(label) + '</button></td>';
+      }
+      out += '<td>' + model.load + '</td></tr>';
+    }
+    out += '<tr><th scope="row">Demand</th><td>' + model.load + '</td><td>' + model.load +
+      '</td><td>' + (2 * model.load) + ' total</td></tr></tbody></table></div>';
+    if (selected) {
+      out += '<p class="inspect-row"><b>' + SOURCES[selected.i] + ' to ' + DESTINATIONS[selected.j] +
+        '</b>: unit cost ' + COST[selected.i][selected.j] + ' AED per pallet.';
+      if (current) out += ' Current proposal: ' + current.plan[selected.i][selected.j] +
+        ' pallets; contribution ' + (current.plan[selected.i][selected.j] * COST[selected.i][selected.j]) + ' AED.';
+      out += '</p>';
+    }
+    if (current) {
+      out += '<p>Current row shipments: [' + current.plan.map(row => row[0] + row[1]).join(', ') +
+        ']. Current destination receipts: [' + [0, 1].map(j => current.plan[0][j] +
+          current.plan[1][j]).join(', ') + ']. ' + (current.complete ?
+          'This is a complete balanced proposal.' : 'This partial proposal does not yet meet all demand.') + '</p>';
+      if (current.visited > 0) {
+        out += '<div class="table-scroll"><table class="data-table"><caption>Feasible plans examined so far</caption>' +
+          '<thead><tr><th scope="col">A to North, x</th><th scope="col">Plan: rows A, B; columns N, S</th>' +
+          '<th scope="col">Cost (AED)</th></tr></thead><tbody>';
+        for (const candidate of model.candidates.slice(0, current.visited)) {
+          out += '<tr><th scope="row">' + candidate.x + '</th><td>[[' + candidate.plan[0].join(', ') +
+            '], [' + candidate.plan[1].join(', ') + ']]</td><td>' + candidate.cost + '</td></tr>';
+        }
+        out += '</tbody></table></div>';
+      }
+    }
+    out += '<p class="note">The trucks show proposed allocations. Examining another plan is a planning comparison, ' +
+      'not a claim that real freight has been shipped and brought back. Each source color follows its pallets.</p>';
+    return out;
+  }
+
+  registerScene({
+    id: 'optimization', number: 2, label: 'Optimization',
+    title: 'Cheap lanes, costly commitments',
+    summary: 'Choose a whole freight plan that meets every demand, then compare its total cost.',
+    accent: '#ffc782', weeks: 'Weeks 7-8',
+    camera: {x: 0, z: 0, scale: 0.83, yaw: -0.48, pitch: 0.72},
+    initial: {pallets: '3'},
+    controls: [{key: 'pallets', label: 'Pallets at each source and required at each destination',
+      options: [{value: '3', label: '3 at each (6 total)'}, {value: '2', label: '2 at each (4 total)'}]}],
+    questionNote: 'All routes are open. Every pallet must be assigned once, and both destination demands must be met. Costs are AED per pallet.',
+    question(settings, model) {
+      const middle = model.candidates[Math.min(1, model.candidates.length - 1)].cost;
+      return {prompt: 'Each source has ' + model.load + ' pallets and each destination needs ' +
+        model.load + '. Predict the smallest possible total freight cost.', choices: [
+          {value: String(model.greedy.cost), label: model.greedy.cost + ' AED'},
+          {value: String(model.best.cost), label: model.best.cost + ' AED'},
+          {value: String(middle), label: middle + ' AED'}]};
+    },
+    build,
+    judge(choice, settings, model) {
+      return {correct: Number(choice) === model.best.cost,
+        feedback: 'The exact minimum is ' + model.best.cost + ' AED. Cheapest lane first costs ' +
+          model.greedy.cost + ' AED. Enumeration checked every feasible whole-pallet allocation, ' +
+          'so this comparison concerns the complete plan, not just its cheapest lane.'};
+    },
+    draw, details,
+    code(settings) {return python(loadOf(settings));}
+  });
+}());
+
+(function () {
+  "use strict";
+
+  // One distance model drives the trace, diagram, feedback and Python reference.
+  // The six customer stops A-F are additional to the depot.
+  var stops = {
+    Depot: { x: 0, z: 0, building: "Campus logistics" },
+    A: { x: 0, z: 2, building: "Library" },
+    B: { x: 0, z: 4, building: "Science hall" },
+    C: { x: 3, z: 4, building: "Engineering" },
+    D: { x: 3, z: 2, building: "Student hub" },
+    E: { x: 5, z: 2, building: "Sports hall" },
+    F: { x: 5, z: 0, building: "Clinic" }
+  };
+  var start = ["Depot", "A", "C", "B", "D", "E", "F"];
+  var moves = {
+    BC: { pair: ["B", "C"], label: "B and C" },
+    AB: { pair: ["A", "B"], label: "A and B" },
+    DE: { pair: ["D", "E"], label: "D and E" }
+  };
+  var blue = "#2457C5", green = "#187447", orange = "#BD6516";
+  var grey = "#687783", pink = "#B32C74";
+  var scale = 2.4;
+
+  function moveFor(settings) { return moves[settings.swap] || moves.BC; }
+  function distance(a, b) {
+    return Math.abs(stops[a].x - stops[b].x) + Math.abs(stops[a].z - stops[b].z);
+  }
+  function legs(route) {
+    return route.map(function (name, i) {
+      var next = route[(i + 1) % route.length];
+      return { from: name, to: next,
+        horizontal: Math.abs(stops[name].x - stops[next].x),
+        vertical: Math.abs(stops[name].z - stops[next].z),
+        length: distance(name, next) };
+    });
+  }
+  function length(route) {
+    return legs(route).reduce(function (sum, leg) { return sum + leg.length; }, 0);
+  }
+  function swap(route, pair) {
+    var result = route.slice(), i = result.indexOf(pair[0]), j = result.indexOf(pair[1]);
+    var old = result[i]; result[i] = result[j]; result[j] = old;
+    return result;
+  }
+  function routeText(route) { return route.concat([route[0]]).join(" -> "); }
+  function escape(value) {
+    return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function point(name) {
+    return { x: stops[name].x * scale - 6, z: stops[name].z * scale - 4.8 };
+  }
+  function legPath(leg) {
+    var a = point(leg.from), b = point(leg.to);
+    var points = [[a.x, 0.09, a.z]];
+    // Horizontal first, then vertical: the displayed path has Manhattan length.
+    if (a.x !== b.x) points.push([b.x, 0.09, a.z]);
+    if (a.z !== b.z) points.push([b.x, 0.09, b.z]);
+    return points;
+  }
+  function routePath(route, close) {
+    var routeLegs = legs(route), all = [];
+    if (!close) routeLegs = routeLegs.slice(0, -1);
+    routeLegs.forEach(function (leg) {
+      var part = legPath(leg);
+      all = all.concat(all.length ? part.slice(1) : part);
+    });
+    return all;
+  }
+  function walk(points, progress) {
+    var total = 0, sizes = [];
+    for (var i = 1; i < points.length; i++) {
+      var d = Math.abs(points[i][0] - points[i - 1][0]) +
+        Math.abs(points[i][2] - points[i - 1][2]);
+      sizes.push(d); total += d;
+    }
+    var remaining = Math.max(0, Math.min(1, progress)) * total;
+    for (var j = 0; j < sizes.length; j++) {
+      if (remaining <= sizes[j] || j === sizes.length - 1) {
+        var q = sizes[j] ? remaining / sizes[j] : 0;
+        var a = points[j], b = points[j + 1];
+        return { x: a[0] + (b[0] - a[0]) * q,
+          z: a[2] + (b[2] - a[2]) * q,
+          axis: a[0] === b[0] ? "z" : "x",
+          sign: a[0] === b[0] ? Math.sign(b[2] - a[2]) : Math.sign(b[0] - a[0]) };
+      }
+      remaining -= sizes[j];
+    }
+    return { x: points[0][0], z: points[0][2], axis: "z", sign: 1 };
+  }
+  function routeFor(model, step) {
+    if (step < 2) return model.initialRoute;
+    if (step < 4) return model.candidate;
+    return model.current;
+  }
+  function selection(inspect, route) {
+    var match = /^campus-leg-(\d+)$/.exec(inspect || "");
+    if (!match) return -1;
+    var i = Number(match[1]);
+    return i >= 0 && i < route.length ? i : -1;
+  }
+
+  function build(settings) {
+    var move = moveFor(settings), initialLength = length(start);
+    var candidate = swap(start, move.pair), candidateLength = length(candidate);
+    var accepted = candidateLength < initialLength;
+    var current = accepted ? candidate.slice() : start.slice();
+    var currentLength = length(current), best = current.slice();
+    var candidateLegs = legs(candidate), returnLength = candidateLegs[candidateLegs.length - 1].length;
+    var outwardLength = candidateLength - returnLength;
+    var decision = accepted ? "Keep the shorter candidate." :
+      candidateLength === initialLength ? "The score ties. Keep the current tour under this strict rule." :
+        "Reject the longer candidate. Keep the current tour.";
+    return {
+      initialRoute: start.slice(), initialLength: initialLength,
+      candidate: candidate, candidateLength: candidateLength,
+      current: current, currentLength: currentLength,
+      best: best, bestLength: length(best), accepted: accepted,
+      pair: move.pair.slice(), returnLength: returnLength,
+      revealAt: 3,
+      steps: [
+        { title: "Start with a route we can check",
+          body: "The cart starts at Depot. The starting route visits A, C, B, D, E and F, then returns to Depot. Its complete road length is " + initialLength + " units.",
+          metrics: [{ label: "Current", value: initialLength + " road units" },
+            { label: "Best checked", value: initialLength + " road units" }], lines: [1, 2, 3, 20, 21, 22, 23] },
+        { title: "Propose a new visit order",
+          body: "Swap the scheduled visits to " + move.label + ". The candidate is " + routeText(candidate) + ". No stop is removed and the depot stays fixed. We have not committed the candidate.",
+          metrics: [{ label: "Swap", value: move.label }, { label: "Customer stops", value: "6, each once" },
+            { label: "Current", value: initialLength + " road units" }], lines: [14, 15, 16, 17, 18, 25] },
+        { title: "Follow the candidate's campus roads",
+          body: "Trace the candidate from Depot to the last stop, F. Add the horizontal and vertical road lengths for each leg. These outward legs total " + outwardLength + " units; the trip is not yet closed.",
+          metrics: [{ label: "Candidate outward legs", value: outwardLength + " road units" },
+            { label: "Still required", value: "Return F to Depot" }], lines: [6, 7, 8, 9, 11, 12, 26, 27, 28] },
+        { title: "Include the drive back to Depot",
+          body: "The last road from F to Depot adds " + returnLength + " units. The candidate's closed-tour length is " + outwardLength + " + " + returnLength + " = " + candidateLength + " units. Now compare it with the starting " + initialLength + ".",
+          metrics: [{ label: "Candidate, including return", value: candidateLength + " road units" },
+            { label: "Starting tour", value: initialLength + " road units" }], lines: [11, 12, 26, 27, 28, 29, 30] },
+        { title: "Apply one explicit acceptance rule",
+          body: "Accept only if the candidate length is strictly smaller than the current length. " + decision + " Update the saved best record next.",
+          metrics: [{ label: "Candidate", value: candidateLength + " road units" },
+            { label: "Current after decision", value: currentLength + " road units" },
+            { label: "Decision", value: accepted ? "Accepted" : "Kept starting tour" }], lines: [31, 32, 33] },
+        { title: "Retain and report the best checked tour",
+          body: "The saved result is " + routeText(best) + ", length " + length(best) + " units. Best checked means best among the routes we evaluated. One proposed swap is not a general proof that no better route exists.",
+          metrics: [{ label: "Current", value: currentLength + " road units" },
+            { label: "Best checked", value: length(best) + " road units" },
+            { label: "Routes checked", value: "Starting route + one candidate" }], lines: [34, 35, 36, 37, 38, 39, 40] }
+      ]
+    };
+  }
+
+  function building(world, name, x, z) {
+    // Different silhouettes identify campus places without relying on colour.
+    if (name === "Depot") {
+      world.box(x, 0.07, z, 2.0, 0.8, 1.55, "#C28B63");
+      world.box(x, 0.87, z, 2.2, 0.13, 1.75, "#555F6C");
+      world.box(x + 0.3, 0.12, z + 0.79, 1.0, 0.58, 0.04, "#DCE3E8");
+    } else if (name === "A") {
+      world.box(x, 0.07, z, 1.9, 1.05, 1.55, "#E8D9B8");
+      world.box(x, 1.12, z, 2.1, 0.15, 1.7, "#89715D");
+      for (var a = -1; a <= 1; a++) world.box(x + a * 0.5, 0.28, z + 0.8, 0.16, 0.7, 0.08, "#FFFFFF");
+    } else if (name === "B") {
+      world.box(x, 0.07, z, 2.05, 1.0, 1.55, "#BAD9E6");
+      world.box(x, 1.07, z, 1.6, 0.35, 1.15, "#567B93");
+      world.box(x + 0.47, 1.42, z - 0.2, 0.44, 0.4, 0.44, "#DCE8EE");
+    } else if (name === "C") {
+      world.box(x, 0.07, z, 2.5, 1.2, 1.5, "#CF735D");
+      world.box(x - 0.85, 1.27, z, 0.65, 0.65, 1.5, "#AA5143");
+      world.box(x + 0.5, 1.27, z, 1.3, 0.13, 1.6, "#434E5F");
+    } else if (name === "D") {
+      world.box(x, 0.07, z, 2.4, 0.75, 1.5, "#E9C85B");
+      world.box(x, 0.82, z, 2.65, 0.12, 1.75, "#426B62");
+      world.box(x, 0.1, z + 1.0, 1.6, 0.12, 0.55, "#DBBE8A");
+    } else if (name === "E") {
+      world.box(x, 0.07, z, 2.0, 0.95, 2.25, "#AEC8A1");
+      world.box(x, 1.02, z, 2.1, 0.23, 2.4, "#568372");
+      world.box(x, 1.25, z, 1.55, 0.17, 2.15, "#719B88");
+    } else {
+      world.box(x, 0.07, z, 1.9, 0.95, 1.5, "#F3ECE0");
+      world.box(x, 1.02, z, 2.05, 0.15, 1.65, "#A86173");
+      world.box(x, 1.18, z, 0.75, 0.04, 0.18, "#AC3C50");
+      world.box(x, 1.18, z, 0.18, 0.04, 0.75, "#AC3C50");
+    }
+  }
+  function cart(world, position) {
+    function part(u, y, v, along, high, across, color) {
+      var longitudinal = u * (position.sign || 1);
+      if (position.axis === "x") world.box(position.x + longitudinal, y, position.z + v, along, high, across, color);
+      else world.box(position.x + v, y, position.z + longitudinal, across, high, along, color);
+    }
+    part(0, 0.16, 0, 1.12, 0.24, 0.62, "#E9D8A5");
+    part(0.21, 0.4, 0, 0.48, 0.32, 0.52, "#405B71");
+    part(-0.32, 0.4, 0, 0.38, 0.22, 0.55, "#AF8153");
+    part(0.1, 0.87, 0, 1.02, 0.1, 0.76, "#214F70");
+    [-0.32, 0.34].forEach(function (u) {
+      [-0.33, 0.33].forEach(function (v) { part(u, 0.08, v, 0.22, 0.26, 0.13, "#29323A"); });
+    });
+    [-0.28, 0.43].forEach(function (u) {
+      [-0.26, 0.26].forEach(function (v) { part(u, 0.4, v, 0.045, 0.47, 0.045, "#D5DFE3"); });
+    });
+  }
+
+  function draw(world, context) {
+    var model = context.model, step = context.step;
+    var progress = typeof context.progress === "number" ? context.progress : 1;
+    var shown = routeFor(model, step), selected = selection(context.inspect, shown);
+    world.plane(0, 0, 0, 21.5, 18.5, "#DCE6D5");
+    // Shared grid junctions support every horizontal-first Manhattan leg.
+    [-6, 1.2, 6].forEach(function (x) { world.plane(x, 0.025, 0, 0.72, 11.2, "#C1C8C6"); });
+    [-4.8, 0, 4.8].forEach(function (z) { world.plane(0, 0.026, z, 13.2, 0.72, "#C1C8C6"); });
+    world.plane(-2.4, 0.03, 2.4, 3.5, 2.8, "#B7D3AA");
+    world.plane(7.7, 0.03, 4.9, 2.2, 1.6, "#B7C8A3");
+    var offsets = { Depot: [-1.5, -1.6], A: [-1.65, 0], B: [-1.5, 1.6],
+      C: [0.2, 1.85], D: [-1.9, -2.0], E: [1.9, 1.5], F: [1.8, -1.5] };
+    var heights = { Depot: 1.55, A: 1.85, B: 2.25, C: 2.55, D: 1.5, E: 1.85, F: 1.8 };
+    Object.keys(stops).forEach(function (name) {
+      var p = point(name), offset = offsets[name];
+      building(world, name, p.x + offset[0], p.z + offset[1]);
+      world.disc(p.x, 0.04, p.z, model.pair.indexOf(name) >= 0 && step <= 1 ? 0.39 : 0.21,
+        model.pair.indexOf(name) >= 0 && step <= 1 ? "#D9A32B" : "#F8FAF6");
+      var index = shown.indexOf(name);
+      world.label(p.x + offset[0], heights[name], p.z + offset[1],
+        name === "Depot" ? "Depot" : name + " " + stops[name].building,
+        { color: "#233547", key: "campus-leg-" + index });
+    });
+    // A few trees and a central lawn distinguish a campus from a warehouse yard.
+    [[-2.9, 2.6], [-2.0, 2.0], [3.4, 6.8], [-9.0, -3.0]].forEach(function (p) {
+      world.box(p[0], 0.03, p[1], 0.12, 0.48, 0.12, "#8E7359");
+      world.box(p[0], 0.51, p[1], 0.62, 0.52, 0.62, "#56855C");
+      world.disc(p[0], 1.04, p[1], 0.38, "#6D9868");
+    });
+    if (step >= 2) world.path(routePath(model.initialRoute, true),
+      { color: grey, width: 3, dashed: true, opacity: 0.5 });
+    var routeColor = step >= 5 ? green : step >= 2 && step < 4 ? orange : blue;
+    world.path(routePath(shown, true), { color: routeColor, width: 4, opacity: 0.95 });
+    if (selected >= 0) {
+      var leg = legs(shown)[selected], path = legPath(leg);
+      world.path(path, { color: pink, width: 7 });
+      var mid = walk(path, 0.5);
+      world.label(mid.x, 0.7, mid.z, leg.from + " to " + leg.to + ": " + leg.length,
+        { color: pink, small: true, key: "campus-leg-" + selected });
+    }
+    var position = { x: point("Depot").x, z: point("Depot").z, axis: "z", sign: 1 };
+    if (step === 2) position = walk(routePath(model.candidate, false), progress);
+    if (step === 3) position = walk(legPath(legs(model.candidate).slice(-1)[0]), progress);
+    cart(world, position);
+    world.label(position.x, 1.27, position.z, "Campus cart", { color: "#214F70", small: true });
+  }
+
+  function details(context) {
+    var model = context.model, step = context.step, route = routeFor(model, step);
+    var selected = selection(context.inspect, route), roadLegs = legs(route);
+    var title = step < 2 ? "Starting tour: given road lengths" :
+      step < 4 ? "Candidate road lengths" : "Retained current tour";
+    var text = '<h3 class="detail-title">' + title + '</h3>';
+    text += '<p class="note">Road length = horizontal gap + vertical gap. Click a stop or road row to inspect its outgoing leg. Campus locations are schematic; passing a junction is different from making its scheduled delivery.</p>';
+    text += '<p class="subtle">Blue: starting/current route. Amber: candidate. Green: final saved best. Grey dashed: starting route for comparison.</p>';
+    text += '<div class="table-scroll"><table class="data-table"><thead><tr>' +
+      '<th scope="col">Road leg</th><th scope="col">Horizontal</th>' +
+      '<th scope="col">Vertical</th><th scope="col">Road units</th></tr></thead><tbody>';
+    roadLegs.forEach(function (leg, i) {
+      var pending = step === 2 && i === roadLegs.length - 1;
+      text += '<tr' + (selected === i ? ' class="selected"' : '') + '><th scope="row">' +
+        '<button type="button" data-inspect="campus-leg-' + i + '" aria-pressed="' +
+        (selected === i ? 'true' : 'false') + '">' + escape(leg.from) + ' &rarr; ' + escape(leg.to) +
+        '</button></th><td>' + leg.horizontal + '</td><td>' + leg.vertical + '</td><td>' +
+        (pending ? 'Close the tour next' : leg.length) + '</td></tr>';
+    });
+    text += '</tbody></table></div>';
+    if (step < 2) text += '<p><b>Starting closed tour:</b> ' + escape(routeText(model.initialRoute)) +
+      '. Length ' + model.initialLength + ' road units. Current and best checked both start here.</p>';
+    else if (step >= 3) text += '<p><b>Measured candidate:</b> ' + model.candidateLength +
+      ' road units. <b>Current:</b> ' + (step < 4 ? model.initialLength : model.currentLength) +
+      '. <b>' + (step < 5 ? 'Saved best (update pending)' : 'Best checked') + ':</b> ' + (step < 5 ? model.initialLength : model.bestLength) +
+      ' road units. The green final route is the best of the two routes checked.</p>';
+    return text;
+  }
+
+  function code(settings) {
+    var pair = moveFor(settings).pair;
+    return [
+      'STOPS = {"Depot": (0, 0), "A": (0, 2), "B": (0, 4),',
+      '         "C": (3, 4), "D": (3, 2), "E": (5, 2), "F": (5, 0)}',
+      'START = ["Depot", "A", "C", "B", "D", "E", "F"]',
+      'PAIR = (' + JSON.stringify(pair[0]) + ', ' + JSON.stringify(pair[1]) + ')',
+      '',
+      'def distance(a, b):',
+      '    xa, ya = STOPS[a]',
+      '    xb, yb = STOPS[b]',
+      '    return abs(xa - xb) + abs(ya - yb)',
+      '',
+      'def tour_length(route):',
+      '    return sum(distance(a, b) for a, b in zip(route, route[1:] + route[:1]))',
+      '',
+      'def swap_stops(route, first, second):',
+      '    result = route.copy()',
+      '    i, j = result.index(first), result.index(second)',
+      '    result[i], result[j] = result[j], result[i]',
+      '    return result',
+      '',
+      'current = START.copy()',
+      'current_length = tour_length(current)',
+      'best = current.copy()',
+      'best_length = current_length',
+      '',
+      'candidate = swap_stops(current, *PAIR)',
+      'candidate_length = tour_length(candidate)',
+      'for a, b in zip(candidate, candidate[1:] + candidate[:1]):',
+      '    print(a, "->", b, distance(a, b), "road units")',
+      'print("Starting length:", current_length)',
+      'print("Candidate length:", candidate_length)',
+      'if candidate_length < current_length:',
+      '    current = candidate',
+      '    current_length = candidate_length',
+      'if current_length < best_length:',
+      '    best = current.copy()',
+      '    best_length = current_length',
+      'assert sorted(best) == sorted(START) and best[0] == "Depot"',
+      'print("Current:", current_length, "road units")',
+      'print("Best checked:", best_length, "road units")',
+      'print("Best route:", best + [best[0]])'
+    ].join("\n");
+  }
+
+  registerScene({
+    id: "metaheuristics", number: 3, label: "Metaheuristics",
+    title: "Improve a campus delivery tour",
+    summary: "Try a changed visit order, measure the complete road journey, and retain the best tour checked.",
+    accent: "#adc3ff", weeks: "Weeks 9-11",
+    camera: { x: 0, z: 0, scale: 0.89, yaw: -0.58, pitch: 0.69 },
+    initial: { swap: "BC" },
+    controls: [{ key: "swap", label: "Proposed swap", options: [
+      { value: "BC", label: "Swap B and C" },
+      { value: "AB", label: "Swap A and B" },
+      { value: "DE", label: "Swap D and E" }
+    ] }],
+    questionNote: "Six customer stops, one depot, and a return journey. Distances are campus road units.",
+    question: function (settings, model) {
+      return { prompt: "The starting closed tour is " + model.initialLength +
+        " road units. If we swap the visits to " + moveFor(settings).label +
+        ", will the candidate's complete journey be shorter, the same length, or longer?",
+        choices: [{ value: "shorter", label: "Shorter" }, { value: "same", label: "The same length" },
+          { value: "longer", label: "Longer" }] };
+    },
+    build: build,
+    judge: function (choice, settings, model) {
+      var expected = model.candidateLength < model.initialLength ? "shorter" :
+        model.candidateLength === model.initialLength ? "same" : "longer";
+      var feedback = "Swapping " + moveFor(settings).label + " gives " + model.candidateLength +
+        " road units, including the return, compared with " + model.initialLength + " initially. ";
+      feedback += expected === "shorter" ? "It saves " + (model.initialLength - model.candidateLength) +
+        " units, so keep the candidate." : expected === "same" ?
+        "A different ordering can tie the same score. The strict improvement rule keeps the starting tour." :
+        "It adds " + (model.candidateLength - model.initialLength) + " units, so retain the starting tour.";
+      return { correct: choice === expected, feedback: feedback };
+    },
+    draw: draw, details: details, code: code
+  });
+}());
+
+(function () {
+  "use strict";
+
+  var SOURCE = {
+    conveyor: "C2",
+    stop: "09:20",
+    restart: "09:32",
+    note: "C2 stopped at 09:20 and restarted at 09:32. C3 continued running."
+  };
+  var QUOTE = "C2 stopped at 09:20 and restarted at 09:32.";
+  var FIXTURES = [
+    { name: "A", conveyor: "C3", downtime_minutes: 12, evidence: QUOTE },
+    { name: "B", conveyor: "C2", downtime_minutes: 12, evidence: QUOTE }
+  ];
+  var COLORS = {
+    ground: "#dce5e4", lower: "#f1eee5", upper: "#d4e8e6",
+    wall: "#e7e0d3", steel: "#738a92", frame: "#506f7c",
+    belt: "#274956", roller: "#a6bdc3", crate: "#d8aa5d",
+    ink: "#254652", muted: "#607780", yellow: "#efc052",
+    teal: "#147d76", pink: "#bd326b", blue: "#27729d"
+  };
+
+  function esc(value) {
+    return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function minutes(clock) {
+    var parts = clock.split(":").map(Number);
+    return parts[0] * 60 + parts[1];
+  }
+
+  function fieldsOK(record) {
+    if (!record || typeof record !== "object" || Array.isArray(record)) return false;
+    var keys = Object.keys(record).sort().join("|");
+    return keys === "conveyor|downtime_minutes|evidence" &&
+      typeof record.conveyor === "string" && record.conveyor.trim() !== "" &&
+      typeof record.downtime_minutes === "number" &&
+      Number.isFinite(record.downtime_minutes) && record.downtime_minutes >= 0 &&
+      typeof record.evidence === "string" && record.evidence.trim() !== "";
+  }
+
+  function sourceOK(record, source, duration) {
+    return fieldsOK(record) && record.conveyor === source.conveyor &&
+      record.downtime_minutes === duration && source.note.indexOf(record.evidence) >= 0;
+  }
+
+  function wantsSource(settings) {
+    return settings.check !== "fields";
+  }
+
+  function pythonLines(settings) {
+    var raw = FIXTURES.map(function (item) {
+      return { conveyor: item.conveyor, downtime_minutes: item.downtime_minutes,
+        evidence: item.evidence };
+    });
+    return [
+      "import json",
+      "import math",
+      "",
+      "# Verified maintenance record; the responses below are scripted examples.",
+      "verified = {",
+      "    'conveyor': 'C2', 'stop': '09:20', 'restart': '09:32',",
+      "    'note': ('C2 stopped at 09:20 and restarted at 09:32. '",
+      "             'C3 continued running.')",
+      "}",
+      "responses = json.loads(r'''" + JSON.stringify(raw, null, 4) + "''')",
+      "",
+      "def clock_minutes(clock):",
+      "    hours, mins = map(int, clock.split(':'))",
+      "    return hours * 60 + mins",
+      "",
+      "expected_minutes = (clock_minutes(verified['restart'])",
+      "                    - clock_minutes(verified['stop']))",
+      "",
+      "def fields_ok(record):",
+      "    expected = {'conveyor', 'downtime_minutes', 'evidence'}",
+      "    return (isinstance(record, dict) and set(record) == expected",
+      "            and type(record['conveyor']) is str",
+      "            and bool(record['conveyor'].strip())",
+      "            and type(record['downtime_minutes']) in (int, float)",
+      "            and math.isfinite(record['downtime_minutes'])",
+      "            and record['downtime_minutes'] >= 0",
+      "            and type(record['evidence']) is str",
+      "            and bool(record['evidence'].strip()))",
+      "",
+      "def source_ok(record):",
+      "    return (fields_ok(record)",
+      "            and record['conveyor'] == verified['conveyor']",
+      "            and record['downtime_minutes'] == expected_minutes",
+      "            and record['evidence'] in verified['note'])",
+      "",
+      "check_source = " + (wantsSource(settings) ? "True" : "False"),
+      "for name, record in zip(('A', 'B'), responses):",
+      "    shape = fields_ok(record)",
+      "    supported = source_ok(record)",
+      "    passes = supported if check_source else shape",
+      "    print(name, 'fields:', shape, 'source:', supported, 'selected:', passes)"
+    ].join("\n").split("\n");
+  }
+
+  function lineNumbers(lines, needles) {
+    return needles.map(function (needle) {
+      return lines.findIndex(function (line) { return line.indexOf(needle) >= 0; }) + 1;
+    }).filter(function (line) { return line > 0; });
+  }
+
+  function pickInfo(inspect, step) {
+    if (inspect === "response-a") return { asset: "C3", response: "A" };
+    if (inspect === "response-b") return { asset: "C2", response: "B" };
+    if (inspect === "C3") return { asset: "C3", response: "A" };
+    if (inspect === "C2" || inspect === "source") return { asset: "C2", response: "B" };
+    return step === 3 ? { asset: "C3", response: "A" } : { asset: "C2", response: "B" };
+  }
+
+  function outline(world, x, y, z, length, depth, color, width) {
+    world.path([
+      [x - length / 2, y, z - depth / 2], [x + length / 2, y, z - depth / 2],
+      [x + length / 2, y, z + depth / 2], [x - length / 2, y, z + depth / 2],
+      [x - length / 2, y, z - depth / 2]
+    ], { color: color, width: width || 3, opacity: 0.95 });
+  }
+
+  function conveyor(world, x, z, base, running, phase) {
+    var length = 8.4;
+    [-2.9, 2.9].forEach(function (dx) {
+      [-0.59, 0.59].forEach(function (dz) {
+        world.box(x + dx, base, z + dz, 0.24, 0.92, 0.24, COLORS.steel);
+      });
+    });
+    world.box(x, base + 0.82, z, length, 0.3, 1.72, COLORS.frame);
+    world.plane(x, base + 1.13, z, length - 0.24, 1.34, COLORS.belt);
+    for (var i = 0; i < 10; i++) {
+      world.box(x - 3.65 + i * 0.81, base + 1.14, z, 0.13, 0.055, 1.27,
+        COLORS.roller);
+    }
+    [-0.8, 0.8].forEach(function (dz) {
+      world.box(x, base + 1.23, z + dz, length + 0.15, 0.13, 0.1, COLORS.steel);
+    });
+    [0.16, 0.47, 0.78].forEach(function (start) {
+      var position = (start + (running ? phase * 0.2 : 0)) % 1;
+      world.box(x - 3.5 + position * 7, base + 1.205, z, 0.82, 0.63, 0.85,
+        COLORS.crate);
+    });
+    world.box(x - 4.78, base, z + 0.4, 0.75, 1.35, 0.68, COLORS.steel);
+    world.disc(x - 4.78, base + 1.37, z + 0.4, 0.18,
+      running ? COLORS.teal : COLORS.pink);
+  }
+
+  function terminal(world, x, z, color) {
+    world.box(x, 0.15, z, 1.6, 0.28, 1.05, COLORS.steel);
+    world.box(x, 0.43, z, 0.3, 0.83, 0.35, COLORS.steel);
+    world.box(x, 1.26, z, 1.85, 1.02, 0.22, color);
+  }
+
+  registerScene({
+    id: "ai",
+    number: 4,
+    label: "AI and evidence",
+    title: "Right duration, wrong conveyor?",
+    summary: "Check two scripted LLM-format responses against a verified maintenance record.",
+    accent: "#ffaece",
+    weeks: "Weeks 12-14",
+    camera: { x: 0, y: 0.45, z: 0.2, scale: 0.79, yaw: -0.58, pitch: 0.63 },
+    initial: { check: "source" },
+    controls: [{
+      key: "check", label: "Python check to predict",
+      options: [
+        { value: "source", label: "Expected fields + verified source" },
+        { value: "fields", label: "Expected fields only" }
+      ]
+    }],
+    questionNote: "Both responses are synthetic, scripted illustrations. No LLM or API is called.",
+
+    question: function (settings) {
+      return {
+        prompt: wantsSource(settings) ?
+          "Which scripted response will pass the expected-field check AND match the verified source?" :
+          "Which scripted response will pass the expected-field check alone?",
+        choices: [
+          { value: "both", label: "Both A and B" },
+          { value: "A", label: "A only" },
+          { value: "B", label: "B only" },
+          { value: "neither", label: "Neither response" }
+        ]
+      };
+    },
+
+    build: function (settings) {
+      var source = Object.assign({}, SOURCE);
+      var duration = minutes(source.restart) - minutes(source.stop);
+      var reports = FIXTURES.map(function (item) {
+        var record = { conveyor: item.conveyor, downtime_minutes: item.downtime_minutes,
+          evidence: item.evidence };
+        var shape = fieldsOK(record), supported = sourceOK(record, source, duration);
+        return { name: item.name, record: record, shape: shape, supported: supported,
+          passes: wantsSource(settings) ? supported : shape };
+      });
+      var lines = pythonLines(settings);
+      return {
+        source: source, duration: duration, reports: reports,
+        revealAt: wantsSource(settings) ? 3 : 2,
+        steps: [
+          {
+            title: "09:20 - the lower conveyor stops",
+            body: "The verified record names C2 on Level 0. Its belt stops while C3 on the raised level keeps running. Select a conveyor or a response to inspect the matching asset.",
+            metrics: [{ label: "Clock", value: "09:20" },
+              { label: "Recorded event", value: "C2 stopped" }],
+            lines: lineNumbers(lines, ["verified =", "'conveyor': 'C2'"])
+          },
+          {
+            title: "09:32 - calculate the recorded interval",
+            body: "C2 restarts at 09:32. Python converts both clock readings to minutes, then subtracts: 572 - 560 = 12 minutes. The interval belongs to the asset named in the verified record.",
+            metrics: [{ label: "Stop to restart", value: "09:20 to 09:32" },
+              { label: "Calculated interval", value: duration + " min" }],
+            lines: lineNumbers(lines, ["def clock_minutes", "expected_minutes ="])
+          },
+          {
+            title: "Both examples fit the expected fields",
+            body: "A and B each contain conveyor, downtime_minutes and evidence, with the expected types. Both state 12 minutes. This check accepts their structure; it has not established which conveyor was stopped.",
+            metrics: [{ label: "A: expected fields", value: "Pass" },
+              { label: "B: expected fields", value: "Pass" }],
+            lines: lineNumbers(lines, ["def fields_ok", "expected =", "shape ="])
+          },
+          {
+            title: "Follow the quotation back to its asset",
+            body: "Both examples quote the real C2 event. A labels that event C3, so its correct duration is attached to the wrong conveyor. B labels it C2 and matches the verified asset and interval. Quote presence alone is not enough: the cited event must support the fields.",
+            metrics: [{ label: "A: source comparison", value: "Review - wrong asset" },
+              { label: "B: source comparison", value: "Matches C2 record" }],
+            lines: lineNumbers(lines, ["def source_ok", "record['conveyor'] ==", "supported ="])
+          },
+          {
+            title: wantsSource(settings) ? "Keep B as the checked candidate" :
+              "Fields-only checking would let both through",
+            body: wantsSource(settings) ?
+              "The selected check passes B and sends A for review. A reader verifies the source meaning; Python applies those verified facts consistently. The two scripts illustrate a failure mode, not the measured accuracy of an LLM." :
+              "The selected fields-only gate passes both examples, including the wrong conveyor in A. Add the verified-source comparison before using an extracted record. This offline illustration does not measure a real LLM.",
+            metrics: [{ label: "Selected check", value: wantsSource(settings) ?
+              "Fields + source" : "Fields only" },
+              { label: "Responses passing this check", value: wantsSource(settings) ?
+                "B" : "A and B" }],
+            lines: lineNumbers(lines, ["check_source =", "passes =", "print(name"])
+          }
+        ]
+      };
+    },
+
+    judge: function (choice, settings) {
+      var expected = wantsSource(settings) ? "B" : "both";
+      return {
+        correct: choice === expected,
+        feedback: wantsSource(settings) ?
+          "B passes both checks. A has the right 12-minute duration but names C3; the verified event and its quote name C2." :
+          "Both pass the expected-field check. That is a structure result, not confirmation that both name the correct conveyor. Source comparison rejects A."
+      };
+    },
+
+    draw: function (world, state) {
+      var step = state.step, progress = Math.max(0, Math.min(1, state.progress || 0));
+      var selected = pickInfo(state.inspect, step);
+      var lowerBase = 0.32, upperBase = 2.92;
+      var c2Running = step !== 0;
+      var clock = step < 0 ? "09:19" : step === 0 ? "09:20" : "09:32";
+
+      world.plane(0, 0, 0, 23, 17, COLORS.ground);
+      world.box(-5, 0.05, 0, 11.3, 0.27, 13.5, COLORS.lower);
+      // A raised east hall, supported above the ground, gives the factory its step.
+      [1.1, 9.4].forEach(function (x) {
+        [-5.9, 2.1].forEach(function (z) {
+          world.box(x, 0.05, z, 0.45, 2.55, 0.45, COLORS.steel);
+        });
+      });
+      world.box(5.1, 2.6, -2, 10.3, 0.32, 10.2, COLORS.upper);
+      world.box(-5.1, 0.32, -6.5, 11.1, 2.0, 0.27, COLORS.wall);
+      world.box(5.1, 2.92, -6.95, 10.3, 2.0, 0.27, COLORS.wall);
+      [-9.2, -5.7, -2.2].forEach(function (x) {
+        world.box(x, 0.32, -6.33, 0.22, 2.13, 0.25, COLORS.steel);
+      });
+      [1.1, 5.1, 9.3].forEach(function (x) {
+        world.box(x, 2.92, -6.79, 0.22, 2.13, 0.25, COLORS.steel);
+      });
+      for (var stair = 0; stair < 5; stair++) {
+        world.box(2.2, 0.1, 6.15 - stair * 0.76, 2.35, 0.5 * (stair + 1), 0.82,
+          stair % 2 ? COLORS.steel : COLORS.yellow);
+      }
+      world.box(7.1, 3.0, 2.94, 6.2, 0.13, 0.12, COLORS.steel);
+      [4.1, 7.1, 10.1].forEach(function (x) {
+        world.box(x, 2.92, 2.94, 0.12, 1.0, 0.12, COLORS.steel);
+      });
+      world.box(7.1, 3.92, 2.94, 6.2, 0.1, 0.1, COLORS.steel);
+
+      conveyor(world, -5.1, 1.1, lowerBase, c2Running, progress);
+      conveyor(world, 5.1, -2.45, upperBase, true, progress + 0.17);
+      world.box(-8.8, 0.32, -3.65, 1.8, 1.8, 0.22, COLORS.yellow);
+      world.box(-8.8, 0.32, -3.65, 0.28, 0.72, 0.7, COLORS.steel);
+      terminal(world, -7.5, 5.65,
+        step >= 3 ? COLORS.pink : step >= 2 ? COLORS.teal : COLORS.blue);
+      terminal(world, -4.35, 5.65, step >= 2 ? COLORS.teal : COLORS.blue);
+      world.box(-0.9, 0.32, -4.5, 1.0, 0.8, 1.0, COLORS.crate);
+      world.box(-0.9, 1.12, -4.5, 0.82, 0.65, 0.82, COLORS.crate);
+
+      var activeColor = step >= 3 && selected.asset === "C3" ? COLORS.pink : COLORS.yellow;
+      if (selected.asset === "C2") {
+        outline(world, -5.1, lowerBase + 1.4, 1.1, 9.0, 2.15,
+          step >= 3 ? COLORS.teal : activeColor, 4);
+      } else {
+        outline(world, 5.1, upperBase + 1.4, -2.45, 9.0, 2.15, activeColor, 4);
+      }
+      if (step >= 3) {
+        outline(world, -5.1, lowerBase + 1.37, 1.1, 8.85, 2.02, COLORS.teal, 2);
+        if (selected.asset === "C3") {
+          world.path([[5.1, upperBase + 1.75, -2.45], [0.3, 5.3, 0.5],
+            [-5.1, lowerBase + 1.75, 1.1]],
+          { color: COLORS.pink, width: 3, dashed: true, opacity: 0.85 });
+          world.label(0.3, 5.55, 0.5, "Compare with C2 source", { color: COLORS.pink,
+            key: "source", small: true });
+        }
+      }
+      world.label(-5.1, lowerBase + 2.7, 1.1,
+        "C2 | Level 0" + (step === 0 ? " | STOPPED" : step >= 1 ? " | RUNNING" : ""),
+        { color: step === 0 ? COLORS.pink : COLORS.ink, key: "C2" });
+      world.label(5.1, upperBase + 2.7, -2.45,
+        "C3 | Level 1" + (step >= 0 ? " | RUNNING" : ""),
+        { color: COLORS.ink, key: "C3" });
+      world.label(-8.8, 2.75, -3.65, "Source note", { color: COLORS.ink, key: "source" });
+      world.label(-7.5, 2.85, 5.65, "Scripted A", { color: step >= 3 ? COLORS.pink :
+        COLORS.ink, key: "response-a", small: true });
+      world.label(-4.35, 2.85, 5.65, "Scripted B", { color: step >= 3 ? COLORS.teal :
+        COLORS.ink, key: "response-b", small: true });
+      world.label(7.4, 3.3, 1.5, "Raised mezzanine", { color: COLORS.muted, small: true });
+      world.label(0, 0.45, 7.75, "Factory clock " + clock, { color: COLORS.ink,
+        key: "source", small: true });
+    },
+
+    details: function (state) {
+      var model = state.model, step = state.step, inspect = state.inspect || "";
+      var selection = pickInfo(inspect, step);
+      var h = '<p class="note">Synthetic, scripted examples. This scene makes no LLM '
+        + 'or network call; Python is a readable reference, not executed by this page.</p>';
+      h += '<h3 class="detail-title">Verified maintenance note</h3>'
+        + '<p>' + esc(model.source.note) + '</p>'
+        + '<p><button type="button" data-inspect="source" aria-pressed="'
+        + (inspect === "source") + '">Inspect source asset</button></p>';
+      h += '<h3 class="detail-title">Two illustrative structured responses</h3>'
+        + '<div class="table-scroll"><table class="data-table"><thead><tr>'
+        + '<th scope="col">Response</th><th scope="col">conveyor</th>'
+        + '<th scope="col">downtime_minutes</th></tr></thead><tbody>';
+      model.reports.forEach(function (item) {
+        var key = "response-" + item.name.toLowerCase();
+        h += '<tr' + (inspect === key ? ' class="selected"' : '') + '>'
+          + '<th scope="row"><button type="button" data-inspect="' + key
+          + '" aria-pressed="' + (inspect === key) + '">' + esc(item.name)
+          + '</button></th><td>' + esc(item.record.conveyor) + '</td><td>'
+          + item.record.downtime_minutes + '</td></tr>';
+      });
+      h += '</tbody></table></div><p class="subtle">Both cite this supplied quote: '
+        + '<q>' + esc(QUOTE) + '</q></p>';
+      if (step >= 2) {
+        h += '<p><strong>Expected-field check:</strong> A passes; B passes. Each has '
+          + 'exactly the expected keys, a conveyor string, a finite nonnegative numeric '
+          + 'duration and a nonblank evidence string.</p>';
+      }
+      if (step >= 3) {
+        h += '<h3 class="detail-title">Compare the fields with verified evidence</h3>'
+          + '<div class="table-scroll"><table class="data-table"><thead><tr>'
+          + '<th scope="col">Check</th><th scope="col">A</th><th scope="col">B</th>'
+          + '</tr></thead><tbody><tr><th scope="row">Duration matches interval</th>'
+          + '<td>Yes</td><td>Yes</td></tr><tr><th scope="row">Quote occurs in note</th>'
+          + '<td>Yes</td><td>Yes</td></tr><tr><th scope="row">Asset matches C2 event</th>'
+          + '<td class="negative">No: labels C3</td><td class="positive">Yes: labels C2</td>'
+          + '</tr></tbody></table></div>'
+          + '<p class="note">The highlighted asset is ' + esc(selection.asset)
+          + '. Compare its level and label with the C2 event. A reader supplies '
+          + 'the verified interpretation; code checks the resulting fields.</p>';
+      } else {
+        h += '<p class="subtle">Choose a prediction before stepping. Selecting an '
+          + 'asset changes the visual focus and does not reveal a verdict.</p>';
+      }
+      return h;
+    },
+
+    code: function (settings) {
+      return pythonLines(settings).join("\n");
+    }
+  });
+}());
+</script>
+  <script>
+"use strict";
+
+const element = id => document.getElementById(id);
+const canvas = element("scene-canvas");
+const renderer = new SceneRenderer(canvas);
+const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+const sceneStates = new Map();
+let activeIndex = 0;
+let view = "3d";
+let playTimer = null;
+let replayPaused = false;
+let paintRequest = null;
+let transitionStart = null;
+let drag = null;
+
+const defaultCamera = {x: 0, y: 0, z: 0, scale: 1, yaw: -.56, pitch: .63};
+const selectedScene = () => SCENES[activeIndex];
+const state = () => sceneStates.get(selectedScene().id);
+const currentEvent = () => state().model.steps[state().index];
+const isRevealed = () => state().index >= state().model.revealAt;
+
+function announce(message) {
+  element("announcement").textContent = message;
+}
+
+function cameraFor(scene) {
+  return {...defaultCamera, ...scene.camera, zoom: 1};
+}
+
+function newState(scene, settings = scene.initial) {
+  return {
+    settings: {...settings}, model: scene.build(settings), index: -1,
+    choice: null, inspect: null, pythonOpen: false, answerSeen: false, camera: cameraFor(scene),
+  };
+}
+
+function make(tag, className, content) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (content !== undefined) node.textContent = content;
+  return node;
+}
+
+function setTabs() {
+  const tabs = element("tabs");
+  SCENES.forEach((scene, index) => {
+    const button = make("button", "tab");
+    button.type = "button";
+    button.id = `tab-${scene.id}`;
+    button.dataset.sceneIndex = String(index);
+    button.setAttribute("role", "tab");
+    button.setAttribute("aria-controls", "lab");
+    button.style.setProperty("--tab-color", scene.accent || "#f5bd72");
+    const dot = make("span", "topic-dot");
+    dot.setAttribute("aria-hidden", "true");
+    button.append(dot, make("span", null, scene.label));
+    button.addEventListener("click", () => activate(index));
+    tabs.append(button);
+  });
+  tabs.addEventListener("keydown", event => {
+    if (!event.target.matches("[role=tab]")) return;
+    let index = activeIndex;
+    if (event.key === "ArrowRight") index = (index + 1) % SCENES.length;
+    else if (event.key === "ArrowLeft") index = (index + SCENES.length - 1) % SCENES.length;
+    else if (event.key === "Home") index = 0;
+    else if (event.key === "End") index = SCENES.length - 1;
+    else return;
+    event.preventDefault();
+    event.stopPropagation();
+    activate(index);
+    element(`tab-${selectedScene().id}`).focus();
+  });
+}
+
+function activate(index) {
+  stopReplay();
+  activeIndex = index;
+  const scene = selectedScene();
+  if (!sceneStates.has(scene.id)) sceneStates.set(scene.id, newState(scene));
+  element("lab").style.setProperty("--accent", scene.accent || "#f5bd72");
+  element("lab").setAttribute("aria-labelledby", `tab-${scene.id}`);
+  for (const button of element("tabs").children) {
+    const selected = Number(button.dataset.sceneIndex) === index;
+    button.setAttribute("aria-selected", String(selected));
+    button.tabIndex = selected ? 0 : -1;
+  }
+  element("scene-topic").textContent = scene.weeks ? `${scene.label} · ${scene.weeks}` : scene.label;
+  element("scene-title").textContent = scene.title;
+  element("scene-summary").textContent = scene.summary;
+  render();
+}
+
+function contexts() {
+  const {settings, model, index, inspect} = state();
+  return {settings, model, step: index, inspect, view};
+}
+
+function renderSettings() {
+  const scene = selectedScene();
+  const {settings, index} = state();
+  const controls = typeof scene.controls === "function" ? scene.controls(settings, index) : (scene.controls || []);
+  const panel = element("settings");
+  const focusedId = panel.contains(document.activeElement) ? document.activeElement.id : null;
+  panel.replaceChildren();
+  element("settings-panel").hidden = !controls.length;
+  for (const control of controls) {
+    const label = make("label", null, control.label);
+    const select = make("select");
+    select.id = `setting-${control.key}`;
+    select.dataset.setting = control.key;
+    label.htmlFor = select.id;
+    for (const option of control.options) {
+      const item = make("option", null, option.label);
+      item.value = option.value;
+      select.append(item);
+    }
+    select.value = String(settings[control.key]);
+    label.append(select);
+    panel.append(label);
+  }
+  if (focusedId) element(focusedId)?.focus({preventScroll: true});
+}
+
+function renderPrediction() {
+  const scene = selectedScene();
+  const run = state();
+  const question = scene.question(run.settings, run.model);
+  element("prompt").textContent = question.prompt;
+  const note = element("prediction-note");
+  note.textContent = scene.questionNote || "";
+  note.hidden = !note.textContent;
+  const choices = element("choices");
+  const focusedChoice = choices.contains(document.activeElement) ? document.activeElement.dataset.choice : null;
+  choices.replaceChildren();
+  question.choices.forEach(({value, label}, index) => {
+    const button = make("button", "choice");
+    button.type = "button";
+    button.dataset.choice = value;
+    button.setAttribute("aria-pressed", String(run.choice === value));
+    button.disabled = run.index >= 0 || playTimer !== null;
+    const letter = make("span", "option-letter", `${String.fromCharCode(65 + index)}.`);
+    letter.setAttribute("aria-hidden", "true");
+    button.append(letter, make("span", null, label));
+    choices.append(button);
+    if (focusedChoice === value && !button.disabled) button.focus({preventScroll: true});
+  });
+  const feedback = element("feedback");
+  if (run.choice !== null && isRevealed()) {
+    const result = scene.judge(run.choice, run.settings, run.model);
+    feedback.hidden = false;
+    feedback.classList.toggle("correct", result.correct);
+    feedback.textContent = `${result.correct ? "Prediction supported. " : "Check your prediction. "}${result.feedback}`;
+  } else {
+    feedback.hidden = true;
+    feedback.textContent = "";
+  }
+}
+
+function renderReadout() {
+  const run = state();
+  const event = currentEvent();
+  element("event-kicker").textContent = event ? `Event ${run.index + 1} of ${run.model.steps.length}` : "Before the first event";
+  element("event-title").textContent = event ? event.title : "Ready to run";
+  element("event-body").textContent = event ? event.body : "Choose a prediction, then step through the scenario.";
+  element("step-count").textContent = run.index < 0 ? `${run.model.steps.length} events` : `Event ${run.index + 1} / ${run.model.steps.length}`;
+  element("scene-position").textContent = event ? `Event ${run.index + 1}` : "Initial state";
+  const mobileEvent = element("mobile-event");
+  mobileEvent.hidden = !event;
+  mobileEvent.textContent = event ? event.body : "";
+  const metrics = element("event-metrics");
+  metrics.hidden = !event?.metrics?.length;
+  metrics.replaceChildren(...(event?.metrics || []).map(metric => {
+    const pair = make("div");
+    pair.append(make("dt", null, metric.label), make("dd", null, String(metric.value)));
+    return pair;
+  }));
+  const track = element("event-track");
+  track.replaceChildren(...run.model.steps.map((item, index) => {
+    const visited = run.index >= index;
+    const node = make("li", index === run.index ? "done active" : visited ? "done" : "pending");
+    const number = make("span", "event-number", String(index + 1));
+    if (index === run.index) node.setAttribute("aria-current", "step");
+    node.append(number);
+    if (visited) node.append(make("span", null, item.short || item.title));
+    return node;
+  }));
+}
+
+function renderTransport() {
+  const run = state();
+  const atEnd = run.index === run.model.steps.length - 1;
+  element("step").disabled = run.choice === null || atEnd;
+  element("replay").disabled = run.choice === null;
+  element("replay").textContent = playTimer !== null ? "Ⅱ Pause" : replayPaused ? "▶ Resume" : "↻ Replay";
+  element("back").disabled = run.index < 0;
+  element("reset").disabled = run.choice === null && run.index < 0 && run.inspect === null;
+}
+
+function renderDetails() {
+  const scene = selectedScene();
+  const panel = element("details-panel");
+  const target = panel.contains(document.activeElement) ? document.activeElement.dataset.inspect : null;
+  const html = scene.details ? scene.details(contexts()) : "";
+  panel.hidden = !html;
+  panel.innerHTML = html;
+  if (target !== null) {
+    const replacement = Array.from(panel.querySelectorAll("[data-inspect]")).find(button => button.dataset.inspect === target);
+    replacement?.focus({preventScroll: true});
+  }
+}
+
+function highlightCode(line) {
+  const result = document.createDocumentFragment();
+  const tokens = /(#.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|\b(\d+(?:\.\d+)?)\b|\b(def|if|else|elif|for|in|while|return|from|import|and|or|not|is|True|False|None|lambda|assert|try|except|continue|break)\b/g;
+  let start = 0;
+  for (const match of line.matchAll(tokens)) {
+    result.append(document.createTextNode(line.slice(start, match.index)));
+    const type = match[1] ? "comment" : match[2] ? "str" : match[3] ? "num" : "kw";
+    result.append(make("span", type, match[0]));
+    start = match.index + match[0].length;
+  }
+  result.append(document.createTextNode(line.slice(start)));
+  return result;
+}
+
+function renderCode() {
+  const run = state();
+  if (isRevealed()) run.answerSeen = true;
+  const available = run.answerSeen && run.index >= 0;
+  const open = available && run.pythonOpen;
+  const show = element("show-code");
+  show.disabled = !available;
+  show.setAttribute("aria-expanded", String(open));
+  show.textContent = open ? "Hide Python" : "Show Python";
+  element("stage-python").disabled = !available;
+  element("stage-python").setAttribute("aria-expanded", String(open));
+  element("python-note").textContent = available ? "Run this example in Python 3 with the inputs shown here." : "Available when the result is revealed.";
+  element("python-panel").classList.toggle("expanded", open);
+  element("code-content").hidden = !open;
+  const code = element("python-code");
+  if (!open) {
+    code.replaceChildren();
+    return;
+  }
+  const source = selectedScene().code(run.settings, run.model).trimEnd();
+  const activeLines = new Set(currentEvent()?.lines || []);
+  const rows = source.split("\n").map((line, index) => {
+    const row = make("span", activeLines.has(index + 1) ? "code-line highlight" : "code-line");
+    row.dataset.line = String(index + 1);
+    row.append(highlightCode(line), "\n");
+    return row;
+  });
+  code.replaceChildren(...rows);
+}
+
+function renderViews() {
+  element("view-3d").setAttribute("aria-pressed", String(view === "3d"));
+  element("view-2d").setAttribute("aria-pressed", String(view === "2d"));
+  element("view-label").textContent = view === "3d" ? "3D view" : "Top-down plan view";
+  element("camera-help").textContent = view === "3d" ? "Drag to orbit" : "Top-down camera";
+  canvas.setAttribute("aria-label", `${selectedScene().title}. ${currentEvent()?.title || "Initial state"}. See the event trace and scenario data for details.`);
+}
+
+function render(animate = false) {
+  renderSettings();
+  renderPrediction();
+  renderReadout();
+  renderTransport();
+  renderDetails();
+  renderCode();
+  renderViews();
+  transitionStart = animate && !motionPreference.matches ? performance.now() : null;
+  schedulePaint();
+}
+
+function schedulePaint() {
+  if (paintRequest === null) paintRequest = requestAnimationFrame(paint);
+}
+
+function paint(now) {
+  paintRequest = null;
+  const linear = transitionStart === null ? 1 : clamp((now - transitionStart) / 440, 0, 1);
+  const progress = 1 - (1 - linear) ** 2;
+  const scene = selectedScene();
+  const context = {...contexts(), progress};
+  renderer.draw(world => scene.draw(world, context), state().camera, view);
+  if (linear < 1) schedulePaint();
+  else transitionStart = null;
+}
+
+function setInspect(key) {
+  state().inspect = state().inspect === key ? null : key;
+  renderDetails();
+  schedulePaint();
+}
+
+function stopReplay() {
+  if (playTimer !== null) clearTimeout(playTimer);
+  playTimer = null;
+  replayPaused = false;
+}
+
+function move(delta) {
+  stopReplay();
+  const run = state();
+  if (run.choice === null) return;
+  const next = clamp(run.index + delta, -1, run.model.steps.length - 1);
+  if (next === run.index) { renderTransport(); return; }
+  run.index = next;
+  render(delta > 0);
+  announce(currentEvent()?.title || "Before the first event");
+}
+
+function runReplay() {
+  const run = state();
+  if (run.choice === null) return;
+  if (playTimer !== null) {
+    stopReplay();
+    replayPaused = true;
+    renderPrediction();
+    renderTransport();
+    announce("Replay paused.");
+    return;
+  }
+  const resume = replayPaused;
+  replayPaused = false;
+  if (!resume) run.index = -1;
+  const tick = () => {
+    run.index += 1;
+    if (run.index < run.model.steps.length - 1) playTimer = setTimeout(tick, 1850);
+    else playTimer = null;
+    render(true);
+    announce(currentEvent().title);
+  };
+  playTimer = setTimeout(tick, 480);
+  render();
+  announce(resume ? "Replay resumed." : "Replaying from the start.");
+}
+
+function reset() {
+  stopReplay();
+  const run = state();
+  Object.assign(run, {index: -1, choice: null, inspect: null, pythonOpen: false, answerSeen: false});
+  render();
+  announce("Prediction and event trace reset.");
+  element("choices").querySelector("button")?.focus({preventScroll: true});
+}
+
+element("choices").addEventListener("click", event => {
+  const button = event.target.closest("[data-choice]");
+  if (!button || button.disabled || state().index >= 0) return;
+  if (state().choice !== button.dataset.choice) state().answerSeen = false;
+  state().choice = button.dataset.choice;
+  renderPrediction();
+  renderTransport();
+  announce("Prediction recorded. Step to reveal the first event.");
+});
+element("settings").addEventListener("change", event => {
+  if (!event.target.dataset.setting) return;
+  stopReplay();
+  const scene = selectedScene();
+  const run = state();
+  const settings = {...run.settings, [event.target.dataset.setting]: event.target.value};
+  sceneStates.set(scene.id, {...newState(scene, settings), camera: run.camera});
+  render();
+  announce("Inputs changed. Make a new prediction.");
+});
+element("details-panel").addEventListener("click", event => {
+  const button = event.target.closest("[data-inspect]");
+  if (button) setInspect(button.dataset.inspect);
+});
+element("back").onclick = () => move(-1);
+element("step").onclick = () => move(1);
+element("replay").onclick = runReplay;
+element("reset").onclick = reset;
+
+function setView(mode) {
+  view = mode;
+  renderViews();
+  renderDetails();
+  schedulePaint();
+  announce(mode === "3d" ? "3D view." : "Top-down plan view.");
+}
+element("view-3d").onclick = () => setView("3d");
+element("view-2d").onclick = () => setView("2d");
+element("reset-camera").onclick = () => {
+  state().camera = cameraFor(selectedScene());
+  schedulePaint();
+};
+function zoom(factor) {
+  const camera = state().camera;
+  camera.zoom = clamp(camera.zoom * factor, .68, 1.75);
+  schedulePaint();
+}
+element("zoom-in").onclick = () => zoom(1.12);
+element("zoom-out").onclick = () => zoom(1 / 1.12);
+
+canvas.addEventListener("pointerdown", event => {
+  if (event.button !== 0) return;
+  drag = {id: event.pointerId, x: event.clientX, y: event.clientY, moved: false};
+  canvas.setPointerCapture(event.pointerId);
+});
+canvas.addEventListener("pointermove", event => {
+  if (!drag || drag.id !== event.pointerId || view !== "3d") return;
+  const dx = event.clientX - drag.x;
+  const dy = event.clientY - drag.y;
+  if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+  drag = {...drag, x: event.clientX, y: event.clientY, moved: true};
+  canvas.classList.add("dragging");
+  const camera = state().camera;
+  camera.yaw += dx * .009;
+  camera.pitch = clamp(camera.pitch + dy * .006, .29, 1.33);
+  schedulePaint();
+});
+function finishPointer(event, cancelled) {
+  if (!drag || drag.id !== event.pointerId) return;
+  if (!cancelled && !drag.moved) {
+    const rect = canvas.getBoundingClientRect();
+    const key = renderer.hit(event.clientX - rect.left, event.clientY - rect.top);
+    if (key !== null) setInspect(key);
+  }
+  drag = null;
+  canvas.classList.remove("dragging");
+}
+canvas.addEventListener("pointerup", event => finishPointer(event, false));
+canvas.addEventListener("pointercancel", event => finishPointer(event, true));
+
+function togglePython() {
+  state().pythonOpen = !state().pythonOpen;
+  renderCode();
+  if (state().pythonOpen) element("code-content").scrollIntoView({block: "nearest"});
+}
+element("show-code").onclick = togglePython;
+element("stage-python").onclick = togglePython;
+element("return-to-scene").onclick = () => {
+  element("lab").scrollIntoView({block: "start"});
+  element("lab").focus({preventScroll: true});
+};
+element("copy-code").onclick = async () => {
+  const code = selectedScene().code(state().settings, state().model).trimEnd() + "\n";
+  try {
+    await navigator.clipboard.writeText(code);
+    announce("Python code copied.");
+    const button = element("copy-code");
+    button.textContent = "Copied";
+    setTimeout(() => { button.textContent = "Copy code"; }, 1300);
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(element("python-code"));
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    announce("Code selected. Use your browser’s Copy command.");
+  }
+};
+
+const guide = element("lesson-guide");
+element("open-guide").onclick = () => guide.showModal();
+element("close-guide").onclick = () => guide.close();
+element("fullscreen").onclick = async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {
+    announce("Full screen is unavailable in this browser window.");
+  }
+};
+document.addEventListener("fullscreenchange", () => {
+  const button = element("fullscreen");
+  button.setAttribute("aria-pressed", String(Boolean(document.fullscreenElement)));
+  button.textContent = document.fullscreenElement ? "Exit full screen" : "↗ Full screen";
+  schedulePaint();
+});
+document.addEventListener("keydown", event => {
+  const editing = event.target.closest?.("input, textarea, select, pre, dialog, [contenteditable], [role=tab]");
+  if (editing || guide.open || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+  if (event.key === "ArrowRight" && !element("step").disabled) {
+    event.preventDefault();
+    move(1);
+  } else if (event.key === "ArrowLeft" && !element("back").disabled) {
+    event.preventDefault();
+    move(-1);
+  }
+});
+
+if (!renderer.ctx) {
+  canvas.hidden = true;
+  element("canvas-fallback").hidden = false;
+  for (const id of ["view-3d", "view-2d", "reset-camera", "zoom-in", "zoom-out"]) element(id).disabled = true;
+}
+if (typeof ResizeObserver === "function") new ResizeObserver(schedulePaint).observe(canvas);
+else window.addEventListener("resize", schedulePaint);
+
+SCENES.sort((a, b) => a.number - b.number);
+setTabs();
+activate(0);
+</script>
+<!-- INE315 full-code controls -->
+<script id="ine315-full-code-controls">(() => {
+  const api = window.INE315FullCode;
+  if (!api) return;
+  const byId = id => document.getElementById(id);
+
+  // These slides retain every source line in the DOM when they hide the teaching excerpt.
+  const lectureSource = document.querySelector('#codeframe > #code');
+  if (lectureSource && byId('variants') && byId('copy-code')) {
+    byId('copy-code').before(api.button(lectureSource, () => lectureSource.textContent, () => {
+      const variant = byId('variants').querySelector('[aria-pressed="true"]');
+      return [byId('title').textContent, variant?.textContent].filter(Boolean).join(' · ');
+    }));
+
+    // Keep the existing inline expansion distinct from the larger reading window.
+    const inlineButton = byId('full-code');
+    if (inlineButton) {
+      const labelInline = () => {
+        const label = inlineButton.getAttribute('aria-expanded') === 'true' ? 'Restore excerpt' : 'Expand inline';
+        if (inlineButton.textContent !== label) inlineButton.textContent = label;
+      };
+      labelInline();
+      new MutationObserver(labelInline).observe(inlineButton, {childList: true});
+    }
+    return;
+  }
+
+  function addButtonsWhenRendered(container, selector, attach) {
+    const connected = new WeakSet();
+    const refresh = () => {
+      for (const source of container.querySelectorAll(selector)) {
+        if (connected.has(source)) continue;
+        connected.add(source);
+        attach(source);
+      }
+    };
+    refresh();
+    // The slide and revision renderers replace the immediate children of these containers.
+    new MutationObserver(refresh).observe(container, {childList: true});
+  }
+
+  const openerSource = byId('python-code');
+  if (openerSource && byId('copy-code') && (byId('code-dialog') || byId('python-panel'))) {
+    const title = byId('code-title') || byId('scene-title');
+    byId('copy-code').before(api.button(openerSource, () => openerSource.textContent, () => title.textContent));
+    if (byId('python-panel')) {
+      byId('copy-code').closest('.code-actions').style.flexWrap = 'wrap';
+      byId('copy-code').closest('.code-tools').style.flexWrap = 'wrap';
+    }
+    if (byId('code-dialog') && byId('stage')) {
+      addButtonsWhenRendered(byId('stage'), 'pre.snippet', pre => {
+        pre.before(api.button(pre, () => pre.textContent, () => pre.closest('article').querySelector('h1').textContent));
+      });
+    }
+    return;
+  }
+
+  const card = byId('card');
+  if (card && byId('chips') && byId('jump')) {
+    addButtonsWhenRendered(card, 'pre.code', pre => {
+      const heading = pre.closest('.worked-step')?.querySelector('h2') || byId('activity-title');
+      // The original renderer puts each line in a separate span and draws numbers with CSS.
+      const source = () => Array.from(pre.querySelectorAll('.ln'), row =>
+        row.textContent === ' ' ? '' : row.textContent
+      ).join('\n');
+      pre.before(api.button(pre, source, () => heading.textContent));
+    });
+  }
+})();</script>
+<!-- /INE315 full-code controls --></body>
+</html>

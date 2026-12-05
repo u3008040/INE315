@@ -1,0 +1,435 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INE 315 Spring 2027 | Midterm revision</title><style>
+:root{
+  --bg:#f6f5f3; --card:#ffffff; --ink:#1d1d1f; --mute:#5c5c61; --line:#d6d4cf;
+  --soft:#eeece8; --code:#f3f1ed; --acc:#A93226; --acc-soft:#f6e3e0;
+  --ok:#1e6e46; --ok-soft:#e1f1e8;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#161617; --card:#202022; --ink:#ececee; --mute:#a5a5ab; --line:#3a3a3e;
+    --soft:#2a2a2d; --code:#19191b; --acc:#e06a5c; --acc-soft:#3b2320;
+    --ok:#6fcf9b; --ok-soft:#1c3327;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:14px 16px 28px}
+header{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between}
+header .course{font-weight:700}
+header .sess{color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.chip{font:inherit;font-size:15px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip.on{border-color:var(--acc);color:var(--acc);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;min-height:440px}
+.kind{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.kind .tag{margin-left:8px;color:var(--acc)}
+.kind .tag.gv{color:var(--mute)}
+h1{font-size:26px;line-height:1.25;margin:4px 0 14px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)} .card{padding:16px 14px} h1{font-size:22px}}
+p{margin:0 0 10px}
+ul,ol{margin:0 0 10px;padding-left:22px}
+li{margin:4px 0}
+.small{font-size:15px;color:var(--mute)}
+pre,code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+code{font-size:15.5px;background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre.code{font-size:15.5px;line-height:1.5;background:var(--code);border:1px solid var(--line);border-radius:8px;margin:0 0 12px;padding:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+pre.code .ln{display:block;padding:0 12px 0 46px;position:relative;border-left:4px solid transparent;min-height:1.5em}
+pre.code .ln::before{content:attr(data-n);position:absolute;left:8px;width:26px;text-align:right;color:var(--mute);font-size:13px}
+pre.code .ln.hl{border-left-color:var(--acc);background:var(--acc-soft)}
+pre.code.pick .ln.can{cursor:pointer}
+pre.code.pick .ln.can:hover{background:var(--soft)}
+pre.code .ln.sel{outline:2px solid var(--ink);outline-offset:-2px}
+pre.code .ln.bad{background:var(--acc-soft);border-left-color:var(--acc)}
+pre.code .ln.good{background:var(--ok-soft);border-left-color:var(--ok)}
+pre.out{font-size:15.5px;line-height:1.5;background:var(--card);border:1px dashed var(--line);border-radius:8px;margin:0 0 12px;padding:8px 12px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:2.6em}
+.lab{font-size:14px;font-weight:700;color:var(--mute);margin:0 0 4px;text-transform:uppercase;letter-spacing:.05em}
+.btn{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+@media (prefers-color-scheme: dark){.btn.pri{color:#161617}}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}
+.opt{display:block;width:100%;text-align:left;font:inherit;margin:0 0 8px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.opt .let{font-weight:700;margin-right:8px}
+.opt.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt.good{border-color:var(--ok);background:var(--ok-soft)}
+.opt.bad{border-color:var(--acc);background:var(--acc-soft)}
+.opt .why{display:block;font-size:15.5px;margin-top:6px;color:var(--ink)}
+.mark{font-weight:700}
+.mark.g{color:var(--ok)} .mark.b{color:var(--acc)}
+.explain{margin-top:14px;padding:12px 14px;border-left:4px solid var(--ok);background:var(--ok-soft);border-radius:0 8px 8px 0}
+.explain.note{border-left-color:var(--line);background:var(--soft)}
+.pic{border:1px solid var(--line);border-radius:8px;padding:12px;margin:0 0 12px;background:var(--bg)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.box{border:1px solid var(--ink);border-radius:6px;padding:6px 10px;background:var(--card);font-size:15.5px;overflow-wrap:anywhere;min-width:0}
+.box.q{border-style:dashed;color:var(--mute)}
+.box.pt{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.box.dead{text-decoration:line-through;color:var(--mute);border-style:dashed}
+.arrow{color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+th{border-bottom:2px solid var(--ink)}
+.vars td:first-child{width:42%}
+.item{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0 0 8px}
+.item.good{border-color:var(--ok);background:var(--ok-soft)}
+.item.bad{border-color:var(--acc);background:var(--acc-soft)}
+.item .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.item .btn{font-size:15px;padding:5px 10px}
+.bin{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0 0 10px;min-height:86px}
+.bin h3{margin:0 0 6px;font-size:16px}
+.bin .in{font-size:15.5px;margin:3px 0;overflow-wrap:anywhere}
+.toks{font-size:19px;line-height:1.7}
+.tok{border-bottom:2px solid var(--line);padding:0 1px}
+.tok.new{border-bottom-color:var(--acc);color:var(--acc);font-weight:700}
+.dots{letter-spacing:4px;font-size:20px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+nav .count{color:var(--mute);font-size:16px;text-align:center}
+.timer{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums}
+
+.revision-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:12px;font-size:15px}a{color:inherit;text-underline-offset:3px}
+.intro-line{font-size:15px;color:var(--mute);margin:6px 0 10px}.chip small{font-size:12px;color:var(--mute);white-space:nowrap}
+.jump-label{display:flex;gap:10px;align-items:center;font-size:15px;margin:10px 0;flex-wrap:wrap}select{flex:1;min-width:0;max-width:100%;font:inherit;padding:7px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:7px}
+.question{font-size:18px}.work-controls{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}.work-controls .btn{font-size:15px;padding:7px 12px}
+.worked-step{border-top:1px solid var(--line);padding:14px 0 4px}.worked-step h2{font-size:20px;margin:0 0 10px}.worked-step p:last-child{margin-bottom:6px}
+.table-scroll{overflow-x:auto;margin:10px 0 14px}.table-scroll table{min-width:480px}.table-scroll th,.table-scroll td{overflow-wrap:normal;word-break:normal}.board{border:1px solid var(--line);border-radius:7px;padding:10px 12px;margin:12px 0}.board summary{cursor:pointer}.board label{display:block;font-size:14px;color:var(--mute);margin:8px 0 4px}textarea{width:100%;resize:vertical;font:15px/1.5 ui-monospace,Consolas,monospace;color:var(--ink);background:var(--code);padding:10px;border:1px solid var(--line);border-radius:6px}
+.transfer{margin-top:14px}.options{margin-top:12px}.btn:focus-visible,.chip:focus-visible,.opt:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.card{min-height:380px}.revision-foot{font-size:14px;color:var(--mute);margin-top:12px}@media(max-width:760px){.question{font-size:17px}.work-controls .btn{flex:1 1 145px}}
+</style><!-- INE315 full-code reader -->
+<style id="ine315-full-code-style">button.ine315-full-code-trigger {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-height: 32px;
+  margin: 0;
+  padding: 5px 11px;
+  border: 1px solid #97bdc4;
+  border-radius: 7px;
+  background: #f1fbfa;
+  color: #124e54;
+  font: 650 .85rem/1.25 system-ui, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+button.ine315-full-code-trigger:hover { color: #073c42; background: #dff3f1; }
+button.ine315-full-code-trigger:focus-visible,
+#ine315-full-code-dialog :focus-visible { outline: 3px solid #137a88; outline-offset: 2px; }
+#ine315-full-code-dialog:not([open]),
+#ine315-full-code-dialog [hidden] { display: none !important; }
+#ine315-full-code-dialog[open] {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: min(96vw, 110rem);
+  max-width: 96vw;
+  height: 92vh;
+  height: 92dvh;
+  max-height: 96vh;
+  padding: 0;
+  margin: auto;
+  border: 1px solid #9fb4c4;
+  border-radius: 14px;
+  background: #fff;
+  color: #152f42;
+  box-shadow: 0 18px 70px #17344640;
+  color-scheme: light;
+  text-align: left;
+}
+#ine315-full-code-dialog::backdrop { background: rgb(18 38 52 / 55%); }
+#ine315-full-code-dialog .ine315-code-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px clamp(12px, 2vw, 28px);
+  border-bottom: 1px solid #c9d8df;
+  background: #f3f9f9;
+}
+#ine315-full-code-dialog .ine315-code-headings { min-width: 0; }
+#ine315-full-code-dialog .ine315-code-label {
+  display: block;
+  color: #126369;
+  font: 650 .8rem/1.4 system-ui, sans-serif;
+}
+#ine315-full-code-dialog h2 {
+  margin: 0;
+  color: #152f42;
+  font: 650 clamp(1rem, 1.7vw, 1.4rem)/1.3 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+  letter-spacing: normal;
+  text-transform: none;
+}
+#ine315-full-code-dialog .ine315-code-close {
+  flex: 0 0 auto;
+  width: auto;
+  min-height: 38px;
+  margin: 0;
+  padding: 6px 16px;
+  background: white;
+  color: #152f42;
+  border: 1px solid #9fb4c4;
+  border-radius: 7px;
+  font: 600 .95rem/1.3 system-ui, sans-serif;
+  cursor: pointer;
+}
+#ine315-full-code-dialog .ine315-code-scroll {
+  display: block;
+  flex: 1 1 0;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  padding: 14px clamp(12px, 2vw, 28px) 28px;
+  border: none;
+  border-radius: 0;
+  background: white;
+  color: #142c40;
+  font: 400 clamp(14px, 1.15vw, 19px)/1.62 Consolas, "Courier New", monospace;
+  letter-spacing: 0;
+  text-align: left;
+  white-space: pre;
+  tab-size: 4;
+  word-break: normal;
+  overflow-wrap: normal;
+  overflow: auto;
+  overscroll-behavior: contain;
+  resize: none;
+}
+#ine315-full-code-dialog .ine315-code-scroll:focus-visible { outline-offset: -3px; }
+@media print {
+  #ine315-full-code-dialog, button.ine315-full-code-trigger { display: none !important; }
+}</style>
+<script id="ine315-full-code-runtime">/* Shared by the single-file, offline INE 315 lessons. */
+(() => {
+  "use strict";
+  if (window.INE315FullCode) return;
+
+  let dialog, title, reader, editor, opener, onInput;
+  const element = (tag, className) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    return node;
+  };
+
+  function createDialog() {
+    dialog = element("dialog");
+    dialog.id = "ine315-full-code-dialog";
+    dialog.setAttribute("aria-labelledby", "ine315-full-code-title");
+    const header = element("div", "ine315-code-header");
+    const headings = element("div", "ine315-code-headings");
+    const label = element("span", "ine315-code-label");
+    label.textContent = "Full code";
+    title = element("h2");
+    title.id = "ine315-full-code-title";
+    headings.append(label, title);
+    const close = element("button", "ine315-code-close");
+    close.type = "button";
+    close.textContent = "Close";
+    close.setAttribute("aria-label", "Close full code");
+    close.addEventListener("click", () => dialog.close());
+    header.append(headings, close);
+    reader = element("pre", "ine315-code-scroll");
+    reader.tabIndex = 0;
+    reader.setAttribute("aria-label", "Complete code");
+    editor = element("textarea", "ine315-code-scroll");
+    editor.setAttribute("aria-label", "Your full code");
+    editor.setAttribute("wrap", "off");
+    editor.spellcheck = false;
+    editor.addEventListener("input", () => onInput?.(editor.value));
+    dialog.append(header, reader, editor);
+    document.body.append(dialog);
+    dialog.addEventListener("close", () => {
+      if (dialog.open) return;
+      const trigger = opener;
+      opener = null;
+      onInput = null;
+      reader.textContent = "";
+      editor.value = "";
+      if (trigger?.isConnected) trigger.focus({ preventScroll: true });
+    });
+    // Let the browser scroll, select and edit text; keep lesson navigation still.
+    window.addEventListener("keydown", event => {
+      if (!dialog.open) return;
+      event.stopImmediatePropagation();
+      if (event.key === "Escape") {
+        event.preventDefault();
+        dialog.close();
+      }
+    }, true);
+  }
+
+  function open(trigger, source, heading, options = {}) {
+    if (!dialog) createDialog();
+    opener = trigger;
+    title.textContent = heading || "Python code";
+    onInput = options?.onInput;
+    const editable = typeof onInput === "function";
+    const active = editable ? editor : reader;
+    const value = String(source ?? "");
+    reader.hidden = editable;
+    editor.hidden = !editable;
+    if (editable) editor.value = value;
+    else reader.textContent = value;
+    if (!dialog.open) dialog.showModal();
+    active.focus({ preventScroll: true });
+    if (editable) editor.setSelectionRange(0, 0);
+    active.scrollTo(0, 0);
+  }
+
+  function button(anchor, getSource, getTitle, getOptions) {
+    const control = element("button", "ine315-full-code-trigger");
+    control.type = "button";
+    control.dataset.ine315FullCode = "";
+    control.textContent = "Show full code";
+    control.setAttribute("aria-haspopup", "dialog");
+    control.addEventListener("click", event => {
+      event.preventDefault();
+      event.stopPropagation();
+      open(control, getSource(anchor), getTitle?.(anchor), getOptions?.(anchor));
+    });
+    return control;
+  }
+
+  window.INE315FullCode = Object.freeze({ open, button });
+})();</script>
+<!-- /INE315 full-code reader --></head><body><div class="wrap">
+<div class="revision-links"><a href="../index.html#revision">Course index</a><a href="final.html">Final revision class</a></div>
+<header><div class="course">INE 315 Spring 2027 | Midterm revision</div><div class="sess">75 minutes | Weeks 1-7</div></header>
+<p class="intro-line">Concept explanations and original questions to solve together. Predict, discuss and reveal the working one step at a time.</p>
+<div class="chips" id="chips" aria-label="Revision topics"><button class="chip" data-block="0">Plan the class discussion <small>5 min</small></button><button class="chip" data-block="1">Build a function from an ordering contract <small>12 min</small></button><button class="chip" data-block="2">Distinguish a known zero from an unknown value <small>12 min</small></button><button class="chip" data-block="3">Protect an object invariant with a method contract <small>10 min</small></button><button class="chip" data-block="4">Reconcile a simulation ledger and design its rerun <small>12 min</small></button><button class="chip" data-block="5">Review the meaning of a negative order <small>10 min</small></button><button class="chip" data-block="6">Use route availability to reason about feasibility <small>10 min</small></button><button class="chip" data-block="7">Connect the checks across the course <small>4 min</small></button></div>
+<label class="jump-label" for="jump">Jump to an activity<select id="jump"><option value="0">1. How we will work together</option><option value="1">2. A plan for this revision class</option><option value="2">3. A program makes the procedure explicit</option><option value="3">4. Choose a collection and a loop for the contract</option><option value="4">5. Keep each station on its first visit</option><option value="5">6. A number needs a record meaning</option><option value="6">7. Triage a booking-count column</option><option value="7">8. Objects give state an owner</option><option value="8">9. Design a reservation method that can refuse a request</option><option value="9">10. Use independent balances to check a run</option><option value="10">11. Can these run totals all be true?</option><option value="11">12. The model rule and its operating limits are separate</option><option value="12">13. Does clipping an order fix code or change the policy?</option><option value="13">14. A solver needs the entire decision model</option><option value="14">15. Transportation and assignment have related checks</option><option value="15">16. Prove a closure is impossible, then find the smallest repair</option><option value="16">17. Explain the chain from rule to recommendation</option></select></label>
+<main class="card" id="card"></main><nav aria-label="Activity navigation"><button class="btn" id="back">← Back</button><div class="count" id="count"></div><button class="btn pri" id="next">Next →</button></nav>
+<p class="revision-foot">Right arrow reveals the next worked step, then advances. Left arrow goes back. Restart hides the working and keeps your board notes. Python snippets are read and discussed; this page is not a Python interpreter.</p>
+</div><script>const REVISION_META={"kind": "midterm", "minutes": 75, "coverage": "Weeks 1-7", "offline": true};const blocks=[{"id": "M-Start", "title": "Plan the class discussion", "minutes": 5, "weeks": [1, 2, 3, 4, 5, 6, 7]}, {"id": "M-Python", "title": "Build a function from an ordering contract", "minutes": 12, "weeks": [1, 2]}, {"id": "M-Data", "title": "Distinguish a known zero from an unknown value", "minutes": 12, "weeks": [2, 3]}, {"id": "M-Objects", "title": "Protect an object invariant with a method contract", "minutes": 10, "weeks": [2, 4]}, {"id": "M-Simulation", "title": "Reconcile a simulation ledger and design its rerun", "minutes": 12, "weeks": [4, 5]}, {"id": "M-Chain", "title": "Review the meaning of a negative order", "minutes": 10, "weeks": [2, 6]}, {"id": "M-Optimization", "title": "Use route availability to reason about feasibility", "minutes": 10, "weeks": [2, 7]}, {"id": "M-Wrap", "title": "Connect the checks across the course", "minutes": 4, "weeks": [1, 2, 3, 4, 5, 6, 7]}];const cards=[{"id": "M-C00", "type": "concept", "title": "How we will work together", "html": "\u003cp>\u003cb>75-minute guided revision class.\u003c/b> Weeks 1-7. These are original practice activities.\u003c/p>\u003col>\u003cli>Read the contract and predict an answer together.\u003c/li>\u003cli>Show the method on paper or in the optional board notes.\u003c/li>\u003cli>Reveal one worked step at a time and explain why it follows.\u003c/li>\u003cli>State the concept that transfers to a new problem.\u003c/li>\u003c/ol>\u003cp>The aim is to explain a method, not memorize a particular set of numbers.\u003c/p>", "concept": "", "block": 0}, {"id": "M-Agenda", "type": "concept", "title": "A plan for this revision class", "html": "\u003cp>Use the topic buttons to move between discussions. The suggested blocks total 75 minutes.\u003c/p>", "table": {"headers": ["Discussion block", "Minutes"], "rows": [["Plan the class discussion", 5], ["Build a function from an ordering contract", 12], ["Distinguish a known zero from an unknown value", 12], ["Protect an object invariant with a method contract", 10], ["Reconcile a simulation ledger and design its rerun", 12], ["Review the meaning of a negative order", 10], ["Use route availability to reason about feasibility", 10], ["Connect the checks across the course", 4]]}, "concept": "Read the representation, apply the rule, and check the result.", "block": 0}, {"id": "M-C1", "type": "concept", "title": "A program makes the procedure explicit", "html": "\u003cp>State the input, the rule and the required output before choosing syntax. An assignment stores a value; a comparison produces a Boolean; an indented block determines which steps repeat or depend on a condition.\u003c/p>\u003cp>A checked procedure can be applied consistently to new inputs. Its result still depends on the meaning and quality of those inputs.\u003c/p>", "concept": "Start with an explicit rule, then connect each line to that rule.", "block": 1}, {"id": "M-C2", "type": "concept", "title": "Choose a collection and a loop for the contract", "html": "\u003cp>A list retains order. A dictionary links keys to values. A \u003ccode>for\u003c/code> loop visits the supplied items; a \u003ccode>while\u003c/code> loop repeats while its condition is true and needs a way to make progress.\u003c/p>\u003cp>A function returns a result for its caller to store, check or pass onward. Printing is a display action. Specify whether the function may change its input.\u003c/p>", "concept": "Data structure, loop control and return value should match the output contract.", "block": 1}, {"id": "M-Q1", "type": "guided", "title": "Keep each station on its first visit", "prompt": "A visitor log may repeat station labels. Design first_visits(labels), which returns each label once in the order of its first appearance and leaves labels unchanged. For the shown log, write the growing result after each item. Then write the function and give checks for an empty log and a log containing only repeated copies of one label. Explain why alphabetically sorting the answer would break this contract.", "hint": "Keep an initially empty result. Before adding a label, ask whether it is already present. Trace the stored result rather than counting occurrences.", "steps": [{"title": "Trace the result as a list", "html": "\u003cp>Add a label only at its first occurrence. Later visits do not change the result.\u003c/p>", "table": {"headers": ["Next label", "Already present?", "Result after this item"], "rows": [["C3", "No", "['C3']"], ["C1", "No", "['C3', 'C1']"], ["C3", "Yes", "['C3', 'C1']"], ["C2", "No", "['C3', 'C1', 'C2']"], ["C1", "Yes", "['C3', 'C1', 'C2']"]]}}, {"title": "Translate the contract into a function", "html": "\u003cp>The membership test controls \u003ccode>append\u003c/code>. The returned list records first appearances; it does not count visits.\u003c/p>", "code": "def first_visits(labels):\n    accepted = []\n    for label in labels:\n        if label not in accepted:\n            accepted.append(label)\n    return accepted"}, {"title": "Check edge cases and order", "html": "\u003cp>The empty input returns an empty list. Repeating one label returns one entry. Sorting would put C1 before C3, although C3 appeared first.\u003c/p>", "code": "log = [\"C3\", \"C1\", \"C3\", \"C2\", \"C1\"]\nassert first_visits(log) == [\"C3\", \"C1\", \"C2\"]\nassert log == [\"C3\", \"C1\", \"C3\", \"C2\", \"C1\"]\nassert first_visits([]) == []\nassert first_visits([\"C2\", \"C2\", \"C2\"]) == [\"C2\"]"}], "concept": "A list can accumulate a structured result while a condition enforces its invariant.", "discussion": "If the required order changed to alphabetical order, which part of the contract would change before you changed the code?", "context": "\u003cp>Inputs are finite lists of text labels. \u003ccode>label not in accepted\u003c/code> is true when that label is absent from the list. Use only a list, a loop, a condition and \u003ccode>append\u003c/code>.\u003c/p>", "code": "labels = [\"C3\", \"C1\", \"C3\", \"C2\", \"C1\"]\n\ndef first_visits(labels):\n    # Write a new result list; do not edit labels.\n    pass", "block": 1}, {"id": "M-C3", "type": "concept", "title": "A number needs a record meaning", "html": "\u003cp>Before computing, identify what one row represents, which columns contain numbers and what their units mean. NumPy arrays support elementwise numeric operations; their shape identifies the axis lengths. A DataFrame adds named columns and a row structure.\u003c/p>\u003cp>A value of zero is an observation. A missing or unparseable value is a data-quality condition. Replacing it with zero makes an additional claim about the system. Keep the raw values when an audit trail is needed.\u003c/p>\u003cp>A derived column retains one result per row. Grouping combines rows with the same key using a chosen operation, such as sum or mean. A time plot retains chronological order and labels its axes. Every report should identify its measurement, units and coverage.\u003c/p>", "concept": "Conversion and aggregation do not decide what missing information means.", "block": 2}, {"id": "M-Q2", "type": "guided", "title": "Triage a booking-count column", "prompt": "Each row is one booking enquiry; raw_count is the requested group size. Classify each raw entry as a usable count, missing information, or invalid text requiring review. Write the converted numeric sequence using NA for unknown values. Give the total of known counts and the number of rows needing follow-up. A report says, \"All six enquiries together request exactly seven places.\" Decide whether that sentence is supported and replace it with a precise statement. Explain why filling every NA with zero would conceal information.", "hint": "Separate a recorded count of 0 from the absence of a usable count. Conversion may map different problems to the same NA value; consult the raw field.", "steps": [{"title": "Classify before summarizing", "html": "\u003cp>Whitespace around a numeral can be normalized. The explicit string \u003ccode>0\u003c/code> remains a known zero. Empty text and None are missing; the word two is invalid text under the supplied parsing rule.\u003c/p>", "table": {"headers": ["Enquiry", "Raw entry", "Triage", "Numeric value"], "rows": [["B1", "' 2 '", "Usable", 2], ["B2", "'0'", "Usable", 0], ["B3", "''", "Missing", "NA"], ["B4", "' 5 '", "Usable", 5], ["B5", "None", "Missing", "NA"], ["B6", "'two'", "Invalid text", "NA"]]}}, {"title": "Retain coverage with the numeric summary", "html": "\u003cp>The numeric sequence is [2, 0, NA, 5, NA, NA]. The three usable entries total 7 places. Three rows need follow-up: two missing entries and one invalid text entry.\u003c/p>", "code": "numeric = pd.to_numeric(raw, errors=\"coerce\")\nneeds_review = numeric.isna()\nknown_total = numeric.dropna().sum()\n# known_total is 7; needs_review is True for B3, B5 and B6."}, {"title": "Write only what the observations support", "html": "\u003cp>A supported sentence is: \u003cb>The three usable entries total seven requested places; three enquiries still need a usable count.\u003c/b> The total across all six is not yet known. Filling NA with zero leaves the numeric sum at 7 here, but falsely treats those enquiries as known requests for no places. The raw field distinguishes missing information from failed parsing.\u003c/p>"}], "concept": "Report a result together with its known coverage; numerical equality does not make missing and zero equivalent.", "discussion": "Which extra audit column would help another person resolve the three problem entries without discarding their original text?", "context": "\u003cp>Valid counts are nonnegative whole numbers. \u003ccode>pd.to_numeric(raw, errors=\"coerce\")\u003c/code> converts parseable numerals, including surrounding spaces, to numbers and uses NA otherwise. \u003ccode>isna()\u003c/code> marks NA entries; \u003ccode>dropna()\u003c/code> retains known entries. These interfaces are supplied.\u003c/p>", "code": "import pandas as pd\nraw = pd.Series([\" 2 \", \"0\", \"\", \" 5 \", None, \"two\"])\nnumeric = pd.to_numeric(raw, errors=\"coerce\")", "table": {"headers": ["Enquiry", "raw_count"], "rows": [["B1", "' 2 '"], ["B2", "'0'"], ["B3", "''"], ["B4", "' 5 '"], ["B5", "None"], ["B6", "'two'"]]}, "block": 2}, {"id": "M-C4", "type": "concept", "title": "Objects give state an owner", "html": "\u003cp>A class defines construction and behavior; an instance owns particular attribute values. A method can read or change those attributes and return a result to its caller. An invariant is a condition that should remain true after every supported operation.\u003c/p>\u003cp>Use inheritance when one class is a meaningful specialization of another. Use composition when an object contains or coordinates other objects: a building has rooms, while a laboratory room is a kind of room. An override specializes a method; \u003ccode>super()\u003c/code> can reuse the parent implementation.\u003c/p>", "concept": "A method contract states allowed inputs, the state change and the returned result.", "block": 3}, {"id": "M-Q3", "type": "guided", "title": "Design a reservation method that can refuse a request", "prompt": "A Booking has a nonnegative integer capacity and starts with used = 0. try_reserve(n) receives a positive integer. It must return True and add n to used if the request fits; otherwise it must return False and leave used unchanged. Write the method. For a fresh Booking(3), trace requests 2, 2, 1, 1, recording the Boolean and used after every call. Then state the invariant and identify which requests test exact fit and refusal.", "hint": "Decide whether the new state is allowed before changing the current state. A failed request is an observable result, not a partial reservation.", "steps": [{"title": "Turn the contract into a guard", "html": "\u003cp>The proposed new state is \u003ccode>self.used + n\u003c/code>. Refuse it if it exceeds capacity. Only an accepted request reaches the update.\u003c/p>", "code": "class Booking:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.used = 0\n\n    def try_reserve(self, n):\n        if self.used + n > self.capacity:\n            return False\n        self.used += n\n        return True"}, {"title": "Trace accepted and refused calls", "html": "\u003cp>Every request starts from the state left by the previous call. A refusal leaves that state intact.\u003c/p>", "table": {"headers": ["Request n", "Used before", "Fits? / returned", "Used after"], "rows": [[2, 0, "True", 2], [2, 2, "False", 2], [1, 2, "True", 3], [1, 3, "False", 3]]}}, {"title": "Check the invariant and its boundary", "html": "\u003cp>The invariant is \u003cb>0 &lt;= used &lt;= capacity\u003c/b>. The third request fills the last place exactly and succeeds. The second request exceeds the remaining one place and fails. A full booking also refuses the final positive request.\u003c/p>", "code": "room = Booking(3)\nassert room.try_reserve(2) is True\nassert room.used == 2\nassert room.try_reserve(2) is False\nassert room.used == 2\nassert room.try_reserve(1) is True\nassert room.used == 3\nassert room.try_reserve(1) is False\nassert 0 \u003c= room.used \u003c= room.capacity"}], "concept": "Validate a proposed state transition before mutating the object.", "discussion": "If a containing building coordinates several Booking objects, which relationship is that, and which object should own each used value?", "code": "class Booking:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.used = 0\n\n    def try_reserve(self, n):\n        # Apply the supplied accept/refuse contract.\n        pass", "block": 3}, {"id": "M-C5", "type": "concept", "title": "Use independent balances to check a run", "html": "\u003cp>A simulation evolves state using inputs and event rules. Define its clock, horizon and observation times. In the retailer model a day receives deliveries, serves demand, reviews the policy and records its closing state.\u003c/p>\u003cp>With no other stock movements, initial stock + received units = fulfilled units + final stock. For lost sales, requested units = fulfilled units + lost units. Orders merely placed are not receipts.\u003c/p>\u003cp>A controlled comparison creates fresh objects and holds unrelated inputs and measurement conventions fixed.\u003c/p>", "concept": "A run should agree with both the physical accounting and the service definition.", "block": 4}, {"id": "M-Q4", "type": "guided", "title": "Can these run totals all be true?", "prompt": "Initial stock, received units, requested units and final stock in the ledger are independently verified. Only reported lost units are unverified. Use stock accounting to infer fulfilled units, then infer lost units from requests. Assess and, if necessary, correct the reported lost field. Choose the one valid protocol below for isolating the effect of a shorter lead time. Finally, name an event-level record that would help locate the ledger discrepancy; do not invent a cause from totals alone.", "hint": "Use the two accounting identities separately. A fair rerun changes the intended setting while preserving the other starting and input conditions.", "steps": [{"title": "Reconcile physical stock", "html": "\u003cp>There were 12 + 9 = 21 units available over the horizon. With 6 remaining, fulfilled units must be 21 - 6 = \u003cb>15\u003c/b>.\u003c/p>"}, {"title": "Reconcile customer requests", "html": "\u003cp>Requested units are 18, so lost units must be 18 - 15 = \u003cb>3\u003c/b>. The reported lost value of 2 is inconsistent. Replacing it with 3 makes both identities hold, with every other ledger field unchanged.\u003c/p>", "table": {"headers": ["Check", "Substitution", "Result"], "rows": [["Stock accounting", "12 + 9 = 15 + 6", "21 = 21"], ["Request accounting", "18 = 15 + 3", "18 = 18"]]}}, {"title": "Choose the controlled rerun", "html": "\u003cp>\u003cb>Protocol A\u003c/b> changes lead time alone and constructs a fresh retailer. The others carry state from a previous run or change another cause. The demand order, horizon and observation convention also matter.\u003c/p>"}, {"title": "Ask for evidence at the event level", "html": "\u003cp>A daily record of opening stock, actual receipt, fulfilled units, lost units and closing stock would locate the first failed balance. Totals establish an inconsistency; they do not identify which line or event created it.\u003c/p>"}], "concept": "Independent checks can detect a reporting inconsistency before any claim about policy performance is made.", "discussion": "Which comparison settings would you record alongside the result so another person could reproduce the experiment?", "context": "\u003cp>Received units are actual deliveries within the reported horizon, not outstanding orders. There are no returns, disposals or other stock movements. The first four ledger fields are verified observations; the final field is the unverified simulation report.\u003c/p>", "table": {"headers": ["Initial stock", "Received", "Requested", "Final stock", "Reported lost"], "rows": [[12, 9, 18, 6, 2]]}, "options": ["Fresh retailer; same initial stock, demand sequence, horizon and daily event order; change only lead time.", "Keep the retailer from the completed baseline run and change its lead time before rerunning the demand sequence.", "Fresh retailer; shorten lead time and increase its initial stock.", "Fresh retailer; shorten lead time and use only the first half of the demand."], "correct": 0, "block": 4}, {"id": "M-C6", "type": "concept", "title": "The model rule and its operating limits are separate", "html": "\u003cp>The supplied node forecasts the mean of its previous input window, then computes order = incoming + (incoming - forecast). Only afterward does the incoming observation enter the window. In a connected chain the returned order becomes the next stage input.\u003c/p>\u003cp>This toy information rule has no nonnegative-order restriction. Adding one is a model change. Sample variance measures spread over a stated set of observations: add squared deviations from their mean and divide by n - 1. It requires at least two observations.\u003c/p>", "concept": "A mathematically correct output can expose a limitation of the supplied model.", "block": 5}, {"id": "M-Q5", "type": "guided", "title": "Does clipping an order fix code or change the policy?", "prompt": "One node receives 4 units in each of two model periods. Its previous input windows are shown. Calculate each forecast and raw order. A proposed policy records max(0, raw_order) instead. Give the two recorded-order lists under the original and proposed rules. For each list calculate sample variance using the supplied formula. Explain whether clipping repairs a Python error or changes the model, and identify what must be recomputed if the revised output is passed into an upstream node. Does smaller variance alone establish a better operating policy?", "hint": "Forecast from the supplied prior window. For two observations, the sample-variance denominator is 2 - 1. Keep the original and revised output rules separate.", "steps": [{"title": "Apply the original rule", "html": "\u003cp>The forecasts are 10 and 6. Thus 4 + (4 - 10) = -2 and 4 + (4 - 6) = 2. The original order history is \u003cb>[-2, 2]\u003c/b>. The supplied prior windows already reflect appending incoming 4 and removing the oldest input between periods.\u003c/p>", "table": {"headers": ["Period", "Prior window", "Incoming", "Forecast", "Raw order"], "rows": [[0, "[12, 8]", 4, 10, -2], [1, "[8, 4]", 4, 6, 2]]}}, {"title": "Apply the proposed operating restriction", "html": "\u003cp>The revised recorded orders are \u003cb>[0, 2]\u003c/b>. The incoming observations used by this node are unchanged, so its input windows are unchanged. The proposed restriction changes its outputs.\u003c/p>", "code": "def nonnegative_order(incoming, forecast):\n    raw_order = incoming + (incoming - forecast)\n    return max(0, raw_order)  # new policy restriction"}, {"title": "Compare spread using sample variance", "html": "\u003cp>Original mean = 0; squared deviations are 4 and 4, giving (4 + 4) / 1 = \u003cb>8\u003c/b>. Revised mean = 1; squared deviations are 1 and 1, giving (1 + 1) / 1 = \u003cb>2\u003c/b>.\u003c/p>", "table": {"headers": ["History", "Mean", "Squared deviations", "Sample variance"], "rows": [["[-2, 2]", 0, "4 + 4", 8], ["[0, 2]", 1, "1 + 1", 2]]}}, {"title": "Interpret the model change", "html": "\u003cp>No Python error is needed to obtain -2: it follows from the original arithmetic. Clipping introduces a nonnegative-order constraint. An upstream stage receives a different input, so its forecasts and history require a fresh connected run. Lower variance here does not establish better service or cost: this information model omits inventory, deliveries and operating costs.\u003c/p>"}], "concept": "A restriction can change outputs, variability and subsequent connected calculations; its operational benefit needs separate evidence.", "discussion": "Which physical state or cost information would you add before comparing the two rules as real operating policies?", "context": "\u003cp>For each row use \u003ccode>forecast = sum(prior_window) / 2\u003c/code>. The input window stores incoming observations, not orders placed. For values a and b, mean = (a + b) / 2 and sample variance = ((a - mean)**2 + (b - mean)**2) / (2 - 1).\u003c/p>", "table": {"headers": ["Model period", "Prior input window", "Incoming"], "rows": [[0, "[12, 8]", 4], [1, "[8, 4]", 4]]}, "block": 5}, {"id": "M-C7", "type": "concept", "title": "A solver needs the entire decision model", "html": "\u003cp>Define decision quantities, their units, the objective and every restriction. Transportation row totals describe shipments from sources; column totals describe receipts at destinations. A balanced must-send model uses equalities on both sides and nonnegative route quantities.\u003c/p>\u003cp>Matching total supply and demand is necessary for that model. Restricted routes can still make it infeasible. An unavailable route must be excluded or constrained to zero; cost alone does not encode closure.\u003c/p>", "concept": "Establish feasibility under the actual route restrictions before minimizing cost.", "block": 6}, {"id": "M-C8", "type": "concept", "title": "Transportation and assignment have related checks", "html": "\u003cp>Transportation chooses quantities on routes. In the square assignment example each person receives one job and each job one person. This is the one-unit row and column structure in a matching interpretation.\u003c/p>\u003cp>For either problem, check returned decisions against the restrictions and independently recompute their objective. A successful solver status supports only the model that was supplied. Different equally good decisions may have the same objective value.\u003c/p>\u003cp>The \u003ccode>linprog\u003c/code> interface reports success, an objective and a solution vector whose order follows the model. The assignment interface returns aligned row and column indices. Read the returned structure before translating a decision into named routes or pairings.\u003c/p>", "concept": "A feasible decision and a correct objective value are different pieces of evidence.", "block": 6}, {"id": "M-Q6", "type": "guided", "title": "Prove a closure is impossible, then find the smallest repair", "prompt": "Sources A and B must ship 2 and 3 units. Destinations East and West require exactly 3 and 2 units. Initially only A-to-East and B-to-West are open. Explain why equal grand totals do not make this case feasible. Now reopen B-to-East, but allow at most r units on it. Find the smallest r that permits a plan and give that plan as a labelled list of nonzero shipments. Compute its cost using the supplied route costs. Finally, write the constraint that keeps A-to-West closed. No solver call is needed.", "hint": "Ask how East can receive its third unit. A feasible plan proves that a proposed repair is sufficient; a destination shortfall proves a lower bound.", "steps": [{"title": "Find the bottleneck rather than trusting the grand total", "html": "\u003cp>Supply and demand both total 5. But East can receive at most the 2 units available from A, while it requires 3. B cannot send anything to East initially. The missing one unit makes the original restricted network infeasible.\u003c/p>"}, {"title": "Prove the minimum repair and give a witness", "html": "\u003cp>At least 1 unit must use the reopened B-to-East route, so \u003ccode>r &gt;= 1\u003c/code> is necessary. It is sufficient: send A-to-East 2, B-to-East 1 and B-to-West 2. Both sources ship their required amounts and both destinations receive exactly their demands. Therefore the smallest r is \u003cb>1 unit\u003c/b>.\u003c/p>", "table": {"headers": ["Open route", "Units", "Unit cost (AED)", "Route cost (AED)"], "rows": [["A to East", 2, 2, 4], ["B to East", 1, 4, 4], ["B to West", 2, 1, 2]]}}, {"title": "Separate the cost from the closed-route constraint", "html": "\u003cp>The constructed plan costs 4 + 4 + 2 = \u003cb>10 AED\u003c/b>. Its route list is a witness to feasibility; the bottleneck argument establishes the minimum reopening allowance. The closed route must satisfy \u003ccode>x[A, West] = 0\u003c/code>. That is a restriction on a decision quantity, not a numerical cost entry.\u003c/p>"}], "concept": "A local bottleneck can invalidate balanced totals; pair an impossibility argument with a concrete feasible witness when repairing a model.", "discussion": "Which part of this argument would still be useful if all three open-route costs changed but the supplies, demands and closures stayed fixed?", "table": {"headers": ["Route", "Initial availability", "Cost if open (AED/unit)"], "rows": [["A to East", "Open", 2], ["A to West", "Closed", "Not used"], ["B to East", "Closed; may reopen with allowance r", 4], ["B to West", "Open", 1]]}, "block": 6}, {"id": "M-C9", "type": "concept", "title": "Explain the chain from rule to recommendation", "html": "\u003cp>In pairs, choose one worked result and explain five links: \u003cb>the rule\u003c/b>, \u003cb>the input meaning\u003c/b>, \u003cb>the state or transformation\u003c/b>, \u003cb>an independent check\u003c/b>, and \u003cb>the conclusion the evidence supports\u003c/b>.\u003c/p>\u003cp>Then exchange one boundary or assumption that would require a different calculation. Useful checks include order preservation, known-data coverage, an object invariant, unit conservation, model-domain limits and route feasibility.\u003c/p>\u003cp>A clear explanation says what was computed, what was checked and which assumptions limit the recommendation.\u003c/p>", "concept": "Correct syntax, correct calculations and justified engineering conclusions are connected responsibilities.", "block": 7}];
+"use strict";
+const states=cards.map(()=>({shown:0,hint:false,pick:null,notes:''}));let current=0;
+const $=id=>document.getElementById(id);
+function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function code(text){return '<pre class="code">'+String(text).split('\n').map((s,i)=>'<span class="ln" data-n="'+(i+1)+'">'+(esc(s)||' ')+'</span>').join('')+'</pre>';}
+function table(t){return '<div class="table-scroll"><table><thead><tr>'+t.headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+t.rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';}
+function content(o){return (o.html||'')+(o.table?table(o.table):'')+(o.code?code(o.code):'');}
+function render(){
+ const c=cards[current],s=states[current],b=blocks[c.block];
+ let h='<div class="kind">'+(c.type==='guided'?'Solve together':'Explain together')+' <span class="tag">'+esc(b.title)+'</span></div><h1 tabindex="-1" id="activity-title">'+esc(c.title)+'</h1>';
+ if(c.type==='concept')h+=content(c)+(c.concept?'<div class="explain note"><b>Connect the idea:</b> '+esc(c.concept)+'</div>':'');
+ else{
+  h+=(c.context||'')+'<p class="question">'+esc(c.prompt)+'</p>'+(c.table?table(c.table):'')+(c.code?code(c.code):'');
+  if(c.options)h+='<div class="options" role="group" aria-label="Discuss the alternatives">'+c.options.map((o,i)=>{
+   let cls='opt'+(s.pick===i?' sel':'');if(s.shown===c.steps.length){if(i===c.correct)cls+=' good';else if(s.pick===i)cls+=' bad';}
+   return '<button class="'+cls+'" data-option="'+i+'" aria-pressed="'+(s.pick===i)+'"><span class="let">'+String.fromCharCode(65+i)+'.</span>'+esc(o)+'</button>';
+  }).join('')+'</div>';
+  h+='<div class="work-controls"><button class="btn" id="hint">'+(s.hint?'Hide hint':'Show hint')+'</button><button class="btn pri" id="reveal"'+(s.shown===c.steps.length?' disabled':'')+'>Reveal next worked step</button><button class="btn" id="reveal-all"'+(s.shown===c.steps.length?' disabled':'')+'>Show full worked answer</button><button class="btn" id="reset">Restart activity</button></div>';
+  if(s.hint)h+='<div class="explain note"><b>Method hint:</b> '+esc(c.hint)+'</div>';
+  h+='<p class="small" role="status">'+s.shown+' of '+c.steps.length+' worked steps revealed. Discuss the reasoning before advancing.</p>';
+  h+='<details class="board"'+(s.notes?' open':'')+'><summary>Optional board notes</summary><label for="board">Record the class\'s method or prediction</label><textarea id="board" rows="4" spellcheck="false">'+esc(s.notes)+'</textarea></details>';
+  h+='<section aria-label="Worked solution" class="worked">'+c.steps.slice(0,s.shown).map((step,i)=>'<article class="worked-step"><h2>'+String(i+1)+'. '+esc(step.title)+'</h2>'+content(step)+'</article>').join('')+'</section>';
+  if(s.shown===c.steps.length){
+   if(c.options)h+='<p class="mark g">Answer: '+String.fromCharCode(65+c.correct)+'. '+esc(c.options[c.correct])+'</p>';
+   h+='<div class="explain"><b>Connect the concept:</b> '+esc(c.concept)+'</div>';
+   if(c.option_notes)h+='<ul>'+c.option_notes.map((t,i)=>'<li><b>'+String.fromCharCode(65+i)+'.</b> '+esc(t)+'</li>').join('')+'</ul>';
+   if(c.discussion)h+='<p class="transfer"><b>Discuss a variation:</b> '+esc(c.discussion)+'</p>';
+  }
+ }
+ $('card').innerHTML=h;$('count').textContent='Card '+(current+1)+' of '+cards.length;
+ $('back').disabled=current===0;$('next').disabled=current===cards.length-1&&(c.type!=='guided'||s.shown===c.steps.length);
+ $('next').textContent=c.type==='guided'&&s.shown<c.steps.length?'Next worked step →':'Next card →';
+ document.querySelectorAll('[data-block]').forEach(x=>{const on=Number(x.dataset.block)===c.block;x.classList.toggle('on',on);x.setAttribute('aria-current',on?'step':'false');});
+ $('jump').value=String(current);
+ if(c.type==='guided'){
+  $('hint').onclick=()=>{s.hint=!s.hint;render();};
+  $('reveal').onclick=()=>reveal(false);$('reveal-all').onclick=()=>reveal(true);
+  $('reset').onclick=()=>{s.shown=0;s.hint=false;s.pick=null;render();};
+  $('board').oninput=e=>s.notes=e.target.value;
+  document.querySelectorAll('[data-option]').forEach(x=>x.onclick=()=>{s.pick=Number(x.dataset.option);render();});
+ }
+}
+function reveal(all){const c=cards[current],s=states[current];if(c.type==='guided'){s.shown=all?c.steps.length:Math.min(c.steps.length,s.shown+1);render();}}
+function go(n){current=Math.max(0,Math.min(cards.length-1,n));render();window.scrollTo({top:0,behavior:'instant'});}
+function next(){const c=cards[current];if(c.type==='guided'&&states[current].shown<c.steps.length)reveal(false);else if(current<cards.length-1)go(current+1);}
+$('back').onclick=()=>go(current-1);$('next').onclick=next;
+$('jump').onchange=e=>go(Number(e.target.value));
+document.querySelectorAll('[data-block]').forEach(x=>x.onclick=()=>go(cards.findIndex(c=>c.block===Number(x.dataset.block))));
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='ArrowRight'){e.preventDefault();next();}else if(e.key==='ArrowLeft'){e.preventDefault();go(current-1);}});
+window.REVISION_API={go,reveal,next,get current(){return current},get cards(){return cards},get states(){return states}};render();
+</script><!-- INE315 full-code controls -->
+<script id="ine315-full-code-controls">(() => {
+  const api = window.INE315FullCode;
+  if (!api) return;
+  const byId = id => document.getElementById(id);
+
+  // These slides retain every source line in the DOM when they hide the teaching excerpt.
+  const lectureSource = document.querySelector('#codeframe > #code');
+  if (lectureSource && byId('variants') && byId('copy-code')) {
+    byId('copy-code').before(api.button(lectureSource, () => lectureSource.textContent, () => {
+      const variant = byId('variants').querySelector('[aria-pressed="true"]');
+      return [byId('title').textContent, variant?.textContent].filter(Boolean).join(' · ');
+    }));
+
+    // Keep the existing inline expansion distinct from the larger reading window.
+    const inlineButton = byId('full-code');
+    if (inlineButton) {
+      const labelInline = () => {
+        const label = inlineButton.getAttribute('aria-expanded') === 'true' ? 'Restore excerpt' : 'Expand inline';
+        if (inlineButton.textContent !== label) inlineButton.textContent = label;
+      };
+      labelInline();
+      new MutationObserver(labelInline).observe(inlineButton, {childList: true});
+    }
+    return;
+  }
+
+  function addButtonsWhenRendered(container, selector, attach) {
+    const connected = new WeakSet();
+    const refresh = () => {
+      for (const source of container.querySelectorAll(selector)) {
+        if (connected.has(source)) continue;
+        connected.add(source);
+        attach(source);
+      }
+    };
+    refresh();
+    // The slide and revision renderers replace the immediate children of these containers.
+    new MutationObserver(refresh).observe(container, {childList: true});
+  }
+
+  const openerSource = byId('python-code');
+  if (openerSource && byId('copy-code') && (byId('code-dialog') || byId('python-panel'))) {
+    const title = byId('code-title') || byId('scene-title');
+    byId('copy-code').before(api.button(openerSource, () => openerSource.textContent, () => title.textContent));
+    if (byId('python-panel')) {
+      byId('copy-code').closest('.code-actions').style.flexWrap = 'wrap';
+      byId('copy-code').closest('.code-tools').style.flexWrap = 'wrap';
+    }
+    if (byId('code-dialog') && byId('stage')) {
+      addButtonsWhenRendered(byId('stage'), 'pre.snippet', pre => {
+        pre.before(api.button(pre, () => pre.textContent, () => pre.closest('article').querySelector('h1').textContent));
+      });
+    }
+    return;
+  }
+
+  const card = byId('card');
+  if (card && byId('chips') && byId('jump')) {
+    addButtonsWhenRendered(card, 'pre.code', pre => {
+      const heading = pre.closest('.worked-step')?.querySelector('h2') || byId('activity-title');
+      // The original renderer puts each line in a separate span and draws numbers with CSS.
+      const source = () => Array.from(pre.querySelectorAll('.ln'), row =>
+        row.textContent === ' ' ? '' : row.textContent
+      ).join('\n');
+      pre.before(api.button(pre, source, () => heading.textContent));
+    });
+  }
+})();</script>
+<!-- /INE315 full-code controls --></body></html>

@@ -1,0 +1,435 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INE 315 Spring 2027 | Final exam revision</title><style>
+:root{
+  --bg:#f6f5f3; --card:#ffffff; --ink:#1d1d1f; --mute:#5c5c61; --line:#d6d4cf;
+  --soft:#eeece8; --code:#f3f1ed; --acc:#A93226; --acc-soft:#f6e3e0;
+  --ok:#1e6e46; --ok-soft:#e1f1e8;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#161617; --card:#202022; --ink:#ececee; --mute:#a5a5ab; --line:#3a3a3e;
+    --soft:#2a2a2d; --code:#19191b; --acc:#e06a5c; --acc-soft:#3b2320;
+    --ok:#6fcf9b; --ok-soft:#1c3327;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:14px 16px 28px}
+header{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between}
+header .course{font-weight:700}
+header .sess{color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.chip{font:inherit;font-size:15px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip.on{border-color:var(--acc);color:var(--acc);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;min-height:440px}
+.kind{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.kind .tag{margin-left:8px;color:var(--acc)}
+.kind .tag.gv{color:var(--mute)}
+h1{font-size:26px;line-height:1.25;margin:4px 0 14px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)} .card{padding:16px 14px} h1{font-size:22px}}
+p{margin:0 0 10px}
+ul,ol{margin:0 0 10px;padding-left:22px}
+li{margin:4px 0}
+.small{font-size:15px;color:var(--mute)}
+pre,code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+code{font-size:15.5px;background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre.code{font-size:15.5px;line-height:1.5;background:var(--code);border:1px solid var(--line);border-radius:8px;margin:0 0 12px;padding:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+pre.code .ln{display:block;padding:0 12px 0 46px;position:relative;border-left:4px solid transparent;min-height:1.5em}
+pre.code .ln::before{content:attr(data-n);position:absolute;left:8px;width:26px;text-align:right;color:var(--mute);font-size:13px}
+pre.code .ln.hl{border-left-color:var(--acc);background:var(--acc-soft)}
+pre.code.pick .ln.can{cursor:pointer}
+pre.code.pick .ln.can:hover{background:var(--soft)}
+pre.code .ln.sel{outline:2px solid var(--ink);outline-offset:-2px}
+pre.code .ln.bad{background:var(--acc-soft);border-left-color:var(--acc)}
+pre.code .ln.good{background:var(--ok-soft);border-left-color:var(--ok)}
+pre.out{font-size:15.5px;line-height:1.5;background:var(--card);border:1px dashed var(--line);border-radius:8px;margin:0 0 12px;padding:8px 12px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:2.6em}
+.lab{font-size:14px;font-weight:700;color:var(--mute);margin:0 0 4px;text-transform:uppercase;letter-spacing:.05em}
+.btn{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+@media (prefers-color-scheme: dark){.btn.pri{color:#161617}}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}
+.opt{display:block;width:100%;text-align:left;font:inherit;margin:0 0 8px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.opt .let{font-weight:700;margin-right:8px}
+.opt.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt.good{border-color:var(--ok);background:var(--ok-soft)}
+.opt.bad{border-color:var(--acc);background:var(--acc-soft)}
+.opt .why{display:block;font-size:15.5px;margin-top:6px;color:var(--ink)}
+.mark{font-weight:700}
+.mark.g{color:var(--ok)} .mark.b{color:var(--acc)}
+.explain{margin-top:14px;padding:12px 14px;border-left:4px solid var(--ok);background:var(--ok-soft);border-radius:0 8px 8px 0}
+.explain.note{border-left-color:var(--line);background:var(--soft)}
+.pic{border:1px solid var(--line);border-radius:8px;padding:12px;margin:0 0 12px;background:var(--bg)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.box{border:1px solid var(--ink);border-radius:6px;padding:6px 10px;background:var(--card);font-size:15.5px;overflow-wrap:anywhere;min-width:0}
+.box.q{border-style:dashed;color:var(--mute)}
+.box.pt{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.box.dead{text-decoration:line-through;color:var(--mute);border-style:dashed}
+.arrow{color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+th{border-bottom:2px solid var(--ink)}
+.vars td:first-child{width:42%}
+.item{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0 0 8px}
+.item.good{border-color:var(--ok);background:var(--ok-soft)}
+.item.bad{border-color:var(--acc);background:var(--acc-soft)}
+.item .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.item .btn{font-size:15px;padding:5px 10px}
+.bin{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0 0 10px;min-height:86px}
+.bin h3{margin:0 0 6px;font-size:16px}
+.bin .in{font-size:15.5px;margin:3px 0;overflow-wrap:anywhere}
+.toks{font-size:19px;line-height:1.7}
+.tok{border-bottom:2px solid var(--line);padding:0 1px}
+.tok.new{border-bottom-color:var(--acc);color:var(--acc);font-weight:700}
+.dots{letter-spacing:4px;font-size:20px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+nav .count{color:var(--mute);font-size:16px;text-align:center}
+.timer{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums}
+
+.revision-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:12px;font-size:15px}a{color:inherit;text-underline-offset:3px}
+.intro-line{font-size:15px;color:var(--mute);margin:6px 0 10px}.chip small{font-size:12px;color:var(--mute);white-space:nowrap}
+.jump-label{display:flex;gap:10px;align-items:center;font-size:15px;margin:10px 0;flex-wrap:wrap}select{flex:1;min-width:0;max-width:100%;font:inherit;padding:7px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:7px}
+.question{font-size:18px}.work-controls{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}.work-controls .btn{font-size:15px;padding:7px 12px}
+.worked-step{border-top:1px solid var(--line);padding:14px 0 4px}.worked-step h2{font-size:20px;margin:0 0 10px}.worked-step p:last-child{margin-bottom:6px}
+.table-scroll{overflow-x:auto;margin:10px 0 14px}.table-scroll table{min-width:480px}.table-scroll th,.table-scroll td{overflow-wrap:normal;word-break:normal}.board{border:1px solid var(--line);border-radius:7px;padding:10px 12px;margin:12px 0}.board summary{cursor:pointer}.board label{display:block;font-size:14px;color:var(--mute);margin:8px 0 4px}textarea{width:100%;resize:vertical;font:15px/1.5 ui-monospace,Consolas,monospace;color:var(--ink);background:var(--code);padding:10px;border:1px solid var(--line);border-radius:6px}
+.transfer{margin-top:14px}.options{margin-top:12px}.btn:focus-visible,.chip:focus-visible,.opt:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.card{min-height:380px}.revision-foot{font-size:14px;color:var(--mute);margin-top:12px}@media(max-width:760px){.question{font-size:17px}.work-controls .btn{flex:1 1 145px}}
+</style><!-- INE315 full-code reader -->
+<style id="ine315-full-code-style">button.ine315-full-code-trigger {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-height: 32px;
+  margin: 0;
+  padding: 5px 11px;
+  border: 1px solid #97bdc4;
+  border-radius: 7px;
+  background: #f1fbfa;
+  color: #124e54;
+  font: 650 .85rem/1.25 system-ui, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+button.ine315-full-code-trigger:hover { color: #073c42; background: #dff3f1; }
+button.ine315-full-code-trigger:focus-visible,
+#ine315-full-code-dialog :focus-visible { outline: 3px solid #137a88; outline-offset: 2px; }
+#ine315-full-code-dialog:not([open]),
+#ine315-full-code-dialog [hidden] { display: none !important; }
+#ine315-full-code-dialog[open] {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: min(96vw, 110rem);
+  max-width: 96vw;
+  height: 92vh;
+  height: 92dvh;
+  max-height: 96vh;
+  padding: 0;
+  margin: auto;
+  border: 1px solid #9fb4c4;
+  border-radius: 14px;
+  background: #fff;
+  color: #152f42;
+  box-shadow: 0 18px 70px #17344640;
+  color-scheme: light;
+  text-align: left;
+}
+#ine315-full-code-dialog::backdrop { background: rgb(18 38 52 / 55%); }
+#ine315-full-code-dialog .ine315-code-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px clamp(12px, 2vw, 28px);
+  border-bottom: 1px solid #c9d8df;
+  background: #f3f9f9;
+}
+#ine315-full-code-dialog .ine315-code-headings { min-width: 0; }
+#ine315-full-code-dialog .ine315-code-label {
+  display: block;
+  color: #126369;
+  font: 650 .8rem/1.4 system-ui, sans-serif;
+}
+#ine315-full-code-dialog h2 {
+  margin: 0;
+  color: #152f42;
+  font: 650 clamp(1rem, 1.7vw, 1.4rem)/1.3 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+  letter-spacing: normal;
+  text-transform: none;
+}
+#ine315-full-code-dialog .ine315-code-close {
+  flex: 0 0 auto;
+  width: auto;
+  min-height: 38px;
+  margin: 0;
+  padding: 6px 16px;
+  background: white;
+  color: #152f42;
+  border: 1px solid #9fb4c4;
+  border-radius: 7px;
+  font: 600 .95rem/1.3 system-ui, sans-serif;
+  cursor: pointer;
+}
+#ine315-full-code-dialog .ine315-code-scroll {
+  display: block;
+  flex: 1 1 0;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  padding: 14px clamp(12px, 2vw, 28px) 28px;
+  border: none;
+  border-radius: 0;
+  background: white;
+  color: #142c40;
+  font: 400 clamp(14px, 1.15vw, 19px)/1.62 Consolas, "Courier New", monospace;
+  letter-spacing: 0;
+  text-align: left;
+  white-space: pre;
+  tab-size: 4;
+  word-break: normal;
+  overflow-wrap: normal;
+  overflow: auto;
+  overscroll-behavior: contain;
+  resize: none;
+}
+#ine315-full-code-dialog .ine315-code-scroll:focus-visible { outline-offset: -3px; }
+@media print {
+  #ine315-full-code-dialog, button.ine315-full-code-trigger { display: none !important; }
+}</style>
+<script id="ine315-full-code-runtime">/* Shared by the single-file, offline INE 315 lessons. */
+(() => {
+  "use strict";
+  if (window.INE315FullCode) return;
+
+  let dialog, title, reader, editor, opener, onInput;
+  const element = (tag, className) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    return node;
+  };
+
+  function createDialog() {
+    dialog = element("dialog");
+    dialog.id = "ine315-full-code-dialog";
+    dialog.setAttribute("aria-labelledby", "ine315-full-code-title");
+    const header = element("div", "ine315-code-header");
+    const headings = element("div", "ine315-code-headings");
+    const label = element("span", "ine315-code-label");
+    label.textContent = "Full code";
+    title = element("h2");
+    title.id = "ine315-full-code-title";
+    headings.append(label, title);
+    const close = element("button", "ine315-code-close");
+    close.type = "button";
+    close.textContent = "Close";
+    close.setAttribute("aria-label", "Close full code");
+    close.addEventListener("click", () => dialog.close());
+    header.append(headings, close);
+    reader = element("pre", "ine315-code-scroll");
+    reader.tabIndex = 0;
+    reader.setAttribute("aria-label", "Complete code");
+    editor = element("textarea", "ine315-code-scroll");
+    editor.setAttribute("aria-label", "Your full code");
+    editor.setAttribute("wrap", "off");
+    editor.spellcheck = false;
+    editor.addEventListener("input", () => onInput?.(editor.value));
+    dialog.append(header, reader, editor);
+    document.body.append(dialog);
+    dialog.addEventListener("close", () => {
+      if (dialog.open) return;
+      const trigger = opener;
+      opener = null;
+      onInput = null;
+      reader.textContent = "";
+      editor.value = "";
+      if (trigger?.isConnected) trigger.focus({ preventScroll: true });
+    });
+    // Let the browser scroll, select and edit text; keep lesson navigation still.
+    window.addEventListener("keydown", event => {
+      if (!dialog.open) return;
+      event.stopImmediatePropagation();
+      if (event.key === "Escape") {
+        event.preventDefault();
+        dialog.close();
+      }
+    }, true);
+  }
+
+  function open(trigger, source, heading, options = {}) {
+    if (!dialog) createDialog();
+    opener = trigger;
+    title.textContent = heading || "Python code";
+    onInput = options?.onInput;
+    const editable = typeof onInput === "function";
+    const active = editable ? editor : reader;
+    const value = String(source ?? "");
+    reader.hidden = editable;
+    editor.hidden = !editable;
+    if (editable) editor.value = value;
+    else reader.textContent = value;
+    if (!dialog.open) dialog.showModal();
+    active.focus({ preventScroll: true });
+    if (editable) editor.setSelectionRange(0, 0);
+    active.scrollTo(0, 0);
+  }
+
+  function button(anchor, getSource, getTitle, getOptions) {
+    const control = element("button", "ine315-full-code-trigger");
+    control.type = "button";
+    control.dataset.ine315FullCode = "";
+    control.textContent = "Show full code";
+    control.setAttribute("aria-haspopup", "dialog");
+    control.addEventListener("click", event => {
+      event.preventDefault();
+      event.stopPropagation();
+      open(control, getSource(anchor), getTitle?.(anchor), getOptions?.(anchor));
+    });
+    return control;
+  }
+
+  window.INE315FullCode = Object.freeze({ open, button });
+})();</script>
+<!-- /INE315 full-code reader --></head><body><div class="wrap">
+<div class="revision-links"><a href="../index.html#revision">Course index</a><a href="midterm.html">Midterm revision class</a></div>
+<header><div class="course">INE 315 Spring 2027 | Final exam revision</div><div class="sess">75 minutes | Weeks 1-14, cumulative</div></header>
+<p class="intro-line">Concept explanations and original questions to solve together. Predict, discuss and reveal the working one step at a time.</p>
+<div class="chips" id="chips" aria-label="Revision topics"><button class="chip" data-block="0">Plan the class discussion <small>5 min</small></button><button class="chip" data-block="1">Contracts, units and representation <small>10 min</small></button><button class="chip" data-block="2">Network labels and the routing question <small>8 min</small></button><button class="chip" data-block="3">A valid move, its cost, and its acceptance <small>10 min</small></button><button class="chip" data-block="4">Permutation operators, memory and fair effort <small>12 min</small></button><button class="chip" data-block="5">From token addresses to a selected continuation <small>10 min</small></button><button class="chip" data-block="6">Context mixing, learning and generating <small>10 min</small></button><button class="chip" data-block="7">Check evidence before choosing a workflow <small>5 min</small></button><button class="chip" data-block="8">Explain the independent check <small>5 min</small></button></div>
+<label class="jump-label" for="jump">Jump to an activity<select id="jump"><option value="0">1. How we will work together</option><option value="1">2. A plan for this revision class</option><option value="2">3. A useful answer preserves the meaning of its inputs</option><option value="3">4. Can the labels be added?</option><option value="4">5. A tentative label can still improve</option><option value="5">6. Repair and complete a route-label board</option><option value="6">7. A path and a closed tour answer different questions</option><option value="7">8. Separate proposal, evaluation and acceptance</option><option value="8">9. Price a swap by cancelling unchanged legs</option><option value="9">10. Search policy does not change the objective</option><option value="10">11. Variation preserves feasibility; elitism preserves a best score</option><option value="11">12. Give a child a feasibility certificate</option><option value="12">13. Memory restricts moves; a budget limits evidence</option><option value="13">14. Stop a neighbour scan without losing its evidence</option><option value="14">15. An address, a representation and a parameter are different things</option><option value="15">16. Two occurrences, one embedding row, different positions</option><option value="16">17. A probability distribution and a decoding rule do different jobs</option><option value="17">18. Read a sampling wheel from left to right</option><option value="18">19. Attention weights combine values</option><option value="19">20. Follow one context row to two different uses</option><option value="20">21. A transformer forward pass is not the whole learning process</option><option value="21">22. A valid shape and a bounded loop answer different questions</option><option value="22">23. A genuine quote can still support the wrong field</option><option value="23">24. One check for each kind of result</option></select></label>
+<main class="card" id="card"></main><nav aria-label="Activity navigation"><button class="btn" id="back">← Back</button><div class="count" id="count"></div><button class="btn pri" id="next">Next →</button></nav>
+<p class="revision-foot">Right arrow reveals the next worked step, then advances. Left arrow goes back. Restart hides the working and keeps your board notes. Python snippets are read and discussed; this page is not a Python interpreter.</p>
+</div><script>const REVISION_META={"kind": "final", "minutes": 75, "coverage": "Weeks 1-14, cumulative", "offline": true};const blocks=[{"id": "F-Start", "title": "Plan the class discussion", "minutes": 5, "weeks": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]}, {"id": "F-Refresh", "title": "Contracts, units and representation", "minutes": 10, "weeks": [1, 2, 3, 4, 5, 6, 7]}, {"id": "F-Networks", "title": "Network labels and the routing question", "minutes": 8, "weeks": [8]}, {"id": "F-Search", "title": "A valid move, its cost, and its acceptance", "minutes": 10, "weeks": [9]}, {"id": "F-Population-Memory", "title": "Permutation operators, memory and fair effort", "minutes": 12, "weeks": [10, 11]}, {"id": "F-LLM-Representations", "title": "From token addresses to a selected continuation", "minutes": 10, "weeks": [12, 13]}, {"id": "F-LLM-Attention", "title": "Context mixing, learning and generating", "minutes": 10, "weeks": [13]}, {"id": "F-LLM-Workflow", "title": "Check evidence before choosing a workflow", "minutes": 5, "weeks": [14]}, {"id": "F-Exit", "title": "Explain the independent check", "minutes": 5, "weeks": [1, 7, 8, 9, 10, 11, 12, 13, 14]}];const cards=[{"id": "F-C00", "type": "concept", "title": "How we will work together", "html": "\u003cp>\u003cb>75-minute guided revision class.\u003c/b> Weeks 1-14, cumulative. These are original practice activities.\u003c/p>\u003col>\u003cli>Read the contract and predict an answer together.\u003c/li>\u003cli>Show the method on paper or in the optional board notes.\u003c/li>\u003cli>Reveal one worked step at a time and explain why it follows.\u003c/li>\u003cli>State the concept that transfers to a new problem.\u003c/li>\u003c/ol>\u003cp>The aim is to explain a method, not memorize a particular set of numbers.\u003c/p>", "concept": "", "block": 0}, {"id": "F-Agenda", "type": "concept", "title": "A plan for this revision class", "html": "\u003cp>Use the topic buttons to move between discussions. The suggested blocks total 75 minutes.\u003c/p>", "table": {"headers": ["Discussion block", "Minutes"], "rows": [["Plan the class discussion", 5], ["Contracts, units and representation", 10], ["Network labels and the routing question", 8], ["A valid move, its cost, and its acceptance", 10], ["Permutation operators, memory and fair effort", 12], ["From token addresses to a selected continuation", 10], ["Context mixing, learning and generating", 10], ["Check evidence before choosing a workflow", 5], ["Explain the independent check", 5]]}, "concept": "Read the representation, apply the rule, and check the result.", "block": 0}, {"id": "F-C01", "type": "concept", "title": "A useful answer preserves the meaning of its inputs", "html": "\u003cp>Before computing, say what each value represents, its unit and the promised output. A display value can contain less information than the stored measurement.\u003c/p>\u003cul>\u003cli>Keep quantities in compatible units.\u003c/li>\u003cli>Aggregate measurements before formatting the report.\u003c/li>\u003cli>Check one small case independently of the implementation.\u003c/li>\u003c/ul>", "concept": "", "block": 1}, {"id": "F-Q01", "type": "guided", "title": "Can the labels be added?", "context": "\u003cp>A walking-route display truncates the duration of each section to a whole number of minutes. The stored section durations are still in seconds.\u003c/p>", "prompt": "The display shows 1 min, 0 min and 1 min for the three sections below. A visitor adds the labels and reports a two-minute trip. Calculate the actual total in minutes, explain the discrepancy, and write a two-line calculation using the stored measurements. How much time disappeared when the individual labels were truncated?", "code": "seconds = [95, 25, 60]\ndisplayed = [value // 60 for value in seconds]", "options": ["2 minutes; the labels lost no stored time.", "3 minutes; the labels discarded only 1 second.", "3 minutes; the labels discarded 60 seconds.", "180 minutes; the labels discarded 60 minutes."], "correct": 2, "option_notes": ["This adds truncated labels instead of stored measurements.", "The discrepancy is one minute, which is sixty seconds.", "The exact sum is 180 seconds, while the labels retain 120 seconds.", "The stored input is in seconds, not minutes."], "hint": "Keep every duration in seconds until after forming the total. Compare the retained seconds with the sum of the truncated labels.", "steps": [{"title": "Keep one unit during aggregation", "html": "\u003cp>The input measurements are seconds. Their total is \u003ccode>95 + 25 + 60 = 180 seconds\u003c/code>. A sum of truncated labels is a different quantity.\u003c/p>"}, {"title": "Compute both results", "html": "\u003cp>The exact trip is \u003ccode>180 / 60 = 3.0 minutes\u003c/code>. The labels sum to \u003ccode>1 + 0 + 1 = 2 minutes\u003c/code>. The first two labels discarded \u003ccode>35 + 25 = 60 seconds\u003c/code> in total.\u003c/p>", "code": "total_seconds = sum(seconds)\ntotal_minutes = total_seconds / 60"}, {"title": "Connect the calculation to the contract", "html": "\u003cp>The total-duration contract uses all stored measurements. Format the final answer after computing it. An individually valid display label is not automatically a valid input to another calculation.\u003c/p>"}], "concept": "Units and representation are part of a function contract. Retain the information needed by the next operation.", "discussion": "Give another situation where rounding each record before aggregation would change the reported result.", "block": 1}, {"id": "F-N-C1", "type": "concept", "title": "A tentative label can still improve", "html": "\u003cp>For nonnegative directed-edge weights, Dijkstra's method selects the unsettled node with the smallest tentative distance. Extending a known path gives a candidate distance.\u003c/p>\u003cp>If that candidate is smaller, update both the distance label and its predecessor. Merely discovering a node does not make its first label final.\u003c/p>", "concept": "The label measures a route found so far; the predecessor records how that route reaches the node.", "block": 2}, {"id": "F-N-Q1", "type": "guided", "title": "Repair and complete a route-label board", "prompt": "All edges below are one-way and measured in minutes. S has just been processed. A teammate wants to finalize A's label as 6 because A has already been discovered. Identify the next node to process, show the label and predecessor changes from processing B and then the subsequent nodes until T is selected, and reconstruct the resulting S-to-T route and its total. Use those updates to explain whether the teammate's proposed finalization is justified.", "context": "\u003cp>The supplied board after processing S is A: 6 via S; B: 2 via S; C: unknown; T: unknown. Only S is settled. Update only when a candidate distance is strictly smaller. Unknown means no route has yet been recorded.\u003c/p>", "code": "roads = {\n    \"S\": {\"A\": 6, \"B\": 2},\n    \"B\": {\"A\": 1, \"C\": 6},\n    \"A\": {\"C\": 2, \"T\": 8},\n    \"C\": {\"T\": 2},\n    \"T\": {}\n}", "table": {"headers": ["After processing", "A label", "B label", "C label", "T label"], "rows": [["S", 6, 2, "unknown", "unknown"]]}, "hint": "Select by the complete distance from S, not by a single outgoing edge. For each outgoing edge, compare current label with selected-node label plus edge minutes. Keep a predecessor with every successful update.", "steps": [{"title": "Process B and reconsider A", "html": "\u003cp>B has the smallest unsettled label, 2. The route through B proposes 2 + 1 = 3 for A, improving its first label of 6. Set A's predecessor to B. The same expansion proposes 2 + 6 = 8 for C, with predecessor B.\u003c/p>", "table": {"headers": ["Updated node", "Old label", "Candidate", "New predecessor"], "rows": [["A", 6, 3, "B"], ["C", "unknown", 8, "B"]]}}, {"title": "Process A and then C", "html": "\u003cp>A is now next with label 3. It improves C to 3 + 2 = 5 via A and gives T a tentative label of 3 + 8 = 11 via A. Then C is next with label 5. It improves T to 5 + 2 = 7 via C. T is selected next.\u003c/p>", "table": {"headers": ["After processing", "A", "B", "C", "T"], "rows": [["B", 3, 2, 8, "unknown"], ["A", 3, 2, 5, 11], ["C", 3, 2, 5, 7]]}}, {"title": "Follow the predecessors and check the path", "html": "\u003cp>Work backward from T: T came from C, C from A, A from B, and B from S. Reverse that chain to obtain S, B, A, C, T. Its directed edges exist and sum to 2 + 1 + 2 + 2 = 7 minutes.\u003c/p>\u003cp>The teammate's first label for A was tentative. Processing B supplied a shorter route, so discovery alone did not justify finalizing 6.\u003c/p>", "code": "route = [\"S\", \"B\", \"A\", \"C\", \"T\"]\ntotal = sum(roads[u][v] for u, v in zip(route, route[1:]))\nprint(total)  # 7"}], "concept": "Relaxation updates a complete route estimate and its predecessor; a final path must also respect every edge direction and the chosen units.", "discussion": "If the edge measurements were kilometres instead, which parts of the procedure would stay the same and what would the reported 7 mean?", "block": 2}, {"id": "F-N-C2", "type": "concept", "title": "A path and a closed tour answer different questions", "html": "\u003cp>A shortest path connects a specified origin and destination through available directed edges. Its cost adds adjacent path edges.\u003c/p>\u003cp>A delivery tour orders all required stops, fixes the depot, and includes a final return leg. A path solver does not automatically solve that tour problem.\u003c/p>", "concept": "Choose the representation and objective before choosing an algorithm.", "block": 2}, {"id": "F-S-C1", "type": "concept", "title": "Separate proposal, evaluation and acceptance", "html": "\u003cp>A swap proposes another ordering. Keeping the depot fixed and exchanging two customer positions preserves the customer set.\u003c/p>\u003cp>The cost function evaluates the complete closed tour. The acceptance rule then decides whether the proposed tour replaces the current one. A valid proposal need not be a good proposal.\u003c/p>", "concept": "Feasibility, objective value and the decision to move are separate checks.", "block": 3}, {"id": "F-S-Q1", "type": "guided", "title": "Price a swap by cancelling unchanged legs", "prompt": "Use this new six-stop street-grid example. Stop 0 is the depot; distance is abs(xa-xb) + abs(ya-yb), in kilometres. The current closed tour has length 18 km. Apply the supplied swap and write the candidate list. Identify the four old legs replaced and the four new legs added. Recalculate the candidate length using 18 minus removed-leg cost plus added-leg cost, and cross-check the two unchanged legs. State the strict local-search decision. For annealing with this same worse proposal, explain whether lowering a positive temperature makes acceptance more likely or less likely.", "context": "\u003cp>This small revision instance is independent of the ten-stop lecture data. A list omits the repeated depot at the end; its final leg still returns to stop 0. A valid tour contains exactly stops 0 to 5 once, with 0 first.\u003c/p>\u003cp>For a worse annealing proposal, the supplied probability is exp(-delta/T), with delta = candidate length - current length and T &gt; 0. No logarithms or numerical exponential calculation is needed.\u003c/p>", "code": "STOPS = [(0, 0), (0, 1), (2, 0), (2, 2), (4, 1), (4, 3)]\ncurrent = [0, 1, 2, 3, 4, 5]\n\ndef propose(tour):\n    new = tour.copy()\n    new[1], new[4] = new[4], new[1]\n    return new\n\ncandidate = propose(current)", "hint": "First write the new order. Compare the adjacent stop pairs, including the final return to 0. Remove only legs that disappear and add only legs that appear; unchanged legs cancel.", "steps": [{"title": "Construct the candidate before pricing it", "html": "\u003cp>Positions 1 and 4 contain stop numbers 1 and 4. Exchanging them gives [0, 4, 2, 3, 1, 5]. It still starts at 0 and contains every stop once. The supplied function returns a fresh list and leaves current available for comparison.\u003c/p>", "code": "print(candidate)  # [0, 4, 2, 3, 1, 5]\nassert current == [0, 1, 2, 3, 4, 5]\nassert candidate[0] == 0\nassert sorted(candidate) == list(range(6))"}, {"title": "Cancel the unchanged legs", "html": "\u003cp>The unchanged legs are 2 to 3, costing 2 km, and 5 to 0, costing 7 km. The other four legs change.\u003c/p>", "table": {"headers": ["Removed old leg", "Old km", "Added new leg", "New km"], "rows": [["0 to 1", 1, "0 to 4", 5], ["1 to 2", 3, "4 to 2", 3], ["3 to 4", 3, "3 to 1", 3], ["4 to 5", 2, "1 to 5", 6], ["Total", 9, "Total", 17]]}}, {"title": "Check the objective and local decision", "html": "\u003cp>The candidate length is 18 - 9 + 17 = 26 km. Equivalently, unchanged cost 2 + 7 plus new-leg cost 17 gives 26. The cost increase is 8 km, so strict improvement-only local search rejects this proposal.\u003c/p>\u003cp>The swap is feasible even though its objective is worse. A valid permutation alone cannot establish an improvement.\u003c/p>"}, {"title": "Change the acceptance policy without changing the tour", "html": "\u003cp>For annealing, delta is positive. Lowering a positive T makes -delta/T more negative, so exp(-delta/T) becomes smaller. That makes acceptance of this particular worse proposal less likely.\u003c/p>\u003cp>The proposal and its 26-km cost stay the same. Temperature changes the decision rule, not the route's measured length.\u003c/p>"}], "concept": "Unchanged objective terms cancel, while an algorithm's acceptance rule remains a separate decision about the evaluated candidate.", "discussion": "Why would the removed-plus-added calculation need a fresh list of affected legs if the two swapped positions were adjacent?", "block": 3}, {"id": "F-S-C2", "type": "concept", "title": "Search policy does not change the objective", "html": "\u003cp>Strict local search accepts a candidate only when its cost is smaller. The course annealing rule accepts lower or equal costs and sometimes accepts a higher cost, with probability exp(-delta/T).\u003c/p>\u003cp>An annealing current tour can worsen. A separately retained best result records useful quality already found. Cooling and finite stopping rules control a run; they do not themselves prove a global optimum.\u003c/p>", "concept": "Compare search policies using one cost definition and keep the strength of the evidence separate from the length of the run.", "block": 3}, {"id": "F-G-C1", "type": "concept", "title": "Variation preserves feasibility; elitism preserves a best score", "html": "\u003cp>Selection chooses parents. Segment-and-fill crossover copies a parent segment, then fills missing customers in the other parent's order. Swap mutation changes two customer positions.\u003c/p>\u003cp>These operators can preserve a valid permutation while changing its cost in either direction. Copying an elite unchanged into the next population is the separate mechanism that prevents the population's best cost from increasing.\u003c/p>", "concept": "Preserving the customer set and preserving solution quality are different guarantees.", "block": 4}, {"id": "F-G-Q1", "type": "guided", "title": "Give a child a feasibility certificate", "prompt": "Use the supplied half-open slice 2:4, which includes positions 2 and 3. Complete the child by fixing depot 0, copying that slice from parent_a, and filling the remaining customer positions in parent_b order while skipping stops already present. Write the copied skeleton, the unused-customer list and the completed child. Then swap child positions 1 and 4 and write the mutated child. Give two simple checks certifying tour feasibility. Explain whether passing those checks alone guarantees a shorter route or preserves the population's best score.", "context": "\u003cp>Both parents are valid tours of the six stop numbers 0 to 5. No coordinate calculation is needed: this activity checks operators and the limits of their guarantees.\u003c/p>", "code": "parent_a = [0, 2, 5, 1, 4, 3]\nparent_b = [0, 3, 1, 5, 2, 4]\na, b = 2, 4\nchild = [None] * len(parent_a)\nchild[0] = 0\nchild[a:b] = parent_a[a:b]", "hint": "Mark the copied positions first. Read parent_b from left to right after its depot, writing down only unused stop numbers. Do not refill a copied position.", "steps": [{"title": "Keep positions and stop numbers separate", "html": "\u003cp>The copied stop numbers are 5 and 1, because positions 2 and 3 of parent_a contain those values. The skeleton is [0, None, 5, 1, None, None]. The unused customers in parent_b order are [3, 2, 4].\u003c/p>", "code": "fill = [s for s in parent_b[1:] if s not in child]\nprint(child)  # [0, None, 5, 1, None, None]\nprint(fill)   # [3, 2, 4]"}, {"title": "Fill only empty positions", "html": "\u003cp>Positions 1, 4 and 5 are empty. Put 3, 2 and 4 into those positions, giving [0, 3, 5, 1, 2, 4]. This is not the result of simply appending the two parent lists.\u003c/p>", "code": "k = 0\nfor pos in range(1, len(child)):\n    if child[pos] is None:\n        child[pos] = fill[k]\n        k += 1\nprint(child)  # [0, 3, 5, 1, 2, 4]"}, {"title": "Mutate and certify the result", "html": "\u003cp>Swapping positions 1 and 4 gives [0, 2, 5, 1, 3, 4]. Two checks are that position 0 is the depot, and that sorting the whole list gives exactly [0, 1, 2, 3, 4, 5]. Together these establish the required depot and customer set, with no duplication or omission.\u003c/p>", "code": "mutated = child.copy()\nmutated[1], mutated[4] = mutated[4], mutated[1]\nassert mutated[0] == 0\nassert sorted(mutated) == list(range(6))"}, {"title": "State exactly what the certificate proves", "html": "\u003cp>The checks establish feasibility, not a better cost. Score the child to assess its quality. Valid variation alone also does not preserve the population's best score; the course GA achieves that by copying a best parent unchanged as an elite.\u003c/p>"}], "concept": "Permutation validity is an invariant of carefully designed operators; quality requires scoring, and best-score preservation requires elitism.", "discussion": "Would checking only len(mutated) == 6 detect a missing customer that was replaced by a duplicate?", "block": 4}, {"id": "F-T-C1", "type": "concept", "title": "Memory restricts moves; a budget limits evidence", "html": "\u003cp>The course tabu variant stores absolute expiry iterations for canonical pairs of stop numbers. A pair is blocked while step &lt;= expiry, unless its candidate strictly improves the saved best.\u003c/p>\u003cp>Search work is a different quantity: count actual objective evaluations, including initialization and repeated scores. A generation, an annealing step and a full neighbour scan do different amounts of work.\u003c/p>", "concept": "Keep admissibility, best-found quality and computational effort as separate pieces of a search report.", "block": 4}, {"id": "F-T-Q1", "type": "guided", "title": "Stop a neighbour scan without losing its evidence", "prompt": "Inspect this synthetic checkpoint, not an experimental performance claim. At iteration 9, decide whether each of the first two scored candidates is admissible under the supplied tabu and aspiration rules. For stop pair (2, 5), give the last blocked iteration and first unblocked iteration when aspiration does not apply. Starting from 158 calls, state which queued evaluations fit the budget of 160 and which best tour and cost must be retained at the limit. Has a complete iteration selected a new current tour? Finally, a separate GA report says only '12 generations, best 16 km'. State the missing effort measurement needed before comparing at this budget, and one further kind of evidence needed for a broader recommendation.", "context": "\u003cp>Use the same six-stop grid as the swap activity. The current tour is [0, 1, 3, 2, 4, 5], costing 18 km; an independently checked saved-best tour costs 16 km. The first two candidate costs below have been independently checked. Stop pairs are stop numbers, not positions.\u003c/p>\u003cp>A pair is blocked when step &lt;= tabu_until.get(pair, -1). A blocked move is admissible only if its candidate cost is strictly below the saved-best cost. Every new candidate score costs one objective call; known scores are cached. Initialization and earlier scores are already included in calls_used.\u003c/p>\u003cp>This budgeted variant may retain any best evaluated feasible candidate, even if the final scan is incomplete. It commits a new current tour only after checking the complete neighbourhood. Six stops give 10 customer-position swaps; only the beginning of that scan is shown.\u003c/p>", "code": "step = 9\ntabu_until = {(2, 5): 11, (1, 4): 8}\ncurrent_cost = 18\nbest_cost = 16\ncalls_used = 158\nbudget = 160", "table": {"headers": ["Candidate", "Swap stop pair", "Cost in km", "Scan order"], "rows": [["A", "(2, 5)", 14, "first score"], ["B", "(1, 4)", 26, "second score"], ["C", "(1, 3)", "not evaluated", "queued next"]]}, "hint": "First apply the expiry test and then the strict aspiration test. Count one call per new score. A scan can produce useful best-found evidence before it has enough information to select the best neighbour of a complete iteration.", "steps": [{"title": "Evaluate admissibility separately from quality", "html": "\u003cp>Pair (2, 5) is blocked at iteration 9 because 9 &lt;= 11, but candidate A is admissible by aspiration: 14 &lt; 16. Pair (1, 4) has expired because 9 is greater than 8, so candidate B is admissible even though 26 km is worse than the current 18 km.\u003c/p>\u003cp>Without aspiration, the first pair remains blocked through iteration 11 and becomes available at iteration 12.\u003c/p>"}, {"title": "Respect the evaluation boundary", "html": "\u003cp>Scoring A uses call 159; scoring B uses call 160. Scoring C would require call 161 and must not occur under this budget. Equality at the limit is allowed.\u003c/p>\u003cp>The complete 10-neighbour scan has not finished, so it has not selected a new current tour. The current tour remains the 18-km input to this scan.\u003c/p>"}, {"title": "Retain the useful result from the incomplete scan", "html": "\u003cp>The budgeted rule retains candidate A, [0, 1, 3, 5, 4, 2], as a best evaluated feasible tour at 14 km. Candidate B is longer. There is no need to discard A merely because the iteration could not finish.\u003c/p>\u003cp>This record alone does not establish which neighbour would win a complete scan or prove a global optimum. Report the evaluated result and the stopping condition precisely.\u003c/p>"}, {"title": "Ask for comparable evidence", "html": "\u003cp>Ask for the GA's actual objective-call count, including initial population scoring and repeated scores, and its best checked result at the same 160-call budget. Twelve generations alone is not an equal-effort unit.\u003c/p>\u003cp>For a broader recommendation, also use repeated runs with declared seeds and parameters on the declared instances; elapsed time and tuning effort should be reported. One checkpoint cannot establish a universal algorithm ranking.\u003c/p>"}], "concept": "A budget may interrupt an iteration without erasing a good evaluated candidate. Comparable effort and repeated evidence are needed before making an algorithm recommendation.", "discussion": "Why would wrapping only the final printed route with a counter miss most of the effort used by either search?", "block": 4}, {"id": "F-LLM-C1", "type": "concept", "title": "An address, a representation and a parameter are different things", "html": "\u003cp>A token ID selects a vocabulary row. Its numerical size is not a measure of meaning. An embedding supplies features; position information distinguishes occurrences; a shared matrix transforms the feature columns.\u003c/p>\u003cp>For E with shape V by d, selecting n IDs gives n by d. Multiplying those rows by W with shape d by r gives n by r. Always name what each axis represents.\u003c/p>", "concept": "Lookup selects rows; matrix multiplication combines features. Sequence length changes the number of computed rows, not the dimensions of the shared parameter tables.", "block": 5}, {"id": "F-LLM-Q1", "type": "guided", "title": "Two occurrences, one embedding row, different positions", "prompt": "Build all three rows of X = E[ids] + P. State the shapes of E, X, W and X @ W, naming the token-position and feature axes. Compute only the first row of X @ W by row-column products. Explain why the two occurrences of ID 2 differ in X even though they use the same embedding row. Finally, count the supplied entries in E and W together and state whether adding one more input token would add parameters to these two tables.", "context": "\u003cp>The vocabulary has four IDs: 0=&lt;s&gt;, 1=A, 2=B, 3=&lt;eos&gt;. The input is the symbolic sequence B, A, B. E and W contain illustrative parameter values. P is a supplied fixed position pattern for this example, not an additional learned table being counted.\u003c/p>", "code": "import numpy as np\nE = np.array([[2., -1., 0.], [0., 1., 2.],\n              [1., 0., -1.], [0., 0., 0.]])\nids = [2, 1, 2]\nP = np.array([[0., 0., 0.], [1., 0., 0.], [2., 0., 0.]])\nW = np.array([[1., 0.], [0., 1.], [-1., 1.]])", "hint": "First copy the rows at IDs 2, 1 and 2. Add the position rows in the same order. A projected coordinate is a dot product with one column of W.", "steps": [{"title": "Select embeddings before adding positions", "html": "\u003cp>IDs [2,1,2] select rows [[1,0,-1],[0,1,2],[1,0,-1]]. The first and third embedding rows are equal because both select ID 2. E has shape (4,3): four vocabulary addresses and three feature coordinates.\u003c/p>"}, {"title": "Add the matching position row", "html": "\u003cp>X is [[1,0,-1],[1,1,2],[3,0,-1]], with shape (3,3). Its rows represent three input positions; its columns are three features. The repeated ID now has rows [1,0,-1] and [3,0,-1], because their supplied position additions differ.\u003c/p>", "code": "X = E[ids] + P\nprint(X)\n# [[ 1.  0. -1.]\n#  [ 1.  1.  2.]\n#  [ 3.  0. -1.]]"}, {"title": "Project one row and keep the axes straight", "html": "\u003cp>W has shape (3,2), so (3,3) @ (3,2) gives (3,2). There are still three token positions, now with two output features. For the first row, coordinate 0 is 1*1 + 0*0 + (-1)*(-1) = 2. Coordinate 1 is 1*0 + 0*1 + (-1)*1 = -1.\u003c/p>", "code": "Y = X @ W\nprint(Y.shape)  # (3, 2)\nprint(Y[0])     # [ 2. -1.]"}, {"title": "Count shared parameters rather than input occurrences", "html": "\u003cp>E contains 4*3 = 12 entries and W contains 3*2 = 6, for 18 supplied parameter entries altogether. Another input token would add a computed row and require its position information. It would not add rows or columns to these fixed E and W tables.\u003c/p>"}], "concept": "Repeated token lookup can be identical while the position-aware representations differ. The matrix axes tell us which quantities grow with the input and which are shared parameters.", "discussion": "If the input contained five token positions, what would change in the shape of X @ W, and what would remain fixed?", "block": 5}, {"id": "F-LLM-C2", "type": "concept", "title": "A probability distribution and a decoding rule do different jobs", "html": "\u003cp>Softmax normalizes positive exponential weights into a distribution. Greedy decoding always chooses a largest score; sampling uses the whole distribution and a supplied random draw.\u003c/p>\u003cp>A cumulative distribution divides [0,1) into intervals. A token with probability 1/4 owns an interval of length 1/4. The task below supplies the exact boundary rule, so no random-library API is needed.\u003c/p>", "concept": "Probabilities describe the available choices. The decoding rule determines how one choice is made; the most probable token need not be sampled on every draw.", "block": 5}, {"id": "F-LLM-Q2", "type": "guided", "title": "Read a sampling wheel from left to right", "prompt": "Normalize the four supplied exponential weights and write the cumulative totals. Using the rule below, identify the selected token ID for each draw 1/16, 1/4 and 1/2. State the greedy token ID for comparison. For the draw exactly 1/2, explain which side of the boundary owns it, and trace why the displayed loop does not choose ID 2.", "context": "\u003cp>Token IDs 0,1,2,3 have supplied exponential weights [1,2,1,4]. These are hand-chosen values, not outputs from a model run. Choose the first index whose cumulative probability is strictly greater than the draw. Thus each interval includes its left endpoint and excludes its right endpoint. Draws are in [0,1).\u003c/p>", "code": "probabilities = [1/8, 2/8, 1/8, 4/8]\ndraw = 1/2\ncumulative = 0.0\nfor token_id, probability in enumerate(probabilities):\n    cumulative += probability\n    if draw \u003c cumulative:\n        chosen = token_id\n        break", "hint": "The weights sum to eight. Write the right-hand endpoints after IDs 0, 1, 2 and 3, then apply the strict comparison at every endpoint.", "steps": [{"title": "Turn weights into interval lengths", "table": {"headers": ["Token ID", "Weight", "Probability", "Cumulative", "Owned interval"], "rows": [[0, 1, "1/8", "1/8", "[0, 1/8)"], [1, 2, "1/4", "3/8", "[1/8, 3/8)"], [2, 1, "1/8", "1/2", "[3/8, 1/2)"], [3, 4, "1/2", "1", "[1/2, 1)"]]}, "html": "\u003cp>The total weight is 8. Dividing each weight by 8 gives nonnegative probabilities with total one.\u003c/p>"}, {"title": "Locate each supplied draw", "html": "\u003cp>1/16 lies in the first interval, so it selects ID 0. The draw 1/4 lies between 1/8 and 3/8, so it selects ID 1. The draw 1/2 is the left endpoint of ID 3's interval, so it selects ID 3. Greedy decoding also chooses ID 3 because its weight 4 is the largest, but it does so for every draw rather than only this interval.\u003c/p>"}, {"title": "Trace the exact boundary in the loop", "html": "\u003cp>At IDs 0,1,2 the cumulative totals are 1/8,3/8,1/2. With draw=1/2, each comparison draw &lt; cumulative is false, including equality at ID 2. At ID 3 the cumulative total is 1, so the comparison is true and chosen becomes 3. These binary fractions are exactly representable by the displayed floating-point code.\u003c/p>"}], "concept": "Sampling allocates intervals according to probability mass. A precise inequality settles boundary cases; greedy selection and sampling can agree on one draw while remaining different rules.", "discussion": "If a draw selected the low-probability token ID 0, would that show that the sampler was wrong? Explain using its interval.", "block": 5}, {"id": "F-LLM-C3", "type": "concept", "title": "Attention weights combine values", "html": "\u003cp>Queries and keys determine scores. Causal masking excludes later positions before row softmax. The resulting attention row weights the value rows: context = weights @ V.\u003c/p>\u003cp>One weight row has shape 1 by n; n value rows with d_v features have shape n by d_v. Their product is one context row with d_v features. Attention changes the representation; it is not itself a truth check.\u003c/p>", "concept": "Scores determine how much each permitted value row contributes. Row-normalized weights form a weighted sum with a predictable feature width.", "block": 6}, {"id": "F-LLM-Q3", "type": "guided", "title": "Follow one context row to two different uses", "prompt": "For the final known position (zero-based index 2), compute the two-feature context using the supplied attention weights and value rows. State the product's shape and why all three positions are permitted here. A later output head supplies probabilities [0.2,0.5,0.3]; this distribution is given, not derived from the two context features. With known target ID 0, identify the target probability and calculate the approximate loss using the supplied logarithm. For ordinary greedy generation from prefix [1,0,1], state the selected ID and extended prefix. Finally classify these operations as parameter-changing or parameter-preserving: mixing values, evaluating the loss, executing an optimizer update, and appending the chosen ID.", "context": "\u003cp>Attention weights are [1/2,1/4,1/4]. The three value rows are [4,0], [0,4] and [2,2]. They belong to input positions 0,1,2. The known target is used only for loss evaluation. Use -ln(0.2) approximately 1.609. Ordinary generation holds model parameters fixed; an optimizer update is a separate training action.\u003c/p>", "code": "import numpy as np\nweights = np.array([[0.5, 0.25, 0.25]])\nV = np.array([[4., 0.], [0., 4.], [2., 2.]])\ncontext = weights @ V\n# A supplied output head later returns [0.2, 0.5, 0.3].", "hint": "Compute each output feature as a weighted sum down one value column. Then keep the known target lookup separate from the greedy maximum and the optimizer action.", "steps": [{"title": "Combine the permitted value rows", "html": "\u003cp>The first feature is (1/2)*4 + (1/4)*0 + (1/4)*2 = 2.5. The second is (1/2)*0 + (1/4)*4 + (1/4)*2 = 1.5. The product (1,3) @ (3,2) has shape (1,2), giving [[2.5,1.5]]. At query index 2, positions 0,1,2 are all current or earlier; none is a future position.\u003c/p>", "code": "print(context)        # [[2.5 1.5]]\nprint(context.shape)  # (1, 2)"}, {"title": "Read the known target when evaluating loss", "html": "\u003cp>The known target is ID 0, so the selected probability is probabilities[0] = 0.2. Its next-token loss is -ln(0.2), approximately 1.609. A loss can be evaluated without updating any parameter.\u003c/p>", "code": "import math\nprobabilities = [0.2, 0.5, 0.3]\ntarget = 0\nloss = -math.log(probabilities[target])\nprint(round(loss, 3))  # 1.609"}, {"title": "Use a decoding rule when generating", "html": "\u003cp>Greedy selection chooses ID 1, whose probability 0.5 is largest. Appending it extends [1,0,1] to [1,0,1,1]. No known target is needed for this selection. A subsequent forward call would receive the extended context.\u003c/p>"}, {"title": "Identify the actual learning action", "table": {"headers": ["Operation", "Changes learned parameters?", "What changes instead?"], "rows": [["Mix values", "No", "Computed context features"], ["Evaluate loss", "No", "Computed mismatch number"], ["Execute optimizer update", "Yes", "Learned parameter values"], ["Append chosen ID", "No", "Input sequence for the next call"]]}, "html": "\u003cp>Training uses a loss and an optimizer to change parameters. Merely computing a loss or generating a continuation does not perform that update.\u003c/p>"}], "concept": "Attention computes context, a target supplies a loss lookup, a decoder chooses an output, and an optimizer changes parameters. These operations have different inputs and effects even when they use the same model.", "discussion": "A program reports a loss but never executes an optimizer update. What evidence would be missing from a claim that this run trained the model?", "block": 6}, {"id": "F-LLM-C4", "type": "concept", "title": "A transformer forward pass is not the whole learning process", "html": "\u003cp>A decoder block combines causal attention, a residual path, normalization and a feed-forward transformation. It preserves the token count and model width. An output head then produces vocabulary scores.\u003c/p>\u003cp>Training compares scores with shifted known targets and updates parameters through an optimizer. Ordinary inference computes with fixed parameters. Generation repeats inference while extending the input context.\u003c/p>", "concept": "Changing the prompt or appending a token changes the computation's input. Updating model parameters requires a training operation.", "block": 6}, {"id": "F-LLM-C5", "type": "concept", "title": "A valid shape and a bounded loop answer different questions", "html": "\u003cp>JSON parsing checks syntax. A field contract checks keys, types and ranges. An exact quote check establishes that text occurs in the source; semantic review asks whether that text supports the extracted value and unit.\u003c/p>\u003cp>For a known sequence of operations, a direct function can express the workflow. If a model proposes allowed operations, the application checks the name and arguments and limits the number of requests. A request limit controls execution, not factual correctness.\u003c/p>", "concept": "Use each check for the property it establishes. Neither a schema nor a request limit replaces checking an output against its source.", "block": 7}, {"id": "F-LLM-Q4", "type": "guided", "title": "A genuine quote can still support the wrong field", "prompt": "Apply the three supplied automated checks to candidates A and B: expected fields, a finite nonnegative numeric reservation_minutes value, and a nonblank evidence quote occurring exactly in the note. State whether each passes. Then identify which candidate the source meaning supports and explain the problem with the other candidate's quote. For the known sequence parse, validate, route for reader review and report, choose a direct Python workflow or a model-selected function loop and justify your choice. If an alternative design uses a bounded model-selected loop, explain what its request cap would control and what it could not establish about candidate B.", "context": "\u003cp>\u003cb>Source note:\u003c/b> Bay Q4. Slot reserved for 45 minutes. Inspection starts at 08:10.\u003c/p>\u003cp>Each candidate is supplied as valid JSON with exactly the keys bay, reservation_minutes and evidence. Bay must be text. A reader performs the source-meaning review; the program routes the candidate and records the decision. All strings below are hand-written offline response fixtures; no model is running.\u003c/p>", "table": {"headers": ["Candidate", "bay", "reservation_minutes", "evidence"], "rows": [["A", "Q4", 45, "Slot reserved for 45 minutes."], ["B", "Q4", 10, "Inspection starts at 08:10."]]}, "hint": "Check quote presence separately from what the quote means. A clock reading and a duration answer different questions. Then ask whether the order of workflow steps actually needs to be selected by a model.", "steps": [{"title": "Separate mechanical acceptance from meaning", "html": "\u003cp>Both candidates have the exact three keys, a text bay, a finite nonnegative number, and a nonblank quote present in the source. Therefore both pass these automated checks. Those results establish syntax, structure, number validity and quote presence.\u003c/p>"}, {"title": "Read what each quote actually states", "html": "\u003cp>A is supported: its quote explicitly states a 45-minute reservation. B is not supported: 08:10 states when an inspection starts; the final 10 is not a ten-minute reservation. Its genuine quote does not support its numeric field. B requires correction or review rather than acceptance.\u003c/p>"}, {"title": "Choose control flow for the work that is needed", "html": "\u003cp>The operation order is already known, so a direct workflow can parse, validate, route the candidate for review and produce the report. A model-selected loop is unnecessary for deciding this fixed sequence. If such a loop were used, an allowlist and argument checks would control which supplied operations run, and a request cap would bound the number of requests. The cap would not turn B's clock time into evidence for a duration.\u003c/p>"}], "concept": "An exact quotation can be irrelevant to the requested field. Reliable extraction needs both a machine-checkable contract and source-based interpretation; workflow limits solve a separate execution-control problem.", "discussion": "Which extra labelled evaluation example would help detect confusion between a time of day and a reservation duration?", "block": 7}, {"id": "F-Q99", "type": "guided", "title": "One check for each kind of result", "prompt": "Work with a partner. For each output, propose an independent check and name one failure it could detect. Use the meaning of the result rather than checking only that the program ran.", "table": {"headers": ["Reported output", "What must the check establish?"], "rows": [["A route through a network", "?"], ["A new permutation created by a GA", "?"], ["One row of attention outputs", "?"], ["A number extracted from a maintenance note", "?"]]}, "hint": "Separate representation, feasibility, numerical consistency and evidence. Different outputs need different witnesses.", "steps": [{"title": "Routes and permutations", "html": "\u003cul>\u003cli>For the route, verify every directed edge exists and sum its edge costs independently. This detects an unavailable edge or a misreported path cost.\u003c/li>\u003cli>For the GA child, verify each required visit occurs exactly once under the supplied route convention. This detects a duplicated or missing visit even when the object is a valid Python list.\u003c/li>\u003c/ul>"}, {"title": "Numerical rows and evidence", "html": "\u003cul>\u003cli>For attention, check permitted positions and the weighted combination of their value vectors; normalized allowed weights sum to one. This detects a wrong axis, mask or value mixture.\u003c/li>\u003cli>For the extracted number, check the schema and compare the number with its cited source text. This detects a well-formed response that invents or misreads a value.\u003c/li>\u003c/ul>"}], "concept": "Successful execution is one check. Trust also requires a check tied to the meaning of the output.", "discussion": "Choose one example and explain what your proposed check still cannot prove.", "block": 8}];
+"use strict";
+const states=cards.map(()=>({shown:0,hint:false,pick:null,notes:''}));let current=0;
+const $=id=>document.getElementById(id);
+function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function code(text){return '<pre class="code">'+String(text).split('\n').map((s,i)=>'<span class="ln" data-n="'+(i+1)+'">'+(esc(s)||' ')+'</span>').join('')+'</pre>';}
+function table(t){return '<div class="table-scroll"><table><thead><tr>'+t.headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+t.rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';}
+function content(o){return (o.html||'')+(o.table?table(o.table):'')+(o.code?code(o.code):'');}
+function render(){
+ const c=cards[current],s=states[current],b=blocks[c.block];
+ let h='<div class="kind">'+(c.type==='guided'?'Solve together':'Explain together')+' <span class="tag">'+esc(b.title)+'</span></div><h1 tabindex="-1" id="activity-title">'+esc(c.title)+'</h1>';
+ if(c.type==='concept')h+=content(c)+(c.concept?'<div class="explain note"><b>Connect the idea:</b> '+esc(c.concept)+'</div>':'');
+ else{
+  h+=(c.context||'')+'<p class="question">'+esc(c.prompt)+'</p>'+(c.table?table(c.table):'')+(c.code?code(c.code):'');
+  if(c.options)h+='<div class="options" role="group" aria-label="Discuss the alternatives">'+c.options.map((o,i)=>{
+   let cls='opt'+(s.pick===i?' sel':'');if(s.shown===c.steps.length){if(i===c.correct)cls+=' good';else if(s.pick===i)cls+=' bad';}
+   return '<button class="'+cls+'" data-option="'+i+'" aria-pressed="'+(s.pick===i)+'"><span class="let">'+String.fromCharCode(65+i)+'.</span>'+esc(o)+'</button>';
+  }).join('')+'</div>';
+  h+='<div class="work-controls"><button class="btn" id="hint">'+(s.hint?'Hide hint':'Show hint')+'</button><button class="btn pri" id="reveal"'+(s.shown===c.steps.length?' disabled':'')+'>Reveal next worked step</button><button class="btn" id="reveal-all"'+(s.shown===c.steps.length?' disabled':'')+'>Show full worked answer</button><button class="btn" id="reset">Restart activity</button></div>';
+  if(s.hint)h+='<div class="explain note"><b>Method hint:</b> '+esc(c.hint)+'</div>';
+  h+='<p class="small" role="status">'+s.shown+' of '+c.steps.length+' worked steps revealed. Discuss the reasoning before advancing.</p>';
+  h+='<details class="board"'+(s.notes?' open':'')+'><summary>Optional board notes</summary><label for="board">Record the class\'s method or prediction</label><textarea id="board" rows="4" spellcheck="false">'+esc(s.notes)+'</textarea></details>';
+  h+='<section aria-label="Worked solution" class="worked">'+c.steps.slice(0,s.shown).map((step,i)=>'<article class="worked-step"><h2>'+String(i+1)+'. '+esc(step.title)+'</h2>'+content(step)+'</article>').join('')+'</section>';
+  if(s.shown===c.steps.length){
+   if(c.options)h+='<p class="mark g">Answer: '+String.fromCharCode(65+c.correct)+'. '+esc(c.options[c.correct])+'</p>';
+   h+='<div class="explain"><b>Connect the concept:</b> '+esc(c.concept)+'</div>';
+   if(c.option_notes)h+='<ul>'+c.option_notes.map((t,i)=>'<li><b>'+String.fromCharCode(65+i)+'.</b> '+esc(t)+'</li>').join('')+'</ul>';
+   if(c.discussion)h+='<p class="transfer"><b>Discuss a variation:</b> '+esc(c.discussion)+'</p>';
+  }
+ }
+ $('card').innerHTML=h;$('count').textContent='Card '+(current+1)+' of '+cards.length;
+ $('back').disabled=current===0;$('next').disabled=current===cards.length-1&&(c.type!=='guided'||s.shown===c.steps.length);
+ $('next').textContent=c.type==='guided'&&s.shown<c.steps.length?'Next worked step →':'Next card →';
+ document.querySelectorAll('[data-block]').forEach(x=>{const on=Number(x.dataset.block)===c.block;x.classList.toggle('on',on);x.setAttribute('aria-current',on?'step':'false');});
+ $('jump').value=String(current);
+ if(c.type==='guided'){
+  $('hint').onclick=()=>{s.hint=!s.hint;render();};
+  $('reveal').onclick=()=>reveal(false);$('reveal-all').onclick=()=>reveal(true);
+  $('reset').onclick=()=>{s.shown=0;s.hint=false;s.pick=null;render();};
+  $('board').oninput=e=>s.notes=e.target.value;
+  document.querySelectorAll('[data-option]').forEach(x=>x.onclick=()=>{s.pick=Number(x.dataset.option);render();});
+ }
+}
+function reveal(all){const c=cards[current],s=states[current];if(c.type==='guided'){s.shown=all?c.steps.length:Math.min(c.steps.length,s.shown+1);render();}}
+function go(n){current=Math.max(0,Math.min(cards.length-1,n));render();window.scrollTo({top:0,behavior:'instant'});}
+function next(){const c=cards[current];if(c.type==='guided'&&states[current].shown<c.steps.length)reveal(false);else if(current<cards.length-1)go(current+1);}
+$('back').onclick=()=>go(current-1);$('next').onclick=next;
+$('jump').onchange=e=>go(Number(e.target.value));
+document.querySelectorAll('[data-block]').forEach(x=>x.onclick=()=>go(cards.findIndex(c=>c.block===Number(x.dataset.block))));
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='ArrowRight'){e.preventDefault();next();}else if(e.key==='ArrowLeft'){e.preventDefault();go(current-1);}});
+window.REVISION_API={go,reveal,next,get current(){return current},get cards(){return cards},get states(){return states}};render();
+</script><!-- INE315 full-code controls -->
+<script id="ine315-full-code-controls">(() => {
+  const api = window.INE315FullCode;
+  if (!api) return;
+  const byId = id => document.getElementById(id);
+
+  // These slides retain every source line in the DOM when they hide the teaching excerpt.
+  const lectureSource = document.querySelector('#codeframe > #code');
+  if (lectureSource && byId('variants') && byId('copy-code')) {
+    byId('copy-code').before(api.button(lectureSource, () => lectureSource.textContent, () => {
+      const variant = byId('variants').querySelector('[aria-pressed="true"]');
+      return [byId('title').textContent, variant?.textContent].filter(Boolean).join(' · ');
+    }));
+
+    // Keep the existing inline expansion distinct from the larger reading window.
+    const inlineButton = byId('full-code');
+    if (inlineButton) {
+      const labelInline = () => {
+        const label = inlineButton.getAttribute('aria-expanded') === 'true' ? 'Restore excerpt' : 'Expand inline';
+        if (inlineButton.textContent !== label) inlineButton.textContent = label;
+      };
+      labelInline();
+      new MutationObserver(labelInline).observe(inlineButton, {childList: true});
+    }
+    return;
+  }
+
+  function addButtonsWhenRendered(container, selector, attach) {
+    const connected = new WeakSet();
+    const refresh = () => {
+      for (const source of container.querySelectorAll(selector)) {
+        if (connected.has(source)) continue;
+        connected.add(source);
+        attach(source);
+      }
+    };
+    refresh();
+    // The slide and revision renderers replace the immediate children of these containers.
+    new MutationObserver(refresh).observe(container, {childList: true});
+  }
+
+  const openerSource = byId('python-code');
+  if (openerSource && byId('copy-code') && (byId('code-dialog') || byId('python-panel'))) {
+    const title = byId('code-title') || byId('scene-title');
+    byId('copy-code').before(api.button(openerSource, () => openerSource.textContent, () => title.textContent));
+    if (byId('python-panel')) {
+      byId('copy-code').closest('.code-actions').style.flexWrap = 'wrap';
+      byId('copy-code').closest('.code-tools').style.flexWrap = 'wrap';
+    }
+    if (byId('code-dialog') && byId('stage')) {
+      addButtonsWhenRendered(byId('stage'), 'pre.snippet', pre => {
+        pre.before(api.button(pre, () => pre.textContent, () => pre.closest('article').querySelector('h1').textContent));
+      });
+    }
+    return;
+  }
+
+  const card = byId('card');
+  if (card && byId('chips') && byId('jump')) {
+    addButtonsWhenRendered(card, 'pre.code', pre => {
+      const heading = pre.closest('.worked-step')?.querySelector('h2') || byId('activity-title');
+      // The original renderer puts each line in a separate span and draws numbers with CSS.
+      const source = () => Array.from(pre.querySelectorAll('.ln'), row =>
+        row.textContent === ' ' ? '' : row.textContent
+      ).join('\n');
+      pre.before(api.button(pre, source, () => heading.textContent));
+    });
+  }
+})();</script>
+<!-- /INE315 full-code controls --></body></html>
