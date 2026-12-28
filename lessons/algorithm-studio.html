@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How the algorithms work · INE 315</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:"Segoe UI",Arial,sans-serif;--ink:#173643;--muted:#45616c;--green:#006456;--rule:#cddbd9;--mint:#e5f3ed;--rust:#97490c;--paper:#f7faf8;color:var(--ink);background:var(--paper);color-scheme:light}
+body,p,h1,h2,h3{margin:0}button,select,a{font:inherit;font-weight:630;color:var(--green);touch-action:manipulation}
+button,select,.cta{cursor:pointer;border-radius:.55rem;border:1px solid #b9ceca;background:white;color:var(--ink);padding:.55rem .83rem;line-height:1.25;min-height:2.38rem;font-size:.95rem;text-decoration:none}
+button:hover:enabled,select:hover{background:var(--mint);border-color:#80b4a9}
+button:disabled{opacity:.38;cursor:default}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,svg:focus-visible{outline:3px solid #b8551b;outline-offset:2px}
+[hidden]{display:none!important}
+main{width:min(95%,100rem);margin:auto;padding:.72rem 0 1rem}
+header,nav,.row,.controls,.eyeline,.belt,.group,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:.64rem}
+header,.eyeline,.belt{justify-content:space-between}
+header{border-bottom:1px solid var(--rule);padding-bottom:.68rem}
+header strong{font-size:1.05rem;letter-spacing:.01em}header span{color:var(--muted);font-size:.94rem}
+#section{border-color:transparent;background:transparent;color:var(--green);padding:.35rem}
+#home{font-size:.88rem}
+.primary,.primary:hover:enabled,.cta{background:var(--green);color:white;border-color:var(--green)}
+nav{padding:.65rem 0;gap:.4rem}nav button{border:1px solid transparent;background:transparent}
+nav button[aria-pressed=true]{background:var(--ink);color:white}
+nav button b{font-size:.82em;margin-right:.42rem;opacity:.88}
+#workspace{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(21rem,1fr);background:white;border:1px solid #bdd2ce;border-radius:1rem;overflow:hidden;box-shadow:0 .5rem 1.35rem #17344308}
+.stage{background:linear-gradient(150deg,#fff 15%,#f2f8f6);display:flex;flex-direction:column;min-width:0;padding:1.25rem 1.3rem .85rem}
+.eyeline{color:var(--green);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
+h1{font:700 clamp(1.68rem,2.35vw,2.68rem)/1.12 Georgia,serif;letter-spacing:-.024em;margin:.34rem 0 .43rem}
+#rule{font-size:clamp(.98rem,1.19vw,1.22rem);line-height:1.45;color:var(--muted);max-width:75ch}
+#drawing{position:relative;display:grid;place-items:center;flex:1;min-height:0}
+svg{display:block;width:100%;height:auto;max-height:52vh;overflow:visible;user-select:none}
+svg.tilt{cursor:grab;touch-action:pan-y}svg:active{cursor:grabbing}
+svg text{font-family:"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+#angle{font-size:.81rem;min-height:1.8rem;padding:.32rem .65rem}
+#read{color:var(--muted);font-size:.91rem;line-height:1.4}
+aside{display:flex;flex-direction:column;gap:1rem;border-left:1px solid var(--rule);padding:clamp(1rem,1.6vw,1.8rem)}
+#numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+#numbers div{padding:.62rem .7rem;border-radius:.6rem;background:#f0f5f4}
+#numbers div:nth-child(2){background:var(--mint);color:var(--green)}
+#numbers span{display:block;font-weight:650;color:var(--muted);font-size:.82rem}
+#numbers b{font-size:clamp(1.23rem,1.7vw,1.8rem);line-height:1.35;font-variant-numeric:tabular-nums}
+#decision{flex:1}
+h2{font:700 clamp(1.3rem,1.72vw,1.9rem)/1.2 Georgia,serif;margin:.5rem 0}
+#why{font-size:clamp(.98rem,1.15vw,1.21rem);line-height:1.45}
+#math{margin-top:.72rem;background:#edf4f8;border-left:3px solid #26729c;padding:.62rem .76rem;white-space:pre-wrap;color:#154e6b;font:600 clamp(.92rem,1.06vw,1.14rem)/1.45 Consolas,monospace}
+.belt label{color:var(--muted);font-size:.93rem;font-weight:640}
+#variant{max-width:100%;font-size:.92rem}
+.check{border-top:1px solid var(--rule);padding-top:.8rem;font-size:.95rem;line-height:1.43}
+.check summary{font-weight:650;color:var(--green);cursor:pointer}
+.check p{padding-top:.38rem}
+.controls{grid-column:1/-1;padding:.85rem 1.16rem;border-top:1px solid var(--rule)}
+#play{min-width:6.3rem}#timeline{display:flex;gap:.26rem;flex:1;min-width:8rem}
+#timeline button{flex:1;padding:0;background:transparent;border:none;position:relative}
+#timeline button:before{content:"";height:.46rem;background:#d7e3e1;border-radius:1rem;display:block}
+#timeline button.done:before{background:#8bc9b8}
+#timeline button[aria-current]:before,#timeline button:hover:before{background:var(--green)}
+#timeline button[aria-current]:after{content:"";width:.83rem;height:.83rem;border-radius:1rem;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--green)}
+#counter{font-size:.93rem;font-variant-numeric:tabular-nums}
+footer{padding:.82rem .1rem;line-height:1.4;font-size:.97rem;color:var(--muted)}
+footer b{color:var(--green)}
+@media(min-width:1740px){html{font-size:19px}}
+@media(max-height:780px) and (min-width:901px){main{padding-top:.4rem}header{padding-bottom:.42rem}nav{padding:.4rem 0}.stage{padding:1rem 1.14rem .7rem}aside{padding:1.06rem;gap:.74rem}.controls{padding:.56rem 1.1rem}svg{max-height:47vh}#numbers div{padding:.45rem .6rem}footer{padding:.55rem .1rem}}
+@media(max-width:1100px){main{width:97%}nav{gap:.18rem}nav button{font-size:.91rem;padding:.48em .6em}#workspace{grid-template-columns:minmax(0,1.65fr) minmax(19.5rem,1fr)}aside{gap:.66rem}#numbers div{padding:.5rem}header span{display:none}}
+@media(max-width:900px){main{width:96%;padding:.45rem 0}#workspace{display:flex;flex-direction:column}.stage{order:1;padding:.9rem .85rem .65rem}.controls{order:2;padding:.55rem .78rem;gap:.4rem}aside{order:3;padding:.9rem;border-top:1px solid var(--rule);border-left:0}nav{flex-wrap:nowrap;overflow:auto}nav button{flex:none}svg{max-height:none}#read{font-size:.83rem}header{position:sticky;top:0;background:var(--paper);z-index:2}header strong{font-size:.91rem}#rule{font-size:.96rem}h1{font-size:1.5rem}#numbers div{padding:.38rem .62rem}}
+@media(max-width:610px){.controls button,.controls select,.cta,#section{font-size:.82rem;padding:.46em .57em;min-height:2.15rem}
+header,.row{gap:.3rem}header{padding-bottom:.32rem}header strong{font-size:.88rem}#section{max-width:8.6rem}#play{min-width:4.5rem}
+.eyeline{font-size:.72rem}#drawing{margin:.28rem -.7rem}.controls{padding:.38rem .6rem}#timeline{order:5;flex-basis:55%;min-width:5rem}#timeline button{min-height:1.5rem}#restart{order:6;min-height:1.63rem}#counter{margin-left:auto}#numbers span{font-size:.78rem}#numbers b{font-size:1.22rem}nav{padding:.32rem 0}nav button{font-size:.84rem}#read{font-size:.82rem}#angle{font-size:.73rem}footer{font-size:.9rem}#home{font-size:.78rem}header strong span{display:none}}
+</style>
+</head>
+<body><main>
+<header><div class="row"><strong>INE 315 <span>&nbsp; / &nbsp; Algorithm studio</span></strong>
+<select id="section" aria-label="Choose topic"><option>Simulation</option><option>Optimization</option><option>Python &amp; AI</option></select></div>
+<div class="row"><a id="home" href="../index.html">Course home</a><a id="continue" class="cta">Continue to lesson →</a></div></header>
+<nav id="modes" aria-label="Choose a walkthrough"></nav>
+<div id="workspace">
+<section class="stage">
+<div class="eyeline"><span id="unit"></span><button id="angle">Top view</button></div>
+<h1 id="title"></h1><p id="rule"></p>
+<div id="drawing"><svg viewBox="0 0 760 360" id="scene" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" aria-describedby="why"></svg></div>
+<p id="read"></p>
+</section>
+<aside>
+<div id="numbers"></div>
+<div id="decision" aria-live="polite" aria-atomic="true"><div class="eyeline" id="part"></div><h2 id="action"></h2><p id="why"></p><div id="math"></div></div>
+<div class="belt"><label for="variant" id="label"></label><select id="variant"></select></div>
+<details class="check"><summary id="question"></summary><p id="answer"></p></details>
+</aside>
+<div class="controls"><button class="primary" id="play">▶ Play</button><button id="prev">← Back</button><button id="next">Step →</button>
+<div id="timeline" aria-label="Jump to a step"></div><span id="counter"></span>
+<select id="speed" aria-label="Speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><button id="restart">Restart</button></div>
+</div>
+<footer id="bridge"></footer>
+<noscript>Enable JavaScript for the interactive walkthroughs.</noscript>
+</main>
+<script>
+'use strict';
+(()=>{
+// Graphics use a single SVG viewport. Coordinate geometry stays separate from model state.
+const $=id=>document.getElementById(id);
+const ink='#173746',muted='#4b6671',green='#00685a',blue='#1768a0',orange='#b25119',red='#b33731',line='#b8d1cf';
+const sum=a=>a.reduce((s,v)=>s+v,0),avg=a=>sum(a)/a.length;
+const fmt=(x,k=2)=>Number(x.toFixed(k)).toString(),pct=x=>fmt(100*x,1)+'%';
+const blend=(a,b,t)=>a+(b-a)*t;
+const bound=(x,a,b)=>Math.max(a,Math.min(b,x));
+const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const P=(x,y)=>[+x.toFixed(2),+y.toFixed(2)];
+const mix=(a,b,t)=>P(blend(a[0],b[0],t),blend(a[1],b[1],t));
+const text=(x,y,v,c=ink,size=19,bold=600,align='middle')=>`<text x="${x}" y="${y}" fill="${c}" font-size="${size}" font-weight="${bold}" text-anchor="${align}" dominant-baseline="central">${esc(v)}</text>`;
+const rect=(x,y,w,h,c,stroke='none',r=9)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" stroke="${stroke}"/>`;
+const circle=([x,y],r,c,edge='none',width=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${edge}" stroke-width="${width}"/>`;
+const path=(pts,c=line,w=2,d='')=>`<polyline points="${pts.join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="${d}"/>`;
+const face=(pts,c,edge='#ffffff',w=1)=>`<polygon points="${pts.join(' ')}" fill="${c}" stroke="${edge}" stroke-width="${w}" stroke-linejoin="round"/>`;
+function tag(p,v,c=ink,bg='white',fs=18){
+ const w=String(v).length*fs*.57+22;
+ return rect(p[0]-w/2,p[1]-fs*.86,w,fs*1.72,bg,c+'55',7)+text(...p,v,c,fs,700);
+}
+function arrow(a,b,c=muted,w=3,margin=0){
+ const l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,u=(b[0]-a[0])/l,v=(b[1]-a[1])/l;
+ const at=(back,side)=>P(b[0]-u*(back+margin)+v*side,b[1]-v*(back+margin)-u*side);
+ return path([a,at(10,0)],c,w)+face([at(0,0),at(13,6),at(13,-6)],c,c);
+}
+function token(a,b,t,c=orange){
+ const p=mix(a,b,t);
+ return circle(p,13,c+'33')+circle(p,8,c,'white',2.5)+circle([p[0]-2.3,p[1]-2.5],2.5,'#ffffffaa');
+}
+let yaw=0,overhead=false;
+function camera(cx,cy,angle=.23,tilt=.58){
+ const a=overhead?0:angle+yaw,s=Math.sin(a),c=Math.cos(a),v=overhead?(tilt<=.45?.08:1):tilt,z=Math.sqrt(1-v*v);
+ return (x,y,h=0)=>P(cx+x*c-y*s,cy+v*(x*s+y*c)-z*h);
+}
+function block(cam,x,y,w,d,z,h,c){
+ const plane=k=>[cam(x,y,k),cam(x+w,y,k),cam(x+w,y+d,k),cam(x,y+d,k)];
+ const a=plane(z),b=plane(z+h);
+ const side=a[0][1]>a[1][1]?0:1,front=side===0?3:2;
+ const set=[a[side],a[front],b[front],b[side]];
+ return face([a[2],a[3],b[3],b[2]],c,'#ffffffaa')+face(set,c,'#ffffffaa')+face(set,'#10293832','none')+face(b,c,'#ffffffdd')+face(b,'#ffffff35','none');
+}
+const frame=(title,why,math,stats,data)=>({title,why,math,stats,data});
+const trio=(a,x,b,y,c,z)=>[[a,x],[b,y],[c,z]];
+function stages(labels,active,y=36){
+ let o='';
+ const w=701/labels.length;
+ labels.forEach((s,i)=>{
+   const x=30+i*w;
+   o+=rect(x,y-20,w-10,40,i===active?green:i<active?'#dcefe9':'#e8eff0')+text(x+(w-10)/2,y,s,i===active?'white':i<active?green:muted,18,650);
+ });
+ return o;
+}
+function grid(x,y,w,h,n=4){
+ let o='';
+ for(let i=0;i<=n;i++)o+=path([[x,y+i*h/n],[x+w,y+i*h/n]],'#d6e3e3',1.2,'4 4');
+ return o;
+}
+const topics={};
+function register(key,group,week,name,title,rule,legend,bridge,setting,options,build,draw,check,three=false){
+ topics[key]={key,group,week,name,title,rule,legend,bridge,setting,options,build,draw,check,three};
+}
+
+// A fixed daily event order. Requests not served are lost, never backlogged.
+const demand=[4,3,7,4,3,8];
+function inventory(lead,s=6){
+ let stock=12,due=null,pending=0,lost=0,requested=0;
+ return demand.map((d,day)=>{
+   const opening=stock,received=due===day?pending:0;
+   if(received){stock+=received;pending=0;due=null}
+   const available=stock,sold=Math.min(stock,d);
+   stock-=sold;requested+=d;lost+=d-sold;
+   const ordered=stock<s&&!pending?18-stock:0;
+   if(ordered){pending=ordered;due=day+lead}
+   return {day,d,opening,received,available,sold,stock,lost,requested,ordered,due,pending};
+ });
+}
+function events(v){
+ const run=inventory(v?1:2),[a,b,c,d]=run;
+ const item=(title,why,math,s,o,l,day,phase)=>frame(title,why,math,trio('Ready',s,'On order',o,'Lost',l),{s,o,l,phase,day});
+ return [
+ item('Start with one state','Carry the same state from day to day. At each tick, receive due orders, serve the request, then review stock.','Day 0 opens with 12 units',12,0,0,0,0),
+ item('Serve only what is ready','The first request is four. Take four units away, then compare the remaining stock with the reorder point.','12 − 4 = 8   ·   8 ≥ 6',a.stock,0,0,0,1),
+ item('Cross the reorder point','On day 1, three more leave. Stock is now strictly below six and there is no outstanding order. Request enough to reach 18.','18 − 5 = '+b.ordered+'   ·   due day '+b.due,b.stock,b.pending,0,1,2),
+ item('Check what actually arrives',c.received?'The order is due. Move all 13 into ready stock and clear the outstanding order before serving anyone.':'The order is still travelling. Leave it separate. Can five units cover the next request of seven?', 'Day 2  ·  '+c.opening+' + '+c.received+' = '+c.available,c.available,b.pending-c.received,0,2,0),
+ item('Serve the request of seven',c.lost?'Only five can leave. Count the other two as lost. The pending order prevents a duplicate order.':'All seven leave. The remaining eleven are above the threshold, so the review places no order.', 'Served = min('+c.available+', 7) = '+c.sold,c.stock,c.pending,c.lost,2,1),
+ item('Advance the clock again','Receive first, then serve four. Previously lost requests stay lost. Change the lead time and watch what becomes available on day 2.',d.opening+' + '+d.received+' − '+d.sold+' = '+d.stock,d.stock,d.pending,d.lost,3,2)];
+}
+function stockView(f,prev,t){
+ const {s,o,l,phase,day}=f;
+ let out=stages(['Receive','Serve','Review'],phase,29);
+ const values=[s,o,l],labels=['Ready stock','In transit','Unmet demand'],colors=[green,blue,orange];
+ values.forEach((n,i)=>{
+   const x=142+i*238,c=colors[i],cam=camera(x,226,.32,.52);
+   out+=overhead?rect(x-101,132,199,110,'#d7e5e5'):block(cam,-84,-41,168,82,-10,10,'#c0d3d3');
+   const old=[prev.s,prev.o,prev.l][i],amount=blend(old,n,t);
+   for(let k=0;k<Math.ceil(amount);k++){
+     if(overhead){out+=rect(x-96+32*(k%6),139+Math.floor(k/6)*34,28,29,c,'#fff',4);continue}
+     const z=Math.floor(k/6)*32;
+     out+=block(cam,(k%3-1)*48-21,Math.floor(k%6/3)*36-34,42,32,z,29*bound(amount-k,0,1),c);
+   }
+   out+=text(x,298,labels[i],muted,18)+text(x,330,n,c,25,750);
+ });
+ out+=tag([380,88],'Day '+day+'  ·  Request '+demand[day],ink,'#ffffff',18);
+ if(prev.o>o&&s>prev.s&&t<1){
+   const a=[372,136],b=[155,153];out+=arrow(a,b,blue)+token(a,b,t,blue);
+ }else if(o>prev.o&&t<1){
+   const a=[158,148],b=[352,138];out+=arrow(a,b,blue)+token(a,b,t,blue);
+ }
+ return out;
+}
+register('events',0,'5A','Event order','What changes at the next event?',
+ 'Update one state in a fixed order. A delivery can satisfy demand only after it arrives.',
+ 'One block is one unit. Blue stock is on order. Orange counts requests that were lost.',
+ 'Follow one cart through the daily loop. Check the arrival day before changing stock.',
+ 'Delivery lead time',['2 days','1 day'],events,stockView,
+ ['Would exactly six trigger an order?','No. The test is strictly below six, with no other order outstanding.'],true);
+
+function paired(v){
+ const a=inventory(2),b=v?inventory(2,9):inventory(1);
+ const extra=v?'Raise the reorder point from 6 to 9. Keep the delivery time at two days.':'Shorten the delivery time from two days to one. Keep the reorder point at six.';
+ const row=(title,why,math,n,metric='stock')=>{
+   const aa=a[n-1],bb=b[n-1],measure=(arr,last)=>metric==='service'?pct(1-last.lost/last.requested):metric==='mean'?fmt(avg(arr.map(q=>q.stock))):last.stock;
+   return frame(title,why,math,trio('Days',n,'Baseline',measure(a,aa),'Trial',measure(b,bb)),{a,b,n,metric});
+ };
+ const fill=r=>pct(1-r[5].lost/r[5].requested);
+ return [
+ row('Start two fresh runs',extra+' Both runs start with twelve and face the same requests.','Requests   4 · 3 · 7 · 4 · 3 · 8',1),
+ row('Keep the input paired','The third request is seven in both runs. The two policies can have different stock available on that day.','Day 2 available   '+a[2].available+' vs '+b[2].available,3),
+ row('Finish the same horizon','Carry each state forward independently. Include every lost unit, even on the last day.','Lost units   '+a[5].lost+' vs '+b[5].lost,6),
+ row('Compare service','Divide units served by all units requested. A count of days with shortages would answer a different question.',(29-a[5].lost)+' / 29 = '+fill(a)+'\n'+(29-b[5].lost)+' / 29 = '+fill(b),6,'service'),
+ row('Check the holding trade-off','Average the six closing stocks. Try the other trial policy, then compare both service and stock. Repeat on more request paths before generalizing.','Mean stock = sum of closes / 6',6,'mean')];
+}
+function pairedView(d,p,t){
+ let out=text(41,26,'Closing stock',ink,20,700,'start')+tag([473,27],'Baseline',blue)+tag([636,27],'Trial',orange);
+ out+=grid(56,68,652,218);
+ const y=v=>286-v*218/18;
+ for(const v of [0,6,12,18])out+=text(35,y(v),v,muted,16);
+ for(let i=0;i<6;i++){
+   const x=108+110*i;
+   out+=text(x,315,'Day '+i,muted,17);
+   for(const [k,c,dx] of [['a',blue,-22],['b',orange,22]]){
+     if(i>=d.n)continue;
+     const v=d[k][i].stock,h=(286-y(v))*(i<p.n?1:bound((d.n-p.n)*t-(i-p.n),0,1));
+     out+=rect(x+dx-18,286-h,36,Math.max(2,h),c,'none',4)+text(x+dx,270-h,v,c,18,720);
+   }
+ }
+ out+=text(380,345,d.metric==='stock'?'Same path  ·  Different rules':d.metric==='mean'?'Compare six closing stocks':'Service uses units served, not stock remaining',green,17);
+ return out;
+}
+register('paired',0,'5B','Paired runs','How do we test one policy change?',
+ 'Reset the model twice. Replay the same demand in both runs and change only one rule.',
+ 'Each pair of bars shows the two closing stocks after the same daily request.',
+ 'Compare the cart policies first by service and then by mean stock. One path is one comparison.',
+ 'Trial policy',['Lead time 1','Reorder at < 9'],paired,pairedView,
+ ['Why reuse the same demand?','A different path could create a difference even when the two policies behave identically.']);
+
+function relay(inputs,width){
+ const memories=Array.from({length:4},()=>Array(width).fill(12));
+ return inputs.map(start=>{
+   let input=start;
+   return memories.map(memory=>{
+     const forecast=avg(memory),out=2*input-forecast;
+     const item={input,forecast,out,previous:memory.slice()};
+     memory.shift();memory.push(input);input=out;
+     return item;
+   });
+ });
+}
+function signals(v){
+ const rows=relay([15,12],2),row=rows[v];
+ return [frame('Read the previous observations','Each stage has its own history. Compute a forecast from earlier inputs before inserting this one.','Forecast = mean(previous two)',trio('Input',row[0].input,'Forecast',row[0].forecast,'Stages',4),{row,k:0}),
+ ...row.map(({input,forecast,out,previous},i)=>frame('Stage '+(i+1)+' · '+(i===3?'Save the final signal':'Forward the result'),
+ 'The previous readings are '+previous.map(x=>fmt(x)).join(' and ')+'. Store the current input only after forecasting. '+(i===3?'The next tick reuses each stage’s updated history.':'This output becomes the next stage’s input.'),
+ input+' + ('+input+' − '+forecast+') = '+out,trio('Input',input,'Forecast',forecast,'Output',out),{row,k:i+1}))];
+}
+function signalView(d,p,t){
+ const values=[d.row[0].input,...d.row.map(s=>s.out)];
+ let out=stages(['Read','Forecast','Update','Forward'],d.k?3:0,34);
+ for(let i=0;i<5;i++){
+   const x=85+i*147,c=i===0?blue:i===d.k?orange:green;
+   const baseY=d.row[3].out<0?180:238;
+   const cam=camera(x,baseY,.25,.42),v=values[i];
+   const h=(i===d.k&&p.k<i?t:1)*Math.abs(v)*1.92;
+   if(i>0){
+     const a=[x-98,baseY-16],b=[x-50,baseY-16];out+=arrow(a,b,i<=d.k?green:line);
+     if(i===d.k&&p.k<i)out+=token(a,b,t);
+   }
+   out+=block(cam,-39,-20,78,40,-7,7,'#c1d5d4');
+   if(i<=d.k){
+     out+=block(cam,-32,-16,64,32,v<0?-h:0,h,c)+text(x,v>=0?baseY-31-h:baseY+30+h,fmt(v),c,21,740);
+   }else out+=text(x,baseY-44,'?',muted,22);
+   out+=text(x,315,i?'Stage '+i:'Input',i===d.k?green:muted,18);
+ }
+ return out;
+}
+register('relay',0,'6A','Signal relay','How can a small change grow?',
+ 'Add the forecast error to the incoming signal. Pass the result upstream, one stage at a time.',
+ 'Bars above the platform signal positive requests. A bar below it signals a negative correction.',
+ 'Each desk keeps a separate history. A negative planning signal flags overcorrection.',
+ 'Replay tick',['First · input 15','Next · input 12'],signals,signalView,
+ ['Why can the next signal turn negative?','The desks are still reacting to the earlier spike. A correction can be larger than the current request.'],true);
+
+const variance=a=>sum(a.map(x=>(x-avg(a))**2))/(a.length-1);
+function spread(v){
+ const x=[12,12,15,15,12,12,12,12];
+ const series=w=>relay(x,w).map(r=>r[3].out),y=series(v?4:2),other=series(v?2:4);
+ const a=variance(x),b=variance(y);
+ const step=(title,why,math,k)=>frame(title,why,math,trio('Window',v?4:2,'Input var.',fmt(a),'Ratio',k>=3?fmt(b/a):'–'),{x,y,k});
+ return [
+ step('Fix the observation window','Keep eight ticks in the same order. Use the same baseline and a fresh state for each experiment.','Input mean = '+avg(x),0),
+ step('Measure input spread','Subtract the mean from each reading. Square each gap and divide their sum by seven for the sample variance.','Input variance ≈ '+fmt(a,3),1),
+ step('Measure output spread','Pass the same signal through four stages. Compute the same statistic for the last stage, including negative values.','Output variance ≈ '+fmt(b,3),2),
+ step('Form the amplification ratio','A ratio above one means the output varies more than the input. It does not multiply each individual reading.',fmt(b,3)+' / '+fmt(a,3)+' ≈ '+fmt(b/a),3),
+ step('Change only the memory width','Compare full-precision ratios before rounding. A longer history can change the response to a spike. Which run is steadier here?', 'Width '+(v?4:2)+'  →  '+fmt(b/a)+'\nWidth '+(v?2:4)+'  →  '+fmt(variance(other)/a),4)];
+}
+function spreadView(d,p,t){
+ const a=d.k>=2?d.y:d.x;
+ const early=d.k<2,lo=early?9:-95,hi=early?18:90;
+ const x=i=>86+i*87,y=v=>290-219*(v-lo)/(hi-lo);
+ let out=text(42,28,early?'Input signal':'Input and final output',ink,21,700,'start')+tag([495,28],'Input',blue)+tag([650,28],early?'Mean':'Output',orange);
+ out+=grid(86,71,609,219);
+ for(const v of early?[10,12,15,17]:[-80,-40,0,40,80])out+=text(51,y(v),v,muted,16);
+ for(let i=0;i<8;i++)out+=text(x(i),319,'t'+i,muted,17);
+ const draw=(arr,c)=>path(arr.map((v,i)=>[x(i),y(v)]),c,3.6)+arr.map((v,i)=>circle([x(i),y(v)],6,c,'white',2)).join('');
+ if(d.k>=1){
+   const m=avg(a);
+   out+=path([[86,y(m)],[695,y(m)]],early?orange:muted,2,'6 5');
+   a.forEach((v,i)=>{out+=path([[x(i),y(m)],[x(i),y(blend(m,v,t))]],'#d79861',4)});
+ }
+ out+=draw(d.x,blue);
+ if(!early)out+=draw(d.y.map((v,i)=>blend(p.k<2?d.x[i]:p.y[i],v,t)),orange);
+ return out;
+}
+register('variance',0,'6B','Variability','How much did the signal grow?',
+ 'Measure spread around each mean. Divide the output variance by the input variance.',
+ 'Vertical segments mark deviations from the mean. The vertical scale expands to show the output.',
+ 'Compare the planning signal with bookings across the same eight ticks.',
+ 'History width',['2 readings','4 readings'],spread,spreadView,
+ ['What if all inputs equal 12?','Input variance would be zero. Report that the ratio is undefined and inspect the output separately.']);
+
+// In a balanced two-source example, only A1 and A2 are free.
+// The three destinations and both supplies determine all remaining quantities.
+function transport(v){
+ const rate=v?10:2,prices=[rate,7,3,6,2,5],needs=[4,5,7];
+ const plan=([x,y])=>{const a=[x,y,7-x-y];return [...a,...needs.map((d,i)=>d-a[i])]};
+ const objective=p=>sum(plan(p).map((q,i)=>q*prices[i]));
+ // Intersect x ≤ 4, y ≤ 5 and nonnegativity with x+y ≤ 7.
+ const corners=[[0,0],[4,0],[4,3],[2,5],[0,5]];
+ const scored=corners.map(point=>({point,value:objective(point)}));
+ const best=scored.reduce((a,b)=>a.value<b.value?a:b);
+ const step=(title,why,math,k,pt)=>frame(title,why,math,trio('x',pt[0],'y',pt[1],'Total cost',k<2?'–':objective(pt)),{k,pt,scored,best,rate});
+ return [
+ step('Start with two free quantities','Two sources must meet three needs. Let x and y be A’s first two shipments. Its third must be 7 − x − y. B covers the rest.','A supplies 7   ·   B supplies 9\nNeeds = 4, 5, 7',0,[0,0]),
+ step('Cut away impossible plans','The first two needs bound x and y. A cannot send a negative amount to the third destination. Remove the corner where x + y exceeds 7.','0 ≤ x ≤ 4   ·   0 ≤ y ≤ 5\nx + y ≤ 7',1,[4,3]),
+ step('Raise each plan to its cost','Multiply the six quantities by the six prices and add. The height is a linear cost plus a constant. The feasible region stays fixed.', 'Unit prices A = '+prices.slice(0,3).join(', ')+'\nUnit prices B = 6, 2, 5',2,[4,3]),
+ step('Find the lowest corner','A linear objective on this bounded polygon has a minimum at a corner. Compare the five heights. Changing one price tilts the whole plane.', 'Cost = 55 '+(v?'+ 6x':'− 2x')+' + 7y',3,best.point),
+ step('Rebuild all six flows','Recover the full plan. Check both row totals, all three needs and nonnegative amounts. This small corner check explains optimality independently of the solver.', 'A → '+plan(best.point).slice(0,3).join('  ')+'     B → '+plan(best.point).slice(3).join('  ')+'\nMinimum = '+best.value,4,best.point)];
+}
+function planeView(d,p,t){
+ const cam=camera(384,overhead?173:222,.43,.46);
+ const height=blend(Number(p.k>=2),Number(d.k>=2),t);
+ const proj=([x,y],z=0)=>cam((x-2)*102,(2.5-y)*48,z);
+ const z=([x,y])=>(55+(blend(p.rate,d.rate,t)-4)*x+7*y-38)*2.22*height;
+ const verts=d.scored.map(s=>s.point),corners=verts.map(q=>proj(q)),raised=verts.map(q=>proj(q,z(q)));
+ const edges=pts=>path([...pts,pts[0]],green,2.4);
+ let out=face([proj([0,0]),proj([4,0]),proj([4,5]),proj([0,5])],'#eef4f7',line,2);
+ if(d.k)out+=face(corners,'#c3e5d9',green,2)+face([proj([2,5]),proj([4,5]),proj([4,3])],'#f6daca','#c57750');
+ for(let i=0;i<=4;i++)out+=path([proj([i,0]),proj([i,d.k?Math.min(7-i,5):5])],'#8cb2ad',1.1);
+ for(let i=0;i<=5;i++)out+=path([proj([0,i]),proj([d.k?Math.min(7-i,4):4,i])],'#8cb2ad',1.1);
+ for(let i=0;i<=4;i++){let a=proj([i,0]);out+=text(a[0],a[1]+21,i,muted,16)}
+ for(let i=1;i<=5;i++){let a=proj([0,i]);out+=text(a[0]-23,a[1],i,muted,16)}
+ out+=text(proj([4,0])[0]+35,proj([4,0])[1]+8,'x',blue,22,730);
+ if(d.k>=2){
+   corners.forEach((q,i)=>{out+=path([q,raised[i]],blue,1.7,'5 4')});
+   out+=face(raised,'#8cc2dcaa',blue,2);
+   for(let i=0;i<=4;i+=.5){
+     const pts=[[i,0],[i,Math.min(7-i,5)]];
+     out+=path(pts.map(q=>proj(q,z(q))),'#3b7d9d8a',1.1);
+   }
+   for(let i=0;i<=5;i+=.5){
+     const pts=[[0,i],[Math.min(7-i,4),i]];
+     out+=path(pts.map(q=>proj(q,z(q))),'#3b7d9d8a',1.1);
+   }
+   raised.forEach((a,i)=>{
+     const selected=d.k>=3&&d.scored[i]===d.best,best=selected&&t>.82,c=best?orange:blue;
+     out+=circle(a,best?10:6,c,'white',2);
+     if(d.k>=3){
+       const off=[[-44,-12],[31,-22],[29,-15],[0,-24],[0,-25]][i];
+       out+=tag([a[0]+off[0],Math.max(18,a[1]+off[1])],fmt(blend(p.scored[i].value,d.scored[i].value,t),0),c,best?'#fff0da':'white',19);
+     }
+   });
+ }else{
+   if(d.k===1){out+=edges(corners);const q=proj([3.5,4.45]);out+=text(...q,'×',red,28,800)}
+   out+=circle(proj(d.pt),9,orange,'white',2);
+ }
+ if(d.k===3&&p.k<3&&t<1){
+   const focus=raised[Math.min(4,Math.floor(t*5))];
+   out+=circle(focus,15,'#fff2dc88',orange,3);
+ }
+ const caption=['x and y vary','Allowed plans','Height = cost','Corner costs','Minimum cost'][d.k];
+ out+=text(proj([0,5])[0]-56,proj([0,5])[1],'y',blue,22,730);
+ out+=tag([640,30],caption,d.k>=2?blue:green);
+ return out;
+}
+register('transport',1,'7A','Linear optimization','Which feasible plan costs least?',
+ 'Use the balance equations to remove variables. Keep feasible plans and minimize their total cost.',
+ 'The floor shows two free shipments. The sloping blue plane shows cost. Drag sideways to turn the model.',
+ 'The freight model uses six route variables. This geometric check illustrates the model, while HiGHS solves it in Python.',
+ 'First route price',['2 per unit','10 per unit'],transport,planeView,
+ ['Does a new price change feasibility?','No. The same plans still meet the constraints. Only their costs change.'],true);
+
+function matching(v){
+ const M=[[4,8,v?10:5],[3,9,7],[8,2,6]];
+ const rows=M.map(r=>Math.min(...r)),R=M.map((r,i)=>r.map(x=>x-rows[i]));
+ const cols=R[0].map((_,j)=>Math.min(...R.map(r=>r[j]))),C=R.map(r=>r.map((x,j)=>x-cols[j]));
+ // Find a complete matching among the reduced zeros, backtracking on occupied columns.
+ function match(order=[]){
+   if(order.length===C.length)return order;
+   for(let j=0;j<C.length;j++){
+     if(order.includes(j)||C[order.length][j]!==0)continue;
+     const trial=match([...order,j]);if(trial)return trial;
+   }
+   return null;
+ }
+ const win=match(),low=sum(rows)+sum(cols);
+ if(!win)throw Error('This teaching matrix requires another reduction.');
+ const at=win.map((j,i)=>M[i][j]);
+ const step=(title,why,math,k,board,picks=[])=>frame(title,why,math,trio('Rows',3,'Bound',k===0?'–':k===1?sum(rows):low,'Matched',picks.length),{k,board,picks});
+ return [
+ step('Each row needs a different column','Picking the cheapest cell of every row would use column 1 twice. We need a complete one-to-one matching.','Row minima   '+rows.join(' + ')+' = '+sum(rows),0,M),
+ step('Subtract each row minimum','Every complete assignment takes exactly one cell per row. Subtracting a row constant changes every total by the same amount.','Row offsets   '+rows.join(' · '),1,R),
+ step('Subtract each column minimum','Do the same for columns. A zero now means no extra cost above the offsets. Every full assignment costs at least the sum of the offsets.',sum(rows)+' + '+sum(cols)+' = '+low+' lower bound',2,C),
+ step('Choose independent zeros','Use one zero per row and per column. If the first choice blocks another row, undo it and try a different zero. These examples admit a full zero matching.','Columns   '+win.map(i=>i+1).join(' · '),3,C,win),
+ step('Check the original prices','Restore the original entries and add only the three selected costs. Matching the lower bound proves that no cheaper assignment exists.',at.join(' + ')+' = '+sum(at)+' = bound',4,M,win)];
+}
+function boardView(d,p,t){
+ const cam=camera(385,overhead?190:203,.13,.70);
+ let o='';
+ for(let j=0;j<3;j++){
+   const a=cam((j-1)*150,-146,0);
+   o+=text(a[0],Math.max(14,a[1]-(overhead?22:43)),'Job '+(j+1),muted,19);
+ }
+ for(let i=0;i<3;i++){
+   const at=cam(-258,(i-1)*102);
+   o+=text(at[0]-4,at[1],'Row '+(i+1),muted,18,630,'end');
+   for(let j=0;j<3;j++){
+     const v=d.board[i][j],sel=d.picks[i]===j&&(d.k!==3||i<=t*3),x=(j-1)*150,y=(i-1)*102;
+     const bad=d.k===0&&i<2&&j===0;
+     const c=sel?green:bad?'#f4b989':v===0?'#91dbbd':'#d0e4ed';
+     const h=6+blend(p.board[i][j],v,t)*2.4;
+     o+=block(cam,x-68,y-44,136,88,0,h,c);
+     const a=cam(x,y,h);
+     o+=text(...a,v,sel?'white':ink,26,740);
+     if(sel)o+=text(a[0]+41,a[1],'✓','white',23,720);
+   }
+ }
+ return o;
+}
+register('matching',1,'7B','Assignment','How do we avoid a double booking?',
+ 'Reduce rows and columns by constants. Look for a full set of zeros in distinct rows and columns.',
+ 'Pale green marks zero extra cost. Dark green marks selected pairs. Orange flags duplicate choices.',
+ 'These small examples use the reduction idea from the Hungarian method. SciPy returns paired indices. Keep each pair intact.',
+ 'Row 1, job 3',['Cost 5','Cost 10'],matching,boardView,
+ ['What if the zeros cannot cover all rows?','The first reduction is insufficient. A full Hungarian method covers the zeros, adjusts the uncovered entries and tries again.'],true);
+
+function routes(v){
+ const edges=[[0,1,2,7],[0,2,4,3],[0,3,9,10],[1,3,3,5],[2,3,4,4]].map(([a,b,d,t])=>[a,b,v?t:d]);
+ const names='SABT',dist=[0,Infinity,Infinity,Infinity],done=[],prev=[];
+ const frames=[];
+ function add(title,why,math,active=-1,changed=[],best=[]){
+   frames.push(frame(title,why,math,trio('Settled',done.length,'Target',isFinite(dist[3])?dist[3]:'∞','Weight',v?'Time':'Length'),{edges,dist:dist.slice(),done:done.slice(),active,changed,best}));
+ }
+ add('Set the starting labels','Give the source S a distance of zero. Every other node begins at infinity. All edge weights must be nonnegative.','S = 0    A = B = T = ∞');
+ while(done.length<4){
+   const u=[0,1,2,3].filter(i=>!done.includes(i)).sort((a,b)=>dist[a]-dist[b])[0];
+   done.push(u);
+   if(u===3){
+     const best=[3];while(best[0]!==0)best.unshift(prev[best[0]]);
+     add('Reconstruct the cheapest path','The destination now has the smallest unsettled label. Its distance is final. Follow predecessor links back to S and reverse the list.',best.map(i=>names[i]).join(' → ')+'    total '+dist[3],u,[],best);
+     break;
+   }
+   const changed=[],updates=[];
+   for(const [a,b,w] of edges.filter(e=>e[0]===u)){
+     const alt=dist[u]+w,better=alt<dist[b];
+     if(better){dist[b]=alt;prev[b]=a;changed.push(b)}
+     updates.push(names[b]+(better?' ← ':' keeps ')+dist[b]+(better?'':'  (trial '+alt+')'));
+   }
+   add('Settle '+names[u]+' at '+dist[u],u===0?'Follow the outgoing arrows. Record a shorter route whenever the settled distance plus the edge weight improves a label.':'Pick the smallest unsettled label. Try the edge to T. A route to T is only tentative until T itself is settled.',
+   u===0?updates.join('   '):dist[u]+' + '+edges.find(e=>e[0]===u)[2]+'  →  '+updates[0],u,changed);
+ }
+ return frames;
+}
+function graphView(d,p,t){
+ const cam=camera(380,180,.0,.8),points=[[-286,0],[0,-148],[0,148],[286,0]].map(q=>cam(...q));
+ let out='';
+ d.edges.forEach(([u,v,w])=>{
+   const a=points[u],b=points[v],best=d.best.some((k,j)=>k===v&&d.best[j-1]===u);
+   const lit=d.active===u&&d.changed.includes(v),c=best?green:lit?orange:'#76909d';
+   out+=arrow(a,b,c,best||lit?5:2.8,39);
+   out+=tag(mix(a,b,.5),w,c,'white',18);
+   if(lit&&t<1)out+=token(a,b,t,c);
+ });
+ points.forEach((a,i)=>{
+   const settled=d.done.includes(i),c=settled?green:blue;
+   out+=circle(a,37,settled?green:'white',c,2.6)+text(a[0],a[1]-11,'SABT'[i],settled?'#d6f5ed':c,16)+text(a[0],a[1]+10,isFinite(d.dist[i])?d.dist[i]:'∞',settled?'white':c,23,750);
+ });
+ return out;
+}
+register('dijkstra',1,'8A','Shortest path','Dijkstra’s algorithm',
+ 'Settle the smallest tentative distance, then improve its neighbours. Stop when the target is settled.',
+ 'Arrows show allowed directions and weights. Circles show total distance from S. Green labels are final.',
+ 'The camera trip uses the same directed network. Choose one weight before running the shortest-path code.',
+ 'Edge weight',['Distance','Time'],routes,graphView,
+ ['Why keep searching after reaching T?','The first route found may be expensive. Only settling T guarantees the minimum for nonnegative weights.']);
+
+function capacity(v){
+ const cap=[7,6,3][v],need=[4,5,3],a=[1,3,8],b=[6,2,1],frames=[];
+ let B=need.map((n,j)=>b[j]<a[j]?n:0);
+ const add=(title,why,math,active=-1,feasible=true)=>{
+   const A=need.map((n,j)=>n-B[j]),cost=sum(A.map((x,j)=>x*a[j]+B[j]*b[j]));
+   frames.push(frame(title,why,math,active<-1?trio('A limit',8,'B limit',cap,'Demand',12):trio('A used',sum(A)+'/8','B used',sum(B)+'/'+cap,'Cost',feasible?cost:'–'),{A,B:B.slice(),cap,active,feasible}));
+ };
+ add('Check the combined capacity','With every route open, total capacity must cover twelve units of demand. A limit is an upper bound. Unused capacity is allowed.','8 + '+cap+(8+cap>=12?' ≥ ':' < ')+'12',-2,false);
+ if(8+cap<12){
+   add('Stop before allocating','Even using both sources fully leaves one unit unserved. No plan satisfies every demand. Report infeasibility instead of a minimum cost.','Shortfall = 12 − 11 = 1',-3,false);
+   return frames;
+ }
+ add('Build a lower bound','Temporarily ignore capacity. Let each destination use its cheaper source. This gives a lower bound, but source B now exceeds its limit.','4 × 1 + 5 × 2 + 3 × 1 = 17',-1,false);
+ const excess=sum(B)-cap;
+ add('Price the possible repairs','A unit moved from B to A costs one extra at destination 2 and seven extra at destination 3. Which transfer preserves all deliveries most cheaply?', 'Move '+excess+'  ·  penalties +1 or +7',1,false);
+ B[1]-=excess;
+ add('Shift only the excess','Move the required units at destination 2. A has enough spare capacity. The destination still receives exactly five units.', 'A sends '+B.map((x,j)=>need[j]-x).join(', ')+'\nB sends '+B.join(', '),1);
+ add('Prove this repair is cheapest','Any feasible repair must remove at least '+excess+' from B. Each unit costs at least one extra. This plan reaches that lower bound on this two-source network.', 'Minimum = 17 + '+excess+' = '+(17+excess));
+ return frames;
+}
+function flowView(d,p,t){
+ const cam=camera(379,180,0,.8);
+ const left=[cam(-240,-98),cam(-240,98)],right=[cam(245,-153),cam(245,0),cam(245,153)];
+ const start=d.active<-1;
+ let out='';
+ for(const s of [0,1])for(let j=0;j<3;j++){
+    const k=s?'B':'A',a=left[s],b=right[j],v=d[k][j],color=s?blue:green;
+    out+=path([a,b],start||!v?'#bbd1d0':color,start||!v?2:2+v*1.4,start||!v?'6 5':'');
+    if(!start&&v&&t<1&&(p.active<-1||p[k][j]!==v))out+=token(a,b,t,color);
+ }
+ for(const s of [0,1])for(let j=0;j<3;j++){
+    const a=left[s],b=right[j],v=d[s?'B':'A'][j],u=mix(a,b,.32);
+    if(!start&&v)out+=tag(u,v,s?blue:green);
+ }
+ left.forEach(([x,y],i)=>{
+   const c=i?blue:green;out+=rect(x-87,y-36,174,72,c)+text(x,y-12,'Source '+'AB'[i],'white',19,710)+text(x,y+14,'Limit '+(i?d.cap:8),'white',17);
+ });
+ right.forEach(([x,y],j)=>{
+    out+=rect(x-82,y-39,164,78,j===d.active?'#fff0da':'#ffffff',j===d.active?orange:line,12);
+    out+=text(x,y-12,'D'+(j+1)+'  ·  Need '+[4,5,3][j],ink,18,690)+text(x,y+14,'A '+[1,3,8][j]+'   /   B '+[6,2,1][j],muted,17);
+ });
+ if(start)out+=tag([380,180],d.active===-3?'Short by 1':'Need 12',d.active===-3?red:ink);
+ return out;
+}
+register('capacity',1,'8B','Capacity','What if the cheapest plan breaks a limit?',
+ 'Check total capacity, find the cheapest unrestricted plan, then price the transfers needed to make it feasible.',
+ 'Labels on routes are quantities. Each destination lists the unit prices from A and B.',
+ 'In the water model, source limits use inequalities. Each destination needs an equality. The repair proof here uses two sources and open routes.',
+ 'B capacity',['7 units','6 units','3 units'],capacity,flowView,
+ ['Must every source run at capacity?','No. Check each upper bound and every delivery. The combined spare capacity may be positive.']);
+
+// Optional short bridges outside the two principal blocks.
+function references(copy){
+ return [
+ frame('Create one object','An object stores a state. Give the first object a value of 2 and point the name A at it.','A → #1',trio('Objects',1,'Read A',2,'Read B','–'),{k:0,copy:false}),
+ frame('Connect another name',copy?'Allocate a second object with the same initial value. A and B can now change independently.':'Bind B to the object that A already names. The two paths lead to one stored value.',copy?'A → #1    B → #2':'A → #1    B → #1',trio('Objects',copy?2:1,'Read A',2,'Read B',2),{k:1,copy}),
+ frame('Change the state through B','Follow B’s arrow before updating the value. Will A see the edit? Look at which box its arrow reaches.','Set the value reached by B to 7',trio('Objects',copy?2:1,'Read A',copy?2:7,'Read B',7),{k:2,copy}),
+ frame('Read the first name again',copy?'A still sees the first object. Its original value survives because the edit affected only the second object.':'The value reached by A changed, even though the name A was never reassigned. Both names refer to one object.',
+ 'A sees '+(copy?2:7)+'   ·   B sees 7',trio('Objects',copy?2:1,'Read A',copy?2:7,'Read B',7),{k:3,copy})];
+}
+function refView(d,p,t){
+ let out=text(151,40,'Names',muted,19)+text(561,40,'Objects',muted,19);
+ for(let i=0;i<=(d.k?1:0);i++){
+   const y=111+i*144,a=[223,y],b=[463,d.copy?y:181];
+   out+=rect(77,y-29,146,58,i?blue:green)+text(150,y,i?'B':'A','white',25);
+   out+=arrow(a,b,i?blue:green,3.5);
+   if(t<1&&(d.k===2&&i===1||d.k===3&&i===0))out+=token(a,b,t);
+ }
+ for(let i=0;i<=(d.copy?1:0);i++){
+   const y=d.copy?111+i*144:181,changed=d.k>=2&&(d.copy?i===1:true);
+   out+=rect(467,y-55,190,110,changed?'#ffedda':'#e6f1f0',changed?orange:green,16);
+   out+=text(562,y-23,'Object #'+(i+1),muted,19)+text(562,y+14,changed?7:2,changed?orange:green,32,730);
+ }
+ return out;
+}
+register('objects',2,'4A','References','Two names, how many objects?',
+ 'Follow each name to its object. An edit changes the object at the end of the arrow.',
+ 'The right side counts stored objects. The left side counts names you can use to reach them.',
+ 'Trace the lighting desk labels left and spare before checking object identity in Python.',
+ 'Second name',['Share object','Create a copy'],references,refView,
+ ['Does equal state imply identity?','No. Two separate objects can start with exactly the same state.']);
+
+function distribution(v){
+ const T=[1,.5,2][v],logits=[2,1,0],scaled=logits.map(x=>(x-2)/T),weights=scaled.map(Math.exp),probs=weights.map(x=>x/sum(weights));
+ const build=(title,why,math,k,vals)=>frame(title,why,math,trio('T',T,'Top share',k===3?pct(probs[0]):'–','Sum',fmt(sum(vals),3)),{k,vals});
+ return [
+ build('Start with raw scores','Score A is largest. Scores rank the candidates, but their values do not yet give probabilities.','Scores   2, 1, 0',0,logits),
+ build('Shift and scale','Subtract the largest score to keep the exponentials safe. Then divide by a positive temperature. A smaller temperature widens the gaps.', '(score − 2) / '+T,1,scaled),
+ build('Exponentiate','Convert each value into a positive weight. Even the smallest score retains some weight.','Weights   '+weights.map(w=>fmt(w,3)).join(' · '),2,weights),
+ build('Normalize the weights','Divide every weight by the same sum. Change the temperature. Watch the top share change while the ranking stays fixed.','A = 1 / '+fmt(sum(weights),3)+' ≈ '+pct(probs[0]),3,probs)];
+}
+function softView(d,p,t){
+ const z=blend(p.k===1?104:266,d.k===1?104:266,t);
+ const height=(s,i)=>s.k===0?82*s.vals[i]:s.k===1?40*s.vals[i]:160*s.vals[i];
+ let out=stages(['Scores','Scale','Exponentiate','Divide'],d.k,30);
+ out+=path([[58,z],[702,z]],line,2);
+ for(let i=0;i<3;i++){
+   const x=160+220*i,h=blend(height(p,i),height(d,i),t),cam=camera(x,z,.21,.35),c=[green,blue,orange][i];
+   out+=block(cam,-56,-25,112,50,Math.min(0,h),Math.abs(h)+1,c);
+   if(t>.7||p===d)out+=text(x,z-h*.97-(h<0?-26:26),d.k===3?pct(d.vals[i]):fmt(d.vals[i],3),c,21,730);
+   out+=text(x,328,'ABC'[i],ink,21);
+ }
+ return out;
+}
+register('softmax',2,'12B','Softmax','From scores to probabilities',
+ 'Shift, scale, exponentiate and divide. The final weights must add to one.',
+ 'Numbers label the exact step being shown. Bar scales change between steps. Only the final bars are probabilities.',
+ 'Match A, B and C to the candidate words in the next-token lesson.',
+ 'Temperature',['1 · baseline','0.5 · cooler','2 · warmer'],distribution,softView,
+ ['Can a warm setting change which score is largest?','A positive temperature preserves the order. It changes the probability gaps, so sampling may pick a different word.']);
+
+function attention(v){
+ const j=v?2:1,raw=[2,4,1],scores=raw.map(x=>x/Math.sqrt(2)),allowed=scores.map((x,i)=>i<=j?x:-Infinity);
+ const ex=allowed.map(Math.exp),w=ex.map(x=>x/sum(ex)),values=[1,3,6],pieces=values.map((x,i)=>x*w[i]);
+ const step=(title,why,math,k)=>frame(title,why,math,trio('Query',j+1,'Allowed',j+1,'Output',k===3?fmt(sum(pieces),3):'–'),{k,j,raw,w,values,pieces});
+ return [
+ step('Score the keys','One query compares with three keys. Fix the query and the keys here so moving the cutoff changes only which positions can contribute.','Dot products = 2, 4, 1\nDivide each by √2',0),
+ step('Mask future positions','A causal query can read itself and earlier positions. Replace each future score with negative infinity before normalizing.',v?'Position 3 sees 1, 2, 3':'Position 2 sees 1, 2 only',1),
+ step('Turn scores into shares','Softmax divides each exponential by the sum of the allowed exponentials. A masked position has exactly zero weight.',w.map(x=>pct(x)).join('  +  ')+'  ≈ 100%',2),
+ step('Mix the values','Take one feature from each value vector. Multiply by its share and add. Repeat the same weighted sum for every output feature.',pieces.map(x=>fmt(x,3)).join(' + ')+'\n≈ '+fmt(sum(pieces),3),3)];
+}
+function attentionView(d,p,t){
+ let out=text(134,32,'Position',muted,18)+text(357,32,d.k<2?'Scaled score':'Attention weight',muted,18)+text(634,32,d.k===3?'Mixed feature':'Query',muted,18);
+ for(let i=0;i<3;i++){
+   const y=95+91*i,mask=d.k>0&&i>d.j,c=mask?muted:i===1?green:blue;
+   out+=rect(44,y-32,180,64,mask?'#e7ebee':'#e5f1f3',line)+text(134,y-11,'Key '+(i+1),c,19)+text(134,y+13,'Value '+d.values[i],muted,16);
+   const a=[225,y],b=[557,185],mid=mix(a,b,.39);
+   out+=path([a,b],mask?line:c,d.k>=2&&!mask?3+11*d.w[i]:2,mask?'5 5':'');
+   if(d.k===3&&!mask&&t<1)out+=token(a,b,t,c);
+   out+=tag(mid,d.k<2?(mask?'−∞':fmt(d.raw[i]/Math.sqrt(2),2)):pct(d.w[i]),c);
+ }
+ out+=rect(551,143,164,84,'#e2f2ec',green)+text(633,185,d.k===3?fmt(sum(d.pieces),3):'Position '+(d.j+1),green,22,730);
+ return out;
+}
+register('attention',2,'13A','Attention','What can a token attend to?',
+ 'Score the keys, exclude future positions, then mix values using the remaining attention weights.',
+ 'Line width shows the final share. A dashed line marks a masked position. This example follows one output feature.',
+ 'Look for the same masking step before the robot lesson combines three-dimensional value vectors.',
+ 'Causal cutoff',['Position 2','Position 3'],attention,attentionView,
+ ['Why mask before dividing?','If future scores entered the denominator, the visible positions would have to share some probability with the future.']);
+
+const embedded=window.parent!==window&&window.name.startsWith('ine315-');
+const originKey=embedded?window.name.slice(7):'';
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let topic,frames=[],index=0,running=false,progress=1,raf=0,last=0,from=null;
+function closePlayer(){if(embedded)window.parent.postMessage('close-search-315','*')}
+if(embedded){
+ $('home').hidden=true;
+ $('continue').href='#';
+ $('continue').textContent='Continue to '+topics[originKey].week+' →';
+ $('continue').onclick=e=>{e.preventDefault();closePlayer()};
+}
+function select(key){
+ topic=Object.hasOwn(topics,key)?topics[key]:topics.events;
+ const {name,title,rule,week,group,options,legend,setting,three}=topic;
+ $('section').selectedIndex=group;
+ $('modes').replaceChildren();
+ for(const q of Object.values(topics)){
+   if(q.group!==group)continue;
+   const button=document.createElement('button'),number=document.createElement('b');
+   number.textContent=q.week;
+   button.append(number,q.name);button.dataset.mode=q.key;
+   button.setAttribute('aria-pressed',String(q===topic));
+   button.onclick=()=>select(q.key);$('modes').append(button);
+ }
+ $('modes').scrollLeft=$('modes').querySelector('[aria-pressed=true]').offsetLeft-36;
+ $('title').textContent=title;$('rule').textContent=rule;$('read').textContent=legend;
+ $('label').textContent=setting;
+ $('variant').replaceChildren(...options.map((s,i)=>new Option(s,i)));
+ $('angle').hidden=!three;$('angle').textContent=frontView();
+ $('scene').classList.toggle('tilt',three);
+ $('scene').setAttribute('tabindex',three?'0':'-1');
+ $('unit').textContent='INE 315   /   '+week+'   ·   '+name;
+ if(!embedded){
+   const slug=week.slice(0,-1).padStart(2,'0')+'-'+week.slice(-1).toLowerCase();
+   $('continue').href='week-'+slug+'.html#case';
+   $('continue').textContent='Open '+week+' lesson →';
+   if(location.protocol!=='about:'&&location.hash!=='#'+topic.key){
+     try{history.replaceState(null,'',location.href.split('#')[0]+'#'+topic.key)}catch{}
+   }
+ }
+ yaw=0;overhead=false;rebuild(0);
+}
+function frontView(){return ['relay','softmax'].includes(topic.key)?'Front view':'Top view'}
+function rebuild(n,previous=null){
+ stop();
+ frames=topic.build(Number($('variant').value));
+ const timeline=$('timeline');timeline.replaceChildren();
+ frames.forEach((s,i)=>{
+   const button=document.createElement('button');button.title=(i+1)+' · '+s.title;
+   button.setAttribute('aria-label',button.title);
+   button.onclick=()=>go(i);
+   timeline.append(button);
+ });
+ document.querySelector('.check').open=false;
+ $('question').textContent=topic.check[0];$('answer').textContent=topic.check[1];
+ go(Math.min(n,frames.length-1),false,false,previous);
+}
+function draw(t=1){
+ const frame=frames[index].data;
+ $('scene').innerHTML=topic.draw(frame,from||frame,t);
+}
+function labels(){
+ const f=frames[index],end=index===frames.length-1;
+ $('part').textContent=topic.week+'   ·   Step '+(index+1)+' of '+frames.length;
+ $('action').textContent=f.title;$('why').textContent=f.why;$('math').textContent=f.math;
+ $('numbers').replaceChildren(...f.stats.map(([label,n])=>{
+   const cell=document.createElement('div'),key=document.createElement('span'),value=document.createElement('b');
+   key.textContent=label;value.textContent=n;cell.append(key,value);return cell;
+ }));
+ $('counter').textContent=(index+1)+' / '+frames.length;
+ $('prev').disabled=!index;$('next').disabled=end;
+ [...$('timeline').children].forEach((b,i)=>{
+   b.classList.toggle('done',i<index);
+   if(i===index)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+ });
+ const b=document.createElement('b');b.textContent=end?'Into the lesson  ·  ':'Try it  ·  ';
+ $('bridge').replaceChildren(b,end?topic.bridge:'Predict the next change, then use Step. Change one setting to compare the same point in the walkthrough.');
+}
+function control(){
+ $('play').textContent=running?'Ⅱ Pause':progress<1&&raf===0?'▶ Resume':index===frames.length-1?'↻ Replay':'▶ Play';
+}
+function stop(){
+ cancelAnimationFrame(raf);raf=0;running=false;control();
+}
+function go(n,animate=true,auto=false,previous=null){
+ if(n<0||n>=frames.length)return;
+ cancelAnimationFrame(raf);
+ from=previous||(animate&&n===index+1?frames[index].data:null);
+ index=n;
+ progress=from?0:1;
+ running=auto;
+ labels();draw(from&&!reduced.matches?0:1);
+ if(from||auto){last=performance.now();raf=requestAnimationFrame(tick)}
+ control();
+}
+function tick(now){
+ const dt=Math.min(100,now-last)*Number($('speed').value);last=now;
+ const was=progress;
+ progress+=dt/4000;
+ const t=bound(progress/.32,0,1);
+ if(!reduced.matches&&was<.32)draw(t*t*(3-2*t));
+ if(index===frames.length-1&&t===1){progress=1;stop();return}
+ if(!running&&t===1){progress=1;raf=0;control();return}
+ if(progress>=1){go(index+1,true,true);return}
+ raf=requestAnimationFrame(tick);
+}
+function toggle(){
+ if(running){stop();return}
+ if(index===frames.length-1&&progress===1){go(0,false,true);return}
+ cancelAnimationFrame(raf);running=true;control();
+ if(progress===1)progress=.34;
+ last=performance.now();raf=requestAnimationFrame(tick);
+}
+$('play').onclick=toggle;$('prev').onclick=()=>go(index-1);
+$('next').onclick=()=>go(index+1);$('restart').onclick=()=>go(0,false);
+$('variant').onchange=()=>rebuild(index,['transport','events','variance','matching','softmax'].includes(topic.key)?frames[index].data:null);
+$('section').onchange=()=>select(Object.keys(topics).find(k=>topics[k].group===$('section').selectedIndex));
+$('angle').onclick=()=>{overhead=!overhead;yaw=0;$('angle').textContent=overhead?'3D view':frontView();draw()};
+let drag;
+$('scene').onpointerdown=e=>{
+ if(topic.three&&!overhead){drag=[e.clientX,yaw];$('scene').setPointerCapture(e.pointerId)}
+};
+$('scene').onpointermove=e=>{
+ if(!drag)return;
+ yaw=bound(drag[1]+(e.clientX-drag[0])*.002,-.23,.23);draw();
+};
+$('scene').onlostpointercapture=()=>drag=null;
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){closePlayer();return}
+ if(e.target.matches('button,a,select,summary')||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key===' '){e.preventDefault();toggle()}
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){
+   e.preventDefault();
+   const d=e.key==='ArrowLeft'?-1:1;
+   if(e.target===$('scene')&&topic.three){yaw=bound(yaw+.06*d,-.23,.23);draw()}
+   else go(index+d);
+ }
+});
+document.querySelector('.check').ontoggle=e=>{if(e.target.open)stop()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+window.addEventListener('hashchange',()=>{if(!embedded)select(location.hash.slice(1))});
+select(originKey||location.hash.slice(1));
+
+})();
+</script></body></html>

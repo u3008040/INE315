@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search in 3D · INE 315</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132f3c;--muted:#48606b;--line:#cedbd9;--sea:#00645b;--blue:#1165a2;--paper:#f8faf7;--mint:#e3f3ed;--rust:#9d4013;color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;background:var(--paper);color-scheme:light}
+body,h1,h2,p{margin:0}
+button,select,a{font:inherit;font-weight:640;cursor:pointer;color:var(--ink);background:white;line-height:1.3;touch-action:manipulation}
+button,select{border:1px solid #b9ccca;border-radius:.52rem;padding:.55em .82em;min-height:2.35rem}
+button:disabled{opacity:.4;cursor:default}
+button:hover:enabled,select:hover{border-color:var(--sea);color:var(--sea);background:#edf8f3}
+button:focus-visible,select:focus-visible,a:focus-visible,canvas:focus-visible,summary:focus-visible{outline:3px solid #cd5d27;outline-offset:2px}
+[hidden]{display:none!important}
+main{width:min(96%,103rem);margin:auto;padding:.7rem 0 1rem}
+header,.line,.row,nav,.controls,.legend,.tools{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+header,.line{justify-content:space-between}
+header{padding:.1rem 0 .7rem;border-bottom:1px solid var(--line)}
+header strong{font-size:1.03rem;letter-spacing:.025em}
+header span{color:var(--muted);font-size:.95rem}
+a{background:none;color:var(--sea);text-underline-offset:3px}
+header button,header a,.tools button{font-size:.86rem}
+nav{padding:.68rem 0;gap:.4rem}
+nav button,nav select{background:transparent;border:1px solid transparent;font-size:clamp(.88rem,1.08vw,1.1rem)}
+nav button[aria-pressed=true],nav select.active{background:var(--ink);color:white}
+nav select{margin-left:auto;border-color:var(--line);max-width:100%}
+.panel{display:grid;grid-template-columns:minmax(0,1.96fr) minmax(20rem,1fr);border:1px solid #bfd2d0;border-radius:1rem;overflow:hidden;background:#fff;box-shadow:0 8px 26px #173e4308}
+.stage{display:flex;flex-direction:column;min-width:0;background:linear-gradient(168deg,#fffffd,#f4f8f6 75%);position:relative;isolation:isolate}
+h1{font:700 clamp(1.7rem,2.35vw,2.8rem)/1.1 Georgia,serif;letter-spacing:-.03em}
+.title{padding:1.2rem 1.4rem .4rem}
+#lead{margin-top:.4rem;line-height:1.38;color:var(--muted);font-size:clamp(1rem,1.18vw,1.27rem);max-width:74ch}
+#field{position:relative;flex:1;min-height:clamp(19rem,49vh,42rem)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#inspect{position:absolute;left:1.35rem;top:.69rem;font-size:clamp(.82rem,1vw,1rem);font-weight:650;color:var(--sea);pointer-events:none}
+@media(max-width:1100px){#inspect{left:.85rem;font-size:.81rem}}
+@media(max-width:520px){#inspect{top:.4rem;font-size:.75rem;max-width:45%}#inspect span{display:none}}
+.tools{position:absolute;right:.8rem;top:.3rem;gap:.35rem}
+.tools button{background:#fffffff5;min-height:2.1rem;font-size:.8rem;line-height:1.1;padding:.5em .65em}
+.legend{gap:.5rem 1rem;padding:.4rem 1.3rem .9rem;color:var(--muted);font-size:clamp(.8rem,1vw,1rem)}
+.legend span{display:inline-flex;gap:.35rem;align-items:center}
+.legend i{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;background:var(--c)}
+.legend .ring{background:none;border:3px solid #047162}
+.legend .cross{background:none;color:#ad410e;font-size:1.05rem;font-style:normal;font-weight:bold}
+aside{display:flex;flex-direction:column;padding:clamp(1rem,1.5vw,1.75rem);background:white;border-left:1px solid var(--line);gap:.8rem}
+.cap{font-size:.78rem;letter-spacing:.085em;text-transform:uppercase;font-weight:750;color:var(--sea)}
+#note{flex:1}
+h2{margin:.45rem 0;font:700 clamp(1.32rem,1.66vw,2rem)/1.17 Georgia,serif}
+#body,#linkback,.details{font-size:clamp(.96rem,1.14vw,1.2rem);line-height:1.45}
+#body{min-height:4.4em}
+#calc{font:600 clamp(.9rem,1.1vw,1.15rem)/1.43 Consolas,monospace;background:#eef4f8;color:#154f75;padding:.62rem .8rem;margin-top:.65rem;border-left:3px solid #3575a0;white-space:pre-wrap;overflow-wrap:anywhere}
+#scores{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem}
+#scores div{background:#f2f6f5;border-radius:.56rem;padding:.6rem .64rem}
+#scores label{display:block;font-weight:650;font-size:.79rem;color:var(--muted)}
+#scores b{display:block;font-size:clamp(1.25rem,1.74vw,1.85rem);font-variant-numeric:tabular-nums}
+#scores div:nth-child(2){color:var(--sea);background:#e4f4ee}
+#choice{margin:.1rem 0;font-size:.94rem;color:var(--muted);font-weight:650}
+#choice select{font-size:.95rem;max-width:100%;padding:.4em .5em}
+#linkback{color:#385865;font-size:clamp(.9rem,1.02vw,1.06rem)}
+#linkback strong{color:var(--sea)}
+#decision{border-top:1px solid var(--line);padding-top:.8rem}
+.controls{border-top:1px solid var(--line);background:white;grid-column:1/-1;padding:.9rem 1.1rem;gap:.6rem}
+.controls button,.controls select{font-size:.94rem}
+#play,#play:hover{background:var(--sea);color:white;min-width:6.1rem;border-color:var(--sea)}
+#steps{display:flex;gap:.23rem;flex:1;min-width:9rem}
+#steps button{position:relative;flex:1;padding:0;border:0;background:transparent}
+#steps button:before{content:"";display:block;border-radius:.3rem;height:.44rem;background:#d5e0e0}
+#steps button.past:before{background:#96cabc}
+#steps button:hover:before,#steps button[aria-current]:before{background:var(--sea)}
+#steps button[aria-current]:after{content:"";position:absolute;background:var(--sea);border-radius:50%;height:.8rem;width:.8rem;left:50%;top:50%;transform:translate(-50%,-50%)}
+#count{color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums;min-width:3rem;text-align:center}
+details{margin-top:.72rem;color:var(--muted);font-size:.94rem;line-height:1.45}
+details p{margin:.45rem 0;max-width:100ch}summary{font-weight:650;cursor:pointer;color:var(--sea)}
+#more{display:block}
+@media(min-width:1800px){html{font-size:20px}}
+@media(max-width:1100px){nav{gap:.18rem}nav button,nav select{font-size:.88rem;padding:.45em .58em}nav select{max-width:12rem}aside{gap:.55rem}.title{padding:1rem 1rem 0}.panel{grid-template-columns:minmax(0,1.68fr) minmax(19rem,1fr)}}
+@media(max-height:760px) and (min-width:901px){main{padding-top:.34rem}header{padding:.05rem 0 .35rem}nav{padding:.4rem 0}.controls{padding:.55rem .85rem}.title{padding-top:.85rem}aside{padding:1rem;gap:.58rem}#field{min-height:48vh}#body{min-height:0}#scores div{padding:.42rem .6rem}}
+@media(max-width:900px){.panel{display:flex;flex-direction:column}.stage{order:1}aside{order:3;border-left:0;border-top:1px solid var(--line)}.controls{order:2;padding:.7rem}#field{min-height:clamp(16rem,55vw,27rem)}nav{flex-wrap:nowrap;overflow-x:auto}nav button{flex:none;white-space:nowrap}nav select{flex:none}header span{display:none}#body{min-height:0}.legend{padding:.35rem .85rem .7rem}.title{padding:.85rem .85rem 0}#lead{font-size:.96rem}h1{font-size:1.6rem}#linkback{margin-bottom:.1rem}#scores div{padding:.4rem .6rem}#decision{padding-top:.52rem}}
+@media(max-width:600px){main{width:96%;padding:.45rem 0}.controls{gap:.35rem;padding:.45rem .5rem}.controls button,.controls select{font-size:.85rem;padding:.44em .58em}#steps{order:9;flex-basis:100%}#steps button{min-height:1.2rem}#count{margin-left:auto;font-size:.79rem;min-width:2rem}#play{min-width:4.65rem}#restart{order:10;min-height:1.75rem;font-size:.79rem}#steps{flex:1 1 50%;min-width:6rem}header strong{font-size:.92rem}.tools{top:.15rem;right:.6rem}.tools button{font-size:.76rem;min-height:1.9rem}.legend{gap:.3rem .7rem}header a,header button{font-size:.8rem}#field{min-height:15rem}aside{padding:.9rem}}
+</style></head>
+<body>
+<main>
+<header><div class="row"><strong>INE 315 &nbsp; / &nbsp; Search in 3D</strong><span>Weeks 9–11</span></div>
+<div class="row"><a id="home" href="../index.html#week-09">Course home</a><button hidden id="close">Back to lesson &nbsp; ×</button></div></header>
+<nav aria-label="Choose a search method" id="methods">
+<select id="more" aria-label="Optional methods"><option value="">Explore more…</option></select></nav>
+<div class="panel">
+<section class="stage" aria-label="Interactive 3D cost landscape">
+<div class="title"><h1 id="title"></h1><p id="lead"></p></div>
+<div id="field"><canvas id="map" tabindex="0" aria-label="Drag or use arrow keys to rotate the cost surface. Lower positions cost less. The numbered steps describe each move."></canvas>
+<div id="inspect">Height = cost <span> · Point to a dot to read its cost</span></div>
+<div class="tools"><button id="view" title="Restore the original viewing angle">Reset view</button><button id="top" title="Look straight down at the contour lines">Top view</button></div>
+</div>
+<div class="legend" id="legend"></div>
+</section>
+<aside>
+<div id="scores"></div>
+<div id="note" aria-live="polite" aria-atomic="true">
+<div class="cap" id="part"></div><h2 id="action"></h2><p id="body"></p><div id="calc"></div>
+</div>
+<div class="line" id="choice"><label for="variant" id="parameter"></label><select id="variant"></select></div>
+<div id="decision"><p id="linkback"></p></div>
+</aside>
+<div class="controls" aria-label="Playback">
+<button id="play">▶ Play</button><button id="prev" aria-label="Previous step">← Back</button><button id="next">Step →</button>
+<div id="steps" aria-label="Jump to a step"></div><span id="count"></span>
+<select id="speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select>
+<button id="restart" title="Restart this method">Restart</button>
+</div>
+</div>
+<details><summary>How to read the landscape</summary>
+<p>Each dot on the grid is one possible solution (x, y). Its height is the cost to minimize. The cool blue basin bottoms out at 23. The deeper orange basin reaches 20. Drag the surface to see the heights or choose Top view to inspect the moves.</p>
+<p>The 45 possible points use integer x from −4 to 4 and y from −2 to 2. Add 5y² to the base costs [35, 29, 23, 27, 29, 24, 20, 24, 32], in order of x. The smooth mesh joins those points for display. Hover over a dot or tap it to check its coordinates and cost. This inspection does not use a search evaluation. A line traces a change of solution. Only the scored endpoints count as evaluations.</p>
+<p>Here we can see the whole map. The search uses only the scores it requests. In the Python lessons, one point stands for an entire ordering, and a move might swap two visits. The landscape illustrates the decision rule. The actual class problems have their own costs and neighbourhoods.</p>
+<p>Stochastic examples replay fixed draws so you can compare one change. A single run cannot establish which algorithm is best. Choose any method under Explore more for optional practice.</p>
+</details>
+<noscript>Enable JavaScript to step through the algorithms.</noscript>
+</main>
+<script>
+'use strict';
+(()=>{
+// All algorithms use the same finite objective. Rendering interpolates between feasible grid points.
+const base=[35,29,23,27,29,24,20,24,32], local=[-2,0], low=[2,0];
+const cost=([x,y])=>base[4+x]+5*y*y;
+const same=(a,b)=>a&&b&&a[0]===b[0]&&a[1]===b[1];
+const xy=p=>'('+p.join(', ')+')';
+const minPoint=ps=>ps.reduce((a,b)=>cost(a)<=cost(b)?a:b);
+const moves=(p,r=1)=>[[r,0],[-r,0],[0,r],[0,-r]].map(([dx,dy])=>[p[0]+dx,p[1]+dy]).filter(([x,y])=>Math.abs(x)<=4&&Math.abs(y)<=2);
+const dots=ps=>ps.map(p=>[p,String(cost(p))]);
+const signed=n=>n>0?'+'+n:String(n);
+const id=p=>p.join('/');
+function book(start){
+ const frames=[];
+ let current=start,best=start,calls=1,path=[];
+ return {frames,get current(){return current},get best(){return best},get calls(){return calls},
+ score(n){calls+=n},
+ move(p,style='walk'){
+   if(!same(current,p))path.push([current,p,style]);
+   current=p;
+   if(cost(p)<cost(best))best=p;
+ },
+ add(title,body,calc,extra={}){
+   frames.push({title,body,calc,current,best,calls,path:path.slice(),dots:[],links:[],...extra});
+ }};
+}
+function descent(start=[-4,1]){
+ const b=book(start);
+ b.add('Start with one complete plan','Height is cost. Each dot is a different plan. We can move one grid step left, right, forward or back. Which direction looks cheaper?',xy(start)+'  →  cost '+cost(start));
+ for(let i=0;i<12;i++){
+   const p=b.current,ns=moves(p),q=minPoint(ns);
+   b.score(ns.length);
+   if(cost(q)>=cost(p)){
+     b.add('Stop at a local minimum','Every one-step change costs more. The lower basin is visible to us, but a strict improvement rule cannot cross the ridge.', 'Best neighbour '+cost(q)+' ≥ '+cost(p)+'  →  stop',{dots:dots(ns)});
+     break;
+   }
+   if(i===0)b.add('Score the neighbours','Read the costs beside the nearby dots. Choose the cheapest one if it improves the current plan.',ns.map(cost).join('  /  ')+'  →  choose '+cost(q),{dots:dots(ns),links:ns.map(n=>[p,n,'guide'])});
+   b.move(q);
+   b.add('Take the best downhill step','Replace the current plan, then build the next set of neighbours around the new point. Each complete scan costs several evaluations.',cost(q)+' < '+cost(p)+'  →  move to '+xy(q));
+ }
+ return b.frames;
+}
+function anneal(cold){
+ const b=book(local);
+ let T=cold?2:8;
+ b.add('Start in the shallow basin','A local search would stop here. Simulated annealing samples one neighbour and sometimes accepts a higher cost. The temperature controls how often.', 'Current = best = 23    T = '+T);
+ const draws=[.45,.35,.80,.62];
+ for(let i=0;i<4;i++){
+   const p=b.current,q=[p[0]+1,p[1]],delta=cost(q)-cost(p),u=draws[i];
+   const prob=Math.min(1,Math.exp(-delta/T)),ok=u<prob;
+   b.score(1);
+   const trial={dots:[[q,'Try '+cost(q),'trial']],links:[[p,q,'trial']]};
+   if(i===0)b.add('Would you pay four extra units?','The draw is 0.45. Accept an uphill proposal only if the draw is below its probability. Try changing the temperature before you step.', 'Δ = 27 − 23 = +4\nP = exp(−4 / '+T+') = '+prob.toFixed(3),trial);
+   if(ok)b.move(q,delta>0?'up':'walk');
+   const calc=delta>0?'T = '+T+'   Δ = '+signed(delta)+'\n'+u.toFixed(2)+(ok?' < ':' ≥ ')+prob.toFixed(3)+'  →  '+(ok?'accept':'reject'):cost(q)+' < '+cost(p)+'  →  accept';
+   b.add(!ok?'Reject the uphill move':delta>0?'Accept a higher cost':i===3?'Save a new record':'Come down the other side',
+      !ok?'Stay at 23. This short run ends here. A longer run could propose another move. Switch the starting temperature and replay the same draw.':
+      delta>0?'The current cost rises to '+cost(q)+'. Keep the record of 23 separate. Halve the temperature before the next proposal.':
+      i===3?'The saved best falls to 20. Earlier uphill moves made this possible, but success depends on which moves and draws occur.':'Downhill moves always pass. The working plan improves, but the saved cost is still 23.',
+      calc,ok?{}:{...trial,ban:[q]});
+   T*=.5;
+   if(!ok)break;
+ }
+ return b.frames;
+}
+function genetic(noMutation){
+ const A=local,B=[1,1],C=[0,1],D=[-4,-1],pop=[A,B,C,D];
+ const labels=pop.map((p,i)=>[p,'ABCD'[i]+' · '+cost(p)]);
+ const b=book(A);
+ b.score(3);
+ b.add('Start with a population','Each point has two genes, x and y. Score all four plans. Two small contests will choose which plans supply genes.', 'A '+cost(A)+'    B '+cost(B)+'    C '+cost(C)+'    D '+cost(D),{dots:labels});
+ const a=minPoint([A,C]),d=minPoint([B,D]);
+ const pair=[[a,'A '+xy(a)],[d,'B '+xy(d)]];
+ b.add('Select two parents','Keep the cheaper contestant in each pair. A wins against C, and B wins against D. Neither parent has both coordinates we want.', 'A vs C  →  A     B vs D  →  B',{dots:pair});
+ const child=[d[0],a[1]];
+ b.add('Cross the coordinates','Take x from B and y from A. The resulting child inherits one part from each parent. It has not been scored yet.', 'Child = (B.x, A.y) = '+xy(child),
+ {dots:[...pair,[child,'Child','trial']],links:[[a,child,'gene'],[d,child,'gene']]});
+ const rate=noMutation?0:.3,draw=.18,mutate=draw<rate;
+ const q=[child[0]+Number(mutate),child[1]];
+ b.add(mutate?'Mutate one gene':'Skip mutation',mutate?'The recorded draw passes the mutation gate. Add one to the x gene. This creates a coordinate neither parent supplied.':'The gate is closed. The candidate keeps the two inherited coordinates.',
+ 'Draw 0.18 '+(mutate?'<':'≥')+' '+rate.toFixed(2)+'  →  '+xy(q),
+ {dots:[[child,'Cross'],[q,mutate?'Mutant':'Child','trial']].slice(mutate?0:1),links:mutate?[[child,q,'up']]:[]});
+ b.score(1);b.move(q,'gene');
+ b.add('Evaluate before replacement','A valid child can be better or worse than a parent. This child replaces the most expensive member D because its cost is below 40. The population stays at four.',
+ 'Child '+cost(q)+' < D '+cost(D)+'\nBest cost = '+cost(b.best),{dots:[...labels.slice(0,3),[q,'Child · '+cost(q)]]});
+ return b.frames;
+}
+function elite(off){
+ const first=[local,[0,1],[1,1],[-3,-1]], kids=[[1,0],[2,1],[-1,0],[3,1]],b=book(first[0]);
+ b.score(3);
+ b.add('Find the cheapest parent','A generation is a set of candidate plans. Here the cheapest parent costs 23. Save a separate copy before you replace the population.', 'Parents   '+first.map(cost).join('  '),{dots:dots(first)});
+ const pass=off?kids:[local,...kids.slice(0,3)];
+ b.add(off?'Fill all four slots':'Reserve one slot',off?'All four places are available to new children. The earlier record remains in the log, but no parent is protected.':'Copy the elite unchanged. Three slots remain for children. Reuse the known cost of the copied plan.',
+ '4 slots = '+(off?'4 children':'1 elite + 3 children'),{dots:off?[]:[[local,'Elite 23']]});
+ b.score(off?4:3);b.move(minPoint(pass),'jump');
+ b.add('Compare generation and record',off?'The best living candidate now costs 24. The historical record is still 23. Switch elitism on to protect that solution.':'All three new children cost more than 23. The protected copy keeps the best population cost from getting worse.',
+ 'Generation 1   '+pass.map(cost).join('  '),{dots:dots(pass)});
+ const next=[minPoint(pass),low,[0,0],[2,-1]];
+ b.score(3);b.move(minPoint(next),'jump');
+ b.add('Watch for real improvement','For this next batch, retain the current winner and score three children. A child at (2, 0) beats the record. A flat generation alone never proves optimality.',
+ 'Generation 2   '+next.map(cost).join('  '),{dots:dots(next)});
+ return b.frames;
+}
+function tabu(off){
+ const b=book(local),ledger=new Map(),tenure=off?0:3;
+ b.add('Allow an uphill step','Tabu search takes the best allowed neighbour, even when all moves are uphill. A short memory can block an immediate reversal.','Memory = '+tenure+' future turns');
+ for(let t=1;t<=4;t++){
+   const p=b.current,ns=moves(p);
+   const key=q=>[id(p),id(q)].sort().join('|');
+   const blocked=ns.filter(q=>ledger.get(key(q))>=t&&cost(q)>=cost(b.best));
+   const q=minPoint(ns.filter(n=>!blocked.includes(n)));
+   b.score(ns.length);
+   if(t===2)b.add(off?'What if we forget the last move?':'Block the reverse exchange',
+    off?'The cheapest neighbour takes us straight back to 23. No memory prevents it.':'The reverse move costs 23. It only ties the record, so it stays blocked. A strictly better record would override the lock. This exception is called aspiration.',
+    'Costs   '+ns.map(cost).join('  ')+'\nAllowed minimum = '+cost(q),{dots:dots(ns.filter(n=>!blocked.includes(n))),ban:blocked,links:ns.map(n=>[p,n,'guide'])});
+   ledger.set(key(q),t+tenure);
+   b.move(q,cost(q)>cost(p)?'up':'walk');
+   b.add('Turn '+t+' · '+(off&&t>1?'Repeat the same edge':cost(q)>cost(p)?'Move uphill':t===4?'Break the record':'Cross the ridge'),
+    off?'Without a lock the search can cycle between costs 23 and 27. Compare the same four turns with memory on.':
+    t===4?'The record improves from 23 to 20. The ledger remembers which exchanges are blocked. The record remembers the best solution.':
+    'Choose the lowest allowed cost. Lock this exchange in both directions through turn '+(t+tenure)+'. The record only changes on an improvement.',
+    cost(p)+' → '+cost(q)+'    best = '+cost(b.best),{ban:off?[]:[p]});
+ }
+ return b.frames;
+}
+function compare(longer){
+ const cap=longer?17:13;
+ const methods=[['Local search',descent(local)],['Annealing',anneal(false)],['Genetic algorithm',genetic(false)],['Tabu search',tabu(false)]];
+ const result=methods.map(([name,frames])=>{
+   const f=frames.filter(s=>s.calls<=cap).at(-1);
+   return {...f,title:name+' · '+f.calls+' calls',body:{
+   'Local search':'One starting score and a scan of four neighbours. No improvement is available. This run stops early.',
+   'Annealing':'Four proposals cost four extra calls. This sequence gets over the ridge. Other draws could leave it at 23.',
+   'Genetic algorithm':'The initial four individuals include the shared start. The final offspring costs one more call. The intermediate genes were never scored.',
+   'Tabu search':longer?'Four complete scans reach the deeper basin. The fourth scan needs calls 14 through 17.':'Three scans reach cost 24 with a saved best of 23. A fourth scan would exceed the 13-call cap.'
+   }[name],calc:'Used '+f.calls+' / '+cap+'    best = '+cost(f.best)};
+ });
+ const win=Math.min(...result.map(f=>cost(f.best)));
+ result.push({...result[0],dots:[],title:'Compare records, not endpoints',body:'These short traces share one map and a cost limit. One run says little about reliability. Repeat with matched starts and seeds before ranking methods.',
+ calc:methods.map(([name],i)=>name.padEnd(19)+cost(result[i].best)+'  ('+result[i].calls+' calls)').join('\n'),
+ summary:true,best:minPoint(result.map(f=>f.best)),current:minPoint(result.map(f=>f.best)),calls:cap,links:[],path:[],win});
+ return result;
+}
+function extra(kind){
+ const b=book(local);
+ const describe=(title,body,calc,ps=[],links=[])=>b.add(title,body,calc,{dots:dots(ps),links});
+ if(kind==='restart'||kind==='iterated'){
+   const restart=kind==='restart';
+   describe('An improvement scan stalls','There is no cheaper one-step neighbour here. We keep the best solution in a separate record.', 'Start '+xy(local)+'   cost 23');
+   b.score(4);
+   const p=restart?[3,-1]:[1,0];
+   describe(restart?'Draw an independent start':'Perturb the local optimum',restart?'The new starting point is sampled from the whole grid. It need not be close to the first solution.':'Make a larger change to the current solution. This example adds three to x. Resume local descent from there.',
+    restart?'Sample '+xy(p):'x = −2 + 3 = 1',[],[[local,p,'jump']]);
+   b.score(1);b.move(p,'jump');
+   describe('Begin a fresh descent','Accept this as a starting point even if it is expensive. The best record is safe.','Start '+xy(p)+'   cost '+cost(p));
+   while(true){
+     const ns=moves(b.current),q=minPoint(ns);
+     b.score(ns.length);
+     if(cost(q)>=cost(b.current))break;
+     b.move(q);describe('Improve by one step','Choose the least expensive neighbour if it improves the working plan.',xy(q)+'   cost '+cost(q));
+   }
+   describe('Compare the two minima','The second descent found the lower basin. Keep its solution. A different jump could have returned to the same basin.','min(23, '+cost(b.current)+') = '+cost(b.best));
+ }else if(kind==='variable'){
+   describe('Change how far you look','Keep the same starting point while trying different step sizes. Here each neighbourhood tests axis-aligned moves at one exact distance.','Start at 23');
+   for(let k=1;k<=4;k++){
+     const ns=moves(b.current,k),q=minPoint(ns);
+     b.score(ns.length);
+     const ok=cost(q)<cost(b.current);
+     describe('Try step size '+k,ok?'This wider neighbourhood reaches the deeper basin. Take the improvement, then return to the smallest step size.':'No candidate beats the record. Try a larger step without moving the current solution.', 'Best trial = '+cost(q)+(ok?' < 23':' ≥ 23'),ns,ns.map(p=>[b.current,p,'guide']));
+     if(ok){b.move(q,'jump');break}
+   }
+   b.score(4);
+   describe('Reset to one step','Test nearby solutions again. This is the deterministic neighbourhood descent variant of variable neighbourhood search.','New record = 20',moves(b.current));
+ }else if(kind==='swarm'){
+   const start=[[-2,0],[0,1],[2,1],[-4,-1]];
+   let pop=start,history=start,velocity=pop.map(()=>[0,0]);
+   b.score(3);
+   describe('Share the best known point','Each particle remembers its own best position. The swarm also shares the best position any particle has visited. Start with zero velocities.', 'Personal bests   '+pop.map(cost).join('  '),pop);
+   for(let i=1;i<=3;i++){
+     const g=minPoint(history),prev=pop;
+     velocity=prev.map((p,k)=>p.map((x,j)=>.5*velocity[k][j]+.6*(history[k][j]-x)+.65*(g[j]-x)));
+     pop=prev.map((p,k)=>p.map((x,j)=>Math.max(j?-2:-4,Math.min(j?2:4,Math.round(x+velocity[k][j])))));
+     history=pop.map((p,k)=>minPoint([history[k],p]));
+     b.score(pop.length);b.move(minPoint(pop),'jump');
+     b.add('Update the swarm · '+i,'Each velocity combines momentum, a pull to the personal record and a pull to the shared record. We use fixed weights, round onto the grid and clip at its edges. Particles can overlap.',
+      'v = 0.5v + 0.6(personal − x)\n         + 0.65(shared − x)',{dots:dots(pop),links:prev.map((p,k)=>[p,pop[k],'gene']),path:[],swarm:true});
+   }
+ }else if(kind==='differential'){
+   const a=[0,0],d=[3,1],e=[-1,1],p=[a,d,e];
+   b.score(3);
+   describe('Sample three distinct donors','Choose three other population members a, b and c. Use their separation to set a direction and step length.', 'a = (0, 0)    b = (3, 1)\nc = (−1, 1)   target = (−2, 0)',p,[[e,d,'gene']]);
+   const v=a.map((n,j)=>n+.5*(d[j]-e[j]));
+   b.add('Shift the base point','Add half the vector from c to b to the base a. For this crossover draw, both coordinates come from the resulting donor.', 'v = a + 0.5(b − c) = '+xy(v),{dots:[[a,'a'],[d,'b'],[e,'c'],[v,'Trial','trial']],links:[[e,d,'gene'],[a,v,'up']]});
+   b.score(1);
+   if(cost(v)<=cost(b.current))b.move(v,'gene');
+   describe('Replace the target if it wins','Only compare the trial to the target it challenges. Keep the other three population members unchanged.', 'Trial 20 < target 23  →  replace',p);
+ }
+ return b.frames;
+}
+const methods={
+ local:['Local search','Local search','Score the neighbours, take the best improvement and repeat. Where will this rule stop?','9A · Soundcheck','A greedy route adds the nearest unvisited stage. Local search starts with a complete route and tries swaps. A full scan without improvement ends the search.',()=>descent()],
+ anneal:['Annealing','Simulated annealing','Sometimes accept a worse plan, then cool down. Will the same move pass at a lower temperature?','9B · Glaze line','The first move uses the lesson’s +4 and 0.45 draw. The later proposals belong to this landscape. Track current and best separately.',anneal,'Starting temperature',['T = 8 · warm','T = 2 · cool']],
+ genetic:['Genetic algorithm','Genetic algorithm','How can two plans produce a new one? Select parents, combine their genes and test a mutation.','10A · Circuit board','Here genes are coordinates. For a probe route, preserve a segment and fill only unused pads so each appears once.',genetic,'Mutation rate',['30%','0%']],
+ elite:['Elitism','Elitism across generations','Copy the best solution into the next generation. What happens if every parent is replaced?','10B · Wind tunnel','Copy the winning fixture order before changing the population. A saved record and a living population are different things.',elite,'First replacement',['Keep the elite','Replace all']],
+ tabu:['Tabu search','Tabu search','Take the best allowed move. Remember recent exchanges so the search cannot immediately undo them.','11A · Colour press','The press locks an ink pair in both directions. A locked swap costing 20 beats the record of 21, so aspiration allows it.',tabu,'Tabu tenure',['3 turns','0 turns']],
+ compare:['Compare','Compare search budgets','Use the same starting point and count every scored plan. These are short runs with a common cap.','11B · Planetarium','Count all evaluated orders, including the starting population. Compare eligible runs across matched blocks.',compare,'Evaluation cap',['13 calls','17 calls']],
+ restart:['Random restart','Random restart','Try another starting point after a complete descent.'],
+ iterated:['Iterated local search','Iterated local search','Disturb the current solution, then use local search again.'],
+ variable:['Variable neighbourhood','Variable neighbourhood search','Try a succession of larger neighbourhoods to get past a local minimum.'],
+ swarm:['Particle swarm','Particle swarm optimization','Follow several moving solutions that learn from each other.'],
+ differential:['Differential evolution','Differential evolution','Can the spacing between existing candidates suggest a useful step?']
+};
+
+// Project a sampled height field. A monotone cubic passes through the nine exact grid costs.
+function profile(x){
+ const k=Math.max(0,Math.min(7,Math.floor(x+4))),u=x+4-k,v=1-u;
+ const slope=i=>{
+   if(i===0||i===8)return i?8:-6;
+   const a=base[i]-base[i-1],b=base[i+1]-base[i];
+   return a*b>0?2*a*b/(a+b):0;
+ };
+ return base[k]*v*v*(1+2*u)+base[k+1]*u*u*(1+2*v)+u*v*(v*slope(k)-u*slope(k+1));
+}
+const $=id=>document.getElementById(id);
+const canvas=$('map'),ctx=canvas.getContext('2d'),surface=document.createElement('canvas');
+let az=-.135,tilt=.87,W,H,F,ratio,zoom,ox,oy;
+const sea='#006d60',ink='#1a394c',blue='#095b9c',orange='#be4a12',red='#cb302d';
+function raw(x,y,z=0){
+ x*=1.52;
+ const c=Math.cos(az),s=Math.sin(az),d=x*s+y*1.12*c;
+ return [x*c-y*1.12*s,-d*Math.sin(tilt)-z*Math.cos(tilt),-d];
+}
+const altitude=(x,y)=>(profile(x)+5*y*y-20)*.076;
+function project(p,extra=0){
+ const [x,y]=p,a=raw(x,y,altitude(x,y)+extra);
+ return [ox+zoom*a[0],oy+zoom*a[1],a[2]];
+}
+function stroke(g,pts,color,width=1,dash=[]){
+ if(pts.length<2)return;
+ g.beginPath();g.moveTo(pts[0][0],pts[0][1]);
+ for(let i=1;i<pts.length;i++)g.lineTo(pts[i][0],pts[i][1]);
+ g.strokeStyle=color;g.lineWidth=width;g.setLineDash(dash);g.lineCap='round';g.lineJoin='round';g.stroke();g.setLineDash([]);
+}
+function disc(g,p,r,color,edge,width=1){
+ g.beginPath();g.arc(p[0],p[1],r,0,2*Math.PI);g.fillStyle=color;g.fill();
+ if(edge){g.lineWidth=width;g.strokeStyle=edge;g.stroke()}
+}
+function paintSurface(){
+ const box=canvas.getBoundingClientRect();
+ W=Math.max(1,box.width);H=Math.max(1,box.height);
+ if(W<8||H<8)return;
+ F=Math.max(11,Math.min(18,W*.0195,H*.047));
+ ratio=Math.min(2,window.devicePixelRatio||1.25);
+ surface.width=canvas.width=Math.round(W*ratio);surface.height=canvas.height=Math.round(H*ratio);
+ const g=surface.getContext('2d');
+ g.setTransform(ratio,0,0,ratio,0,0);
+ ctx.setTransform(ratio,0,0,ratio,0,0);
+ const pts=[];
+ for(let i=-32;i<=32;i++)for(let j=-16;j<=16;j++)pts.push(raw(i/8,j/8,altitude(i/8,j/8)));
+ const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+ const lo=Math.min(...ys),hi=Math.max(...ys),top=H<300?42:50;
+ zoom=Math.min((W-3.9*F)/(Math.max(...xs)-Math.min(...xs)),(H-top-2.55*F)/(hi-lo));
+ ox=W/2;oy=top+(H-top-F*2.55)/2-zoom*(hi+lo)/2;
+ // A translucent contact shadow sits below the projected surface.
+ g.save();g.translate(ox,oy+zoom*.48);g.scale(1,.32);
+ const shade=g.createRadialGradient(0,0,0,0,0,zoom*6.3);
+ shade.addColorStop(0,'#47667837');shade.addColorStop(1,'#47667800');
+ disc(g,[0,0],zoom*6.3,shade);g.restore();
+ const faces=[];
+ for(let i=-32;i<32;i++)for(let j=-16;j<16;j++){
+    const x=i/8,y=j/8,h=.125;
+    const p=[project([x,y]),project([x+h,y]),project([x+h,y+h]),project([x,y+h])];
+    const mx=x+h/2,my=y+h/2,z=altitude(mx,my)*1.35;
+    const d=(altitude(x+h,my)-altitude(x,my))/h;
+    const light=Math.max(-10,Math.min(9,3.6*d+2.6*my));
+    const col=(u,v,t)=>u.map((k,n)=>Math.round((1-t)*k+t*v[n]+light));
+    const cream=[241,241,221],a=[104,182,201],b=[244,184,119];
+    const rgb=z<1.25?col(a,cream,z/1.25):col(cream,b,Math.min(1,(z-1.25)/2.36));
+    faces.push({p,x,y,i,j,z:raw(mx,my)[2],color:'rgb('+rgb.join(',')+')'});
+ }
+ faces.sort((a,b)=>a.z-b.z);
+ for(const {p,color,i,j} of faces){
+    g.beginPath();g.moveTo(p[0][0],p[0][1]);for(let k=1;k<=3;k++)g.lineTo(p[k][0],p[k][1]);g.closePath();
+    g.fillStyle=g.strokeStyle=color;g.lineWidth=.85;g.fill();g.stroke();
+    const mesh=(a,b,k)=>stroke(g,[a,b],k%8===0?'#35536974':'#37516942',k%8===0?1.04:.68);
+    if(i%2===0)mesh(p[0],p[3],i);
+    if(j%2===0)mesh(p[0],p[1],j);
+    if(i===31)mesh(p[1],p[2],32);
+    if(j===15)mesh(p[2],p[3],16);
+ }
+ // Draw equal-cost contours by solving z = profile(x) + 5y².
+ for(const [side,levels,col] of [[-1,[24,26,28],blue],[1,[21,24,27],orange]]){
+   for(const level of levels){
+     const arc=[];
+     for(let i=0;i<=420;i++){
+       const x=(side===-1?-4:0)+4*i/420,r=(level-profile(x))/5;
+       if(r>=0)arc.push([x,Math.sqrt(r)]);
+     }
+     if(arc.length){
+       const ring=arc.concat(arc.slice().reverse().map(([x,y])=>[x,-y]),[arc[0]]);
+       stroke(g,ring.map(q=>project(q)),col+'b8',Math.max(.95,F*.085));
+     }
+   }
+ }
+ for(let x=-4;x<=4;x++)for(let y=-2;y<=2;y++)disc(g,project([x,y]),F*.133,'#365769b5','#ffffffd9',.8);
+ for(const [p,t,col] of [[local,'Local · 23',blue],[low,'Lowest · 20',orange]]){
+   const a=project(p),sign=a[0]<W/2?-1:1;
+   const px=Math.max(4*F,Math.min(W-4*F,a[0]+sign*F*1.05));
+   const py=H-1.18*F;
+   stroke(g,[[a[0],a[1]+.45*F],[px,py-F*.84]],col+'a1',1.25,[3,3]);
+   pill(g,px,py,t,col,'#ffffffef',F*.89);
+ }
+}
+function pill(g,x,y,text,color,bg,size){
+ g.font='650 '+size+'px "Segoe UI",Arial,sans-serif';
+ const w=g.measureText(text).width+1.25*size,h=1.65*size;
+ g.fillStyle=bg;g.beginPath();g.roundRect(x-w/2,y-h/2,w,h,h*.34);g.fill();
+ g.strokeStyle=color+'42';g.lineWidth=1;g.stroke();
+ g.fillStyle=color;g.textAlign='center';g.textBaseline='middle';g.fillText(text,x,y);
+}
+function ball(p,col,r){
+ const [x,y]=p;
+ ctx.save();
+ ctx.translate(x,y+.65*r);ctx.scale(1,.45);disc(ctx,[0,0],r*1.05,'#102f414a');ctx.restore();
+ const m=ctx.createRadialGradient(x-.35*r,y-.42*r,.04*r,x,y,r);
+ m.addColorStop(0,'#fff');m.addColorStop(.33,col===red?'#ff806a':col===orange?'#ffb25c':'#74c6ff');
+ m.addColorStop(.78,col);m.addColorStop(1,col===red?'#8e1e21':col===orange?'#86390f':'#103f69');
+ disc(ctx,p,r,m,'#ffffff',1.3);
+}
+function along([p,q,type],t){
+ const h=type==='jump'?.94:type==='gene'?.58:0;
+ return project([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t],.04+4*t*(1-t)*h);
+}
+function trace(edge,limit,ghost=false){
+ const [p,q,type]=edge;
+ if(same(p,q)||limit<=.002)return;
+ const points=Array.from({length:37},(_,i)=>along(edge,i*limit/36));
+ const color=type==='guide'?'#46657d':type==='walk'?blue:orange;
+ const w=ghost?.135*F:.235*F;
+ stroke(ctx,points,'#ffffffd9',w+2.2);
+ stroke(ctx,points,color,w,ghost||type==='jump'?[F*.34,F*.28]:[]);
+ if(limit>.9){
+   const a=points[24],b=points[27],theta=Math.atan2(b[1]-a[1],b[0]-a[0]);
+   const tip=dir=>[b[0]-F*.48*Math.cos(theta+.54*dir),b[1]-F*.48*Math.sin(theta+.54*dir)];
+   stroke(ctx,[tip(-1),b,tip(1)],color,w*.95);
+ }
+}
+function render(f,t,moveLinks=false){
+ if(!W||W<8)return;
+ ctx.clearRect(0,0,W,H);
+ ctx.drawImage(surface,0,0,W,H);
+ const links=f.links||[],path=f.path;
+ const progress=moveLinks?t:1;
+ if(moveLinks)t=1;
+ let pos=project(f.current,.04);
+ for(let i=0;i<path.length;i++){
+   const last=i===path.length-1;
+   if(f.summary)break;
+   trace(path[i],last?t:1);
+   disc(ctx,project(path[i][0]),F*.19,blue,'#fff');
+   if(last)pos=along(path[i],t);
+ }
+ for(const line of links){
+   trace(line,progress,true);
+   if(progress<1&&!same(line[0],line[1]))ball(along(line,progress),line[2]==='guide'?blue:orange,F*.43);
+ }
+ const saved=project(f.best);
+ disc(ctx,saved,F*.94,'#ffffff91','#fff',5);
+ disc(ctx,saved,F*.94,'#ffffff00',sea,3);
+ const taken=[...f.dots.map(([p])=>project(p)),pos,saved].map(([x,y])=>[x,y,1.5*F,1.5*F]);
+ const label=(a,txt,col)=>{
+   const width=txt.length*F*.56+F*1.2,h=F*1.65;
+   let x,y;
+   for(const [dx,dy] of [[0,-1.95],[0,2.05],[1.9,-1.9],[-1.9,-1.9],[2.3,1.9],[-2.3,1.9],[0,-3.5],[0,3.5]]){
+     x=Math.max(width/2+3,Math.min(W-width/2-3,a[0]+dx*F));y=a[1]+dy*F;
+     if(y<h/2||y>H-2.45*F||(x>W-188&&y<47))continue;
+     if(!taken.some(([u,v,w,k])=>Math.abs(u-x)<(w+width)/2&&Math.abs(v-y)<(h+k)/2))break;
+   }
+   y=Math.max(F,Math.min(y,H-F*2.35));
+   stroke(ctx,[a,[x,y]],col+'b0',1.3);
+   pill(ctx,x,y,txt,col,'#fffffffa',.9*F);
+   taken.push([x,y,width,h]);
+ };
+ for(const [p,text,kind] of f.dots){
+   if(progress<1&&links.some(line=>same(line[1],p)))continue;
+   const a=project(p),c=kind==='trial'?orange:blue;
+   if(!same(p,f.current))ball(a,c,.45*F);
+   label(a,text,c);
+ }
+ for(const p of f.ban||[]){
+    const [x,y]=project(p),r=F*.46;
+    for(const sign of [-1,1]){
+      const l=[[x-r,y-r*sign],[x+r,y+r*sign]];
+      stroke(ctx,l,'white',.44*F);stroke(ctx,l,orange,.24*F);
+    }
+ }
+ ball(pos,red,.65*F);
+}
+
+const embedded=window.parent!==window&&window.name.startsWith('ine315-');
+let mode='local',steps=[],index=0,playing=false,animation=0,timer=0;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const buttons={};
+const option=(name,value)=>new Option(name,value);
+for(const [key,[name,,,week]] of Object.entries(methods)){
+ if(!week){$('more').add(option(name,key));continue}
+ const btn=document.createElement('button');
+ btn.textContent=name;btn.onclick=()=>select(key);
+ buttons[key]=btn;$('methods').insertBefore(btn,$('more'));
+}
+$('close').hidden=!embedded;$('home').hidden=embedded;
+if(embedded)$('close').textContent='Continue to lesson →';
+function exit(){if(embedded)window.parent.postMessage('close-search-315','*')}
+$('close').onclick=exit;
+$('more').onchange=()=>select($('more').value||'local');
+function pause(){
+ playing=false;clearTimeout(timer);
+ $('play').textContent=index===steps.length-1?'↻ Replay':'▶ Play';
+}
+function select(key){
+ pause();
+ mode=Object.hasOwn(methods,key)?key:'local';
+ const [,,lead,week,,build,param,options]=methods[mode];
+ $('title').textContent=methods[mode][1];$('lead').textContent=lead;
+ for(const [name,btn] of Object.entries(buttons))btn.setAttribute('aria-pressed',String(name===mode));
+ $('more').value=week?'':mode;$('more').classList.toggle('active',!week);
+ $('choice').hidden=!param;$('parameter').textContent=param||'';
+ $('variant').replaceChildren(...(options||[]).map((n,i)=>option(n,i)));
+ if(!embedded&&location.protocol!=='about:'&&location.hash!=='#'+mode){
+    try{history.replaceState(null,'',location.href.split('#')[0]+'#'+mode)}catch{} 
+ }
+ const active=buttons[mode]||$('more');
+ $('methods').scrollLeft=active.offsetLeft-40;
+ rebuild(0);
+}
+function rebuild(at){
+ pause();
+ const variant=Number($('variant').value)===1;
+ steps=methods[mode][5]?.(variant)||extra(mode);
+ const target=$('steps');target.replaceChildren();
+ steps.forEach((s,i)=>{
+    const btn=document.createElement('button');btn.title=(i+1)+' · '+s.title;
+    btn.setAttribute('aria-label',btn.title);
+    btn.onclick=()=>{pause();show(i,false)};
+    target.append(btn);
+ });
+ show(Math.min(at,steps.length-1),false);
+}
+let resumeMotion=null;
+function show(n,animate=true){
+ resumeMotion=null;
+ const prev=steps[index],frame=steps[n],last=n===steps.length-1;
+ const moving=animate&&n===index+1&&mode!=='compare'&&frame.path.length>0&&!same(prev.current,frame.current);
+ const showLinks=animate&&n===index+1&&frame.links.length>0&&!moving;
+ index=n;
+ const [,,,week,link]=methods[mode];
+ $('action').textContent=frame.title;
+ $('part').textContent=(week||'Explore more')+'   /   '+(n+1)+' of '+steps.length;
+ $('body').textContent=frame.body;$('calc').textContent=frame.calc;
+ $('linkback').replaceChildren();
+ const strong=document.createElement('strong');
+ strong.textContent=week?'In Python  ·  ':'Optional  ·  ';
+ $('linkback').append(strong,link||'Try this after class. Which part of the method allows the search to reach a different basin?');
+ const stats=frame.summary?[['Methods',4],['Lowest',frame.win],['Call cap',frame.calls]]:
+ [[mode==='elite'?'Gen. best':mode==='genetic'?'Focus':'Current',cost(frame.current)],['Best saved',cost(frame.best)],['Calls',frame.calls]];
+ $('scores').replaceChildren(...stats.map(([name,value])=>{
+   const el=document.createElement('div'),title=document.createElement('label'),num=document.createElement('b');
+   title.textContent=name;num.textContent=value;el.append(title,num);return el;
+ }));
+ const legend=[[red,'Focus'],['ring','Best saved']];
+ if(!['genetic','elite','swarm','differential'].includes(mode))legend[0][1]='Current';
+ if(frame.dots.some(p=>!p[2]))legend.push([blue,'Candidates']);
+ if(frame.ban?.length)legend.push(['cross',mode==='anneal'?'Rejected':'Blocked']);
+ if(frame.links.some(e=>e[2]!=='guide')||frame.dots.some(p=>p[2]))legend.push([orange,'Trial']);
+ else if(frame.path.some(e=>e[2]==='up'))legend.push([orange,'Uphill']);
+ $('legend').replaceChildren(...legend.map(([c,s])=>{
+   const el=document.createElement('span'),icon=document.createElement('i');
+   if(c==='cross'||c==='ring'){icon.className=c;if(c==='cross')icon.textContent='×'}
+   else icon.style.setProperty('--c',c);
+   el.append(icon,s);return el;
+ }));
+ $('prev').disabled=n===0;$('next').disabled=last;
+ $('count').textContent=(n+1)+' / '+steps.length;
+ [...$('steps').children].forEach((btn,i)=>{
+   btn.classList.toggle('past',i<n);
+   if(i===n)btn.setAttribute('aria-current','step');else btn.removeAttribute('aria-current');
+ });
+ cancelAnimationFrame(animation);
+ let start=performance.now();
+ const speed=Number($('speed').value);
+ function tick(now){
+   const u=(moving||showLinks)&&!reduced.matches?Math.min(1,Math.max(0,(now-start)*speed/1280)):1;
+   render(frame,u*u*(3-2*u),showLinks);
+   resumeMotion=null;
+   if(u<1){
+     animation=requestAnimationFrame(tick);
+     resumeMotion=()=>{
+       start=performance.now()-u*1280/speed;
+       $('play').textContent='Ⅱ Pause';
+       timer=setTimeout(()=>show(index+1),(4100-u*1280)/speed);
+       animation=requestAnimationFrame(tick);
+     };
+   }
+ }
+ tick(start);clearTimeout(timer);
+ if(playing&&!last){
+    $('play').textContent='Ⅱ Pause';
+    timer=setTimeout(()=>show(index+1),4100/speed);
+ }else pause();
+}
+function toggle(){
+ if(playing){pause();cancelAnimationFrame(animation);return}
+ playing=true;
+ if(resumeMotion&&index<steps.length-1){resumeMotion();return}
+ if(index===0||index===steps.length-1)show(0,false);
+ else show(index+1);
+}
+$('play').onclick=toggle;
+$('prev').onclick=()=>{pause();if(index)show(index-1,false)};
+$('next').onclick=()=>{pause();if(index<steps.length-1)show(index+1)};
+$('restart').onclick=()=>{pause();show(0,false)};
+$('speed').onchange=()=>show(index,false);
+$('variant').onchange=()=>rebuild(index);
+function repaint(){paintSurface();if(steps[index])render(steps[index],1)}
+let redraw=0;
+function requestPaint(){cancelAnimationFrame(redraw);redraw=requestAnimationFrame(repaint)}
+const clampTilt=()=>tilt=Math.max(.62,Math.min(Math.PI/2,tilt));
+const hint=$('inspect').innerHTML;
+function inspectDot(e){
+ const r=canvas.getBoundingClientRect();
+ let point,dist=Math.max(14,F*1.25);
+ for(let x=-4;x<=4;x++)for(let y=-2;y<=2;y++){
+   const p=[x,y],[u,v]=project(p),d=Math.hypot(e.clientX-r.left-u,e.clientY-r.top-v);
+   if(d<dist){dist=d;point=p}
+ }
+ if(point)$('inspect').textContent=xy(point)+'  ·  Cost '+cost(point);
+ else if($('inspect').innerHTML!==hint)$('inspect').innerHTML=hint;
+}
+let dragging=null;
+canvas.onpointerdown=e=>{inspectDot(e);dragging=[e.clientX,e.clientY,az,tilt];canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{
+ if(!dragging){inspectDot(e);return}
+ if(Math.abs(e.clientX-dragging[0])+Math.abs(e.clientY-dragging[1])<3)return;
+ $('inspect').innerHTML=hint;
+ az=dragging[2]+(e.clientX-dragging[0])*.007;tilt=dragging[3]+(e.clientY-dragging[1])*.006;
+ clampTilt();requestPaint();
+};
+canvas.onlostpointercapture=()=>dragging=null;
+canvas.onpointerleave=e=>{if(e.pointerType==='mouse')$('inspect').innerHTML=hint};
+canvas.onkeydown=e=>{
+ if(!e.key.startsWith('Arrow'))return;
+ e.preventDefault();e.stopPropagation();
+ az+=e.key==='ArrowLeft'?-.10:e.key==='ArrowRight'?.10:0;
+ tilt+=e.key==='ArrowDown'?-.08:e.key==='ArrowUp'?.08:0;
+ clampTilt();requestPaint();
+};
+$('view').onclick=()=>{az=-.135;tilt=.87;requestPaint()};
+$('top').onclick=()=>{az=0;tilt=Math.PI/2;requestPaint()};
+window.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){exit();return}
+ if(e.target.matches('select,button,summary')||e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.key==='ArrowRight')$('next').click();
+ if(e.key==='ArrowLeft')$('prev').click();
+ if(e.key===' '){e.preventDefault();toggle()}
+});
+window.addEventListener('hashchange',()=>select(location.hash.slice(1)));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+select(embedded?window.name.slice(7):location.hash.slice(1));
+new ResizeObserver(requestPaint).observe($('field'));
+repaint();
+
+})();
+</script>
+</body></html>
