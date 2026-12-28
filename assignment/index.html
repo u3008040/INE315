@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INE 315 · Individual assignment · Dispatch the repair kits</title>
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+main{max-width:58rem;margin:2rem auto 4rem;padding:0 1.2rem}article,header{padding:clamp(1.15rem,4vw,2.4rem);background:white;border:1px solid var(--line);border-radius:14px;margin-top:1.35rem}header{background:#e7f4ef}h1{font-size:clamp(2rem,5vw,3rem)}h2{font-size:1.32rem;line-height:1.3}p,ol,ul{margin-block:.8rem 0}li+li{margin-top:.6rem}
+table{width:100%;border-collapse:collapse;margin:.8rem 0}th,td{border-bottom:1px solid var(--line);padding:.55rem .35rem;text-align:left;vertical-align:top}th{color:#00554b}td:first-child{font-weight:650}td:last-child{font-variant-numeric:tabular-nums}
+a{font-weight:650}code{font-size:1.03em;overflow-wrap:anywhere}.call{display:inline-block;padding:.7rem 1.1rem;background:var(--teal);border-radius:.45rem;color:white;text-decoration:none;margin-top:1rem}.small{font-size:.92rem;color:var(--secondary)}.col{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem}summary{cursor:pointer;font-weight:600;color:var(--teal)}details{margin:1rem 0 0}blockquote{margin:1rem 0;padding:1rem;border-left:4px solid var(--teal);background:var(--pale)}
+@media(max-width:620px){.col{display:block}ol{padding-left:1.2em}}@media print{main{margin:0}body{background:white;font-size:10pt}article,header{padding:.55rem;border:0;margin-top:.3rem}article,tr{break-inside:avoid}nav,.call,details{display:none}a{color:inherit}}
+</style></head><body><main>
+<nav><a href="../index.html#assignment">← INE 315 course home</a></nav>
+<header><p class="term">Individual assignment · 15% · Deadline on iLearn</p>
+<h1>Dispatch the repair kits</h1>
+<p>A warehouse gets each East order from a short note. A language model extracts a quantity. Can you check the evidence and find the cheapest shipment that meets both customers’ requests?</p>
+<a href="dispatch.py" download class="call">Download dispatch.py</a>
+<p class="small">Python 3 · Standard library only · Six saved model responses · Work independently</p></header>
+<article><h2>1 · Decide which notes to trust</h2>
+<blockquote>Request 4 kits. Reserve 6 crates.</blockquote>
+<p>The starter contains six independent days. Each record contains the note, a proposed East quantity and a quoted sentence. Use the supplied responses offline. No model account is needed.</p>
+<p>Implement <code>check_note</code>. Accept only a nonnegative Python integer, excluding booleans. The evidence must be an exact full sentence in the note, equal to <code>Request N kits.</code> using the proposed number, or <code>Request 1 kit.</code> for one. Each note has at most one request. Sentences are separated by a period and one space. Return the integer on acceptance and <code>None</code> otherwise. A missing request needs review. Zero is a valid request.</p>
+<details><summary>Check your interpretation</summary><p>For the note above, reporting 6 with the quote “Reserve 6 crates.” fails even though the quote occurs in the source. A shipment must be supported by a kit request.</p></details></article>
+<article><h2>2 · Find and verify the least-cost shipment</h2>
+<div class="col"><div><table><thead><tr><th>Depot</th><th>East</th><th>West</th><th>Capacity</th></tr></thead><tbody><tr><td>North</td><td>2</td><td>6</td><td>4</td></tr><tr><td>South</td><td>4</td><td>1</td><td>5</td></tr></tbody></table><p class="small">Lane costs in AED per kit. Each day starts with fresh capacity. West requests 3 kits.</p></div>
+<p>Rows are depots, columns are customers. All shipments must be nonnegative integers. Each depot may keep unused stock. Meet each customer’s demand exactly. Each input has the stated shape. Preserve the input data.</p></div>
+<ol><li>Implement <code>cost_if_valid</code> using the supplied arguments. Reject negative, non-integer or boolean shipments, excess row totals and incorrect column totals. Return <code>None</code> for an invalid plan or the total cost otherwise.</li>
+<li>Implement <code>choose</code> using the supplied candidate generator. Keep the first cheapest feasible plan on ties. Return <code>(cost, plan)</code> or <code>None</code> if no plan works.</li>
+<li>Run <code>python dispatch.py</code>. Preserve all six results and distinguish notes needing review from accepted orders that cannot be fulfilled. Independently check one selected plan by hand.</li></ol></article>
+<article><h2>3 · Test the decision</h2>
+<p>Compare your method with a baseline that trusts every proposed value after <code>int(value)</code> on the six supplied records, including the boolean. Use the same costs, capacities and West demand. Report accepted notes, dispatched days and mean cost per dispatch for both methods. Compare cost on days dispatched by both. Explain why a low mean alone can mislead.</p>
+<p>Invent one new note and a misleading proposed extraction that changes a dispatch decision. Show the two outcomes with quantities or costs. Explain which check detects the problem and one failure your checker could still miss. Include at least three additional automated tests covering evidence, feasibility and tie handling.</p></article>
+<article><h2>Submit once at the end of term</h2>
+<p>Submit one ZIP containing your completed <code>dispatch.py</code> with tests and a concise PDF memo with your results, comparison, independent calculation and recommendation. Include your new example separately from the six original days. Check iLearn for the exact deadline and submission location.</p>
+<table><thead><tr><th>Marks</th><th>Evidence for your score</th></tr></thead><tbody>
+<tr><td>20</td><td>Type and evidence checks (12), correct acceptance or review on all six notes (8)</td></tr>
+<tr><td>25</td><td>Shipment and balance checks (15), correct costs and unchanged inputs (10)</td></tr>
+<tr><td>15</td><td>Minimum-cost selection (8), reproducible tie rule and infeasibility handling (7)</td></tr>
+<tr><td>20</td><td>Baseline, coverage and matched cost comparison (10), independent calculation (5), clear recommendation (5)</td></tr>
+<tr><td>20</td><td>Original counterexample and both outcomes (10), three additional tests (6), limitation of the check (4)</td></tr>
+</tbody></table>
+<p class="small">100 marks · One individual submission. The weekly case questions are ungraded practice.</p></article>
+</main></body></html>
